@@ -89,6 +89,18 @@ main p{text-wrap:pretty}
 .sticker b{display:block; font-family:var(--display); font-weight:400; font-size:24px; line-height:1.05; letter-spacing:.02em}
 .hwrap{position:relative}
 @media (max-width:760px){.hero{grid-template-columns:1fr} .hwrap{max-width:380px}}
+.roleline{font-family:var(--mono); font-size:clamp(14px,1.5vw,17px); letter-spacing:.02em; color:var(--blue-d); margin:16px 0 0; min-height:1.5em}
+.roleline .rc{transition:opacity .38s ease}
+.roleline .rc::before{content:"— "; color:var(--gold)}
+.moonrail{display:flex; align-items:center; gap:clamp(12px,2.5vw,24px); padding:16px 0 18px; border-bottom:1px solid var(--line); margin-bottom:clamp(8px,2vw,20px)}
+.mr-label{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); white-space:nowrap}
+.mr-phases{display:flex; gap:clamp(11px,2.6vw,22px); align-items:center}
+.moonrail .moon{width:clamp(14px,2.4vw,18px); height:clamp(14px,2.4vw,18px)}
+.moonrail .moon .disc{stroke:var(--muted); stroke-opacity:.3; transition:stroke .5s ease, stroke-opacity .5s ease}
+.moonrail .moon .lit{fill:var(--muted); fill-opacity:.2; transition:fill .5s ease, fill-opacity .5s ease}
+.moonrail .moon.on .disc{stroke:var(--gold); stroke-opacity:.5}
+.moonrail .moon.on .lit{fill:var(--gold); fill-opacity:1}
+@media (max-width:560px){.mr-label{display:none} .moonrail{justify-content:center}}
 
 .reach{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-block:1px solid var(--line)}
 .reach div{padding:18px 16px 16px 0; display:flex; flex-direction:column; gap:2px}
@@ -130,7 +142,8 @@ a.cc:hover .th{transform:translateY(-4px) rotate(-.4deg)}
 .chip{font-family:var(--mono); font-size:11px; border:1px solid var(--line); border-radius:999px; padding:4px 10px; color:var(--muted); white-space:nowrap}
 .chip.hl{background:var(--butter); color:var(--butter-ink); border-color:var(--butter)}
 @media (max-width:820px){.concepts{grid-template-columns:1fr} .concepts .feat .th{flex:none}}
-.t-belli{aspect-ratio:4/3.3; max-width:100%; background:#FFFFED; color:#E52687}
+.t-belli{aspect-ratio:4/3.3; max-width:100%; background:#FFFFED; color:#E52687; display:grid; place-items:center; padding:9%}
+.t-belli .blogo{width:84%; max-width:300px; mix-blend-mode:multiply}
 .bw{font-family:"Fraunces", "Cooper Black", Georgia, serif; font-weight:900; font-variation-settings:"SOFT" 100; letter-spacing:-.03em; line-height:1; display:inline-flex; align-items:baseline; font-size:clamp(72px,10vw,140px)}
 .bw .i{position:relative; display:inline-block}
 .bw .i b{position:absolute; left:50%; top:-.02em; width:.2em; height:.2em; border-radius:50%; background:#E52687; transform:translateX(-50%); box-shadow:.13em -.14em 0 -.045em #E52687}
@@ -225,9 +238,13 @@ a.cc:hover .th{transform:translateY(-4px) rotate(-.4deg)}
 @media (max-width:860px){.three{grid-template-columns:1fr}}
 .brands{margin-top:clamp(30px,4vw,44px)}
 .brands h3{margin-bottom:18px}
-.bchips{font-family:var(--mono); font-size:15px; color:var(--ink-2); line-height:2; max-width:70ch}
-.bchip{display:inline}
-.bchip:not(:last-child)::after{content:"·"; color:var(--gold); margin:0 10px}
+.marquee{position:relative; overflow:hidden; margin-top:2px; -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mtrack{display:flex; width:max-content; animation:marq 34s linear infinite}
+.marquee:hover .mtrack{animation-play-state:paused}
+.mitem{font-family:var(--mono); font-size:15px; color:var(--ink-2); padding:12px 0; white-space:nowrap; display:flex; align-items:center}
+.mitem::after{content:"·"; color:var(--gold); margin:0 clamp(16px,2.6vw,26px)}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mtrack{animation:none; flex-wrap:wrap; width:auto} .mitem::after{margin:0 12px}}
 .brands.submore{margin-top:clamp(44px,6vw,72px)}
 .submore .subnote{margin:14px 0 0; color:var(--muted); font-size:15px}
 .tl{position:relative; max-width:920px; margin:6px auto 0; --fill:0%}
@@ -317,10 +334,23 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
 </nav>
 
 <main class="wrap" id="top">
+  <div class="moonrail" id="moonrail">
+    <span class="mr-label">scroll — new moon to full</span>
+    <div class="mr-phases" aria-hidden="true">
+      <svg class="moon" viewBox="0 0 20 20"><circle class="disc" cx="10" cy="10" r="8"/></svg>
+      <svg class="moon" viewBox="0 0 20 20"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A6 8 0 0 0 10 2 Z"/></svg>
+      <svg class="moon" viewBox="0 0 20 20"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A3 8 0 0 0 10 2 Z"/></svg>
+      <svg class="moon" viewBox="0 0 20 20"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A0.01 8 0 0 0 10 2 Z"/></svg>
+      <svg class="moon" viewBox="0 0 20 20"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A3 8 0 0 1 10 2 Z"/></svg>
+      <svg class="moon" viewBox="0 0 20 20"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A6 8 0 0 1 10 2 Z"/></svg>
+      <svg class="moon" viewBox="0 0 20 20"><circle class="disc" cx="10" cy="10" r="8"/><circle class="lit" cx="10" cy="10" r="8"/></svg>
+    </div>
+  </div>
   <header class="hero">
     <div>
       <span class="hi">hi, i'm</span>
       <h1>Autumn<br><i>wolfe</i></h1>
+      <p class="roleline"><span class="rc" id="rc">content creator</span></p>
       <p class="lede">I make fitness content people actually finish watching, and I build the <mark>brands, websites and edits</mark> that go around it.</p>
       <div class="row">
         <a class="btn solid" href="#concepts">see my work →</a>
@@ -362,8 +392,7 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
     <div class="concepts">
       <a class="cc feat" href="/belli.html">
         <div class="th t-belli">
-          <span class="bw">bell<span class="i">ı<b></b></span></span>
-          <div class="cans" aria-hidden="true"><span class="mini-can" style="--c:#E52687"></span><span class="mini-can" style="--c:#7A1046;width:52px"></span><span class="mini-can" style="--c:#F28DC0"></span></div>
+          <img class="blogo" src="media/belli/concept1.png" alt="Belli logo">
         </div>
         <div class="top"><h3>Belli</h3><span class="chip hl">full identity</span></div>
         <p>A sparkling tonic brand. It started as my microeconomics cost model, then grew into a full identity — name, logo, palette and packaging direction.</p>
@@ -424,6 +453,7 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
       <div class="vid" data-c="fitness"><div class="fr"><video class="media" src="media/glute.mp4" poster="media/poster_glute.jpg" autoplay muted loop playsinline preload="metadata"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391" target="_blank" rel="noopener" aria-label="Workouts playlist on TikTok"></a></div><h4>Training day</h4><span class="s">fitness</span></div>
       <div class="vid" data-c="life"><div class="fr"><video class="media" src="media/grwm.mp4" poster="media/poster_grwm.jpg" autoplay muted loop playsinline preload="metadata"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener" aria-label="Morning GRWM on TikTok"></a></div><h4>Morning GRWM</h4><span class="s">lifestyle</span></div>
       <div class="vid" data-c="life"><div class="fr"><video class="media" src="media/grocery.mp4" poster="media/poster_grocery.jpg" autoplay muted loop playsinline preload="metadata"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener" aria-label="A day in the life on TikTok"></a></div><h4>A day in the life</h4><span class="s">lifestyle</span></div>
+      <div class="vid" data-c="life"><div class="fr"><video class="media" src="media/reel_new1.mp4" poster="media/poster_new1.jpg" autoplay muted loop playsinline preload="metadata"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener" aria-label="4AM morning vlog on TikTok"></a></div><h4>4AM morning vlog</h4><span class="s">lifestyle</span></div>
       <div class="vid" data-c="food"><div class="fr"><video class="media" src="media/clip_eat.mp4" poster="media/poster_eat.jpg" autoplay muted loop playsinline preload="metadata"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%A5%91%20what%20i%20eat%20in%20a%20day-7595389497211194143" target="_blank" rel="noopener" aria-label="What I eat playlist on TikTok"></a></div><h4>What I eat in a day</h4><span class="s">recipes</span></div>
     </div>
 
@@ -490,16 +520,11 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
     </div>
     <div class="brands">
       <h3>Worked with <span class="idx">[brands + clients]</span></h3>
-      <div class="bchips">
-        <span class="bchip">DFYNE</span>
-        <span class="bchip">EHPlabs</span>
-        <span class="bchip">YoungLA</span>
-        <span class="bchip">Hunnee</span>
-        <span class="bchip">Paragon</span>
-        <span class="bchip">Stone &amp; Water</span>
-        <span class="bchip">E-FLOW</span>
-        <span class="bchip">Wolfe Insulation</span>
-        <span class="bchip">local med spa</span>
+      <div class="marquee" aria-label="Brands and clients">
+        <div class="mtrack">
+          <span class="mitem">DFYNE</span><span class="mitem">EHPlabs</span><span class="mitem">YoungLA</span><span class="mitem">Hunnee</span><span class="mitem">Paragon</span><span class="mitem">Stone &amp; Water</span><span class="mitem">E-FLOW</span><span class="mitem">Wolfe Insulation</span><span class="mitem">local med spa</span>
+          <span class="mitem" aria-hidden="true">DFYNE</span><span class="mitem" aria-hidden="true">EHPlabs</span><span class="mitem" aria-hidden="true">YoungLA</span><span class="mitem" aria-hidden="true">Hunnee</span><span class="mitem" aria-hidden="true">Paragon</span><span class="mitem" aria-hidden="true">Stone &amp; Water</span><span class="mitem" aria-hidden="true">E-FLOW</span><span class="mitem" aria-hidden="true">Wolfe Insulation</span><span class="mitem" aria-hidden="true">local med spa</span>
+        </div>
       </div>
     </div>
     <div class="brands submore">
@@ -571,6 +596,27 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var el=e.target; var i=[].indexOf.call(el.parentNode.children, el); el.style.transitionDelay=(Math.max(0,i)*70)+'ms'; el.classList.add('in'); io.unobserve(el); } }); },{threshold:.12});
     rev.forEach(function(el){ io.observe(el); });
   } else { rev.forEach(function(el){ el.classList.add('in'); }); }
+
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var roles=["content creator","brand athlete","designer & editor","future ad-maker","moonchild"];
+  var rc=document.getElementById('rc');
+  if(rc && !reduce){
+    var ri=0;
+    setInterval(function(){ ri=(ri+1)%roles.length; rc.style.opacity='0'; setTimeout(function(){ rc.textContent=roles[ri]; rc.style.opacity='1'; },380); },2600);
+  }
+
+  var mr=document.getElementById('moonrail');
+  if(mr){
+    var phases=[].slice.call(mr.querySelectorAll('.moon'));
+    var litMoon=function(){
+      var h=document.documentElement; var max=h.scrollHeight-h.clientHeight;
+      var p=max>0?h.scrollTop/max:0; p=p<0?0:(p>1?1:p);
+      var n=Math.max(1,Math.round(p*phases.length));
+      phases.forEach(function(m,i){ m.classList.toggle('on', i<n); });
+    };
+    window.addEventListener('scroll',litMoon,{passive:true});
+    window.addEventListener('resize',litMoon); litMoon();
+  }
 
   var tl=document.getElementById('tl');
   if(tl){

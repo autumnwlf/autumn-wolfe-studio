@@ -70,9 +70,41 @@ a{color:inherit}
 .foot .back span{color:var(--b-primary)}
 .foot a.btn{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--base);background:var(--ink);padding:11px 20px;border-radius:999px}
 
+.econ{margin-bottom:clamp(44px,6vw,72px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:clamp(26px,4vw,38px)}
+.stat{border:1px solid var(--line);border-radius:14px;padding:20px 18px;background:var(--surf)}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(30px,4vw,44px);color:var(--b-primary);line-height:1}
+.stat span{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:9px;letter-spacing:.02em;line-height:1.45}
+.chartwrap{border:1px solid var(--line);border-radius:16px;background:var(--surf);padding:clamp(20px,3vw,30px)}
+.chartwrap .ct{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted);margin:0 0 4px}
+.chartwrap .ch{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.6vw,29px);margin:0 0 20px;line-height:1.05}
+.belec-svg{width:100%;height:auto;display:block;overflow:visible;font-family:var(--mono)}
+.belec-svg .ax{stroke:var(--line);stroke-width:1}
+.belec-svg .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4;opacity:.7}
+.belec-svg .ln{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.6s ease .1s}
+.belec-svg.drawn .ln{stroke-dashoffset:0}
+.belec-svg .rev{stroke:var(--b-primary);--len:640}
+.belec-svg .cost{stroke:var(--b-deep);--len:572}
+.belec-svg .fillreg{opacity:0;transition:opacity .7s ease 1.2s}
+.belec-svg.drawn .fillreg{opacity:1}
+.belec-svg .be{opacity:0;transition:opacity .5s ease 1.4s}
+.belec-svg.drawn .be{opacity:1}
+.belec-svg .lbl{font-size:12px;fill:var(--muted)}
+.belec-svg .lbl.axv{font-size:11px}
+.belec-svg .tag{font-size:12.5px;font-weight:500}
+.marginblock{margin-top:22px}
+.marginblock .mt{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;margin:0 0 10px}
+.marginbar{display:flex;height:48px;border-radius:10px;overflow:hidden;font-family:var(--mono);font-size:12.5px}
+.marginbar span{display:flex;align-items:center;padding:0 15px;color:#fff;white-space:nowrap;width:0;transition:width 1.2s ease .2s}
+.marginbar.drawn .mb-cost{width:24%}
+.marginbar.drawn .mb-margin{width:76%}
+.mb-cost{background:var(--b-deep)}
+.mb-margin{background:var(--b-primary)}
+@media(prefers-reduced-motion:reduce){.belec-svg .ln{stroke-dashoffset:0}.belec-svg .fillreg,.belec-svg .be{opacity:1}.marginbar .mb-cost{width:24%}.marginbar .mb-margin{width:76%}.marginbar span{transition:none}}
 @media(max-width:720px){
   .lede{grid-template-columns:1fr}
   .meta{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
   .pal{grid-template-columns:1fr 1fr}
   .type{grid-template-columns:1fr}
   .logos{grid-template-columns:1fr 1fr}
@@ -107,6 +139,51 @@ a{color:inherit}
     <div><span>Year</span><strong>2026</strong></div>
   </div>
 
+  <div class="sec-h"><h3>The economics</h3><span class="idx">[ the cost model ]</span></div>
+  <section class="econ">
+    <div class="stats">
+      <div class="stat"><b>$2.50</b><span>price per can — a premium over soda, under its functional rivals</span></div>
+      <div class="stat"><b>$1.90</b><span>margin per can · ~76%, on a $0.60 unit cost</span></div>
+      <div class="stat"><b>15,800</b><span>cans a month to break even ($39.5K revenue)</span></div>
+      <div class="stat"><b>$164.7B</b><span>functional-beverage market, growing ~8.5% a year</span></div>
+    </div>
+    <div class="chartwrap">
+      <p class="ct">UNIT ECONOMICS · WHERE BELLI STARTS TO PROFIT</p>
+      <h2 class="ch">A co-packer model keeps fixed costs low, so profit scales fast past 15,800 cans.</h2>
+      <svg class="belec-svg" id="belec" viewBox="0 0 640 352" role="img" aria-label="Break-even chart: revenue passes total cost at about 15,800 cans per month.">
+        <!-- axes -->
+        <line class="ax" x1="56" y1="318" x2="616" y2="318"/>
+        <line class="ax" x1="56" y1="20" x2="56" y2="318"/>
+        <!-- profit region (beyond break-even) -->
+        <polygon class="fillreg" points="350.9,163.1 616,23.9 616,129.8" fill="#F28DC0" fill-opacity="0.28"/>
+        <text class="fillreg tag" x="560" y="95" text-anchor="end" fill="#7A1046">profit</text>
+        <!-- break-even guide -->
+        <g class="be">
+          <line class="gl" x1="350.9" y1="163.1" x2="350.9" y2="318"/>
+          <circle cx="350.9" cy="163.1" r="5" fill="#E52687" stroke="#FFFFED" stroke-width="2"/>
+          <text class="tag" x="350.9" y="150" text-anchor="middle" fill="#393028">break-even</text>
+          <text class="lbl" x="350.9" y="334" text-anchor="middle">15.8K cans</text>
+        </g>
+        <!-- total cost line: $30k fixed + $0.60/can -->
+        <path class="ln cost" d="M56 200.4 L616 129.8"/>
+        <!-- revenue line: $2.50/can -->
+        <path class="ln rev" d="M56 318 L616 23.9"/>
+        <!-- line labels -->
+        <text class="tag" x="610" y="20" text-anchor="end" fill="#E52687">revenue · $2.50/can</text>
+        <text class="tag" x="610" y="124" text-anchor="end" fill="#7A1046">total cost</text>
+        <!-- axis endpoints -->
+        <text class="lbl axv" x="52" y="322" text-anchor="end">$0</text>
+        <text class="lbl axv" x="616" y="334" text-anchor="end">30K cans</text>
+      </svg>
+      <div class="marginblock">
+        <p class="mt">WHERE EACH $2.50 CAN GOES</p>
+        <div class="marginbar" id="mbar">
+          <span class="mb-cost">$0.60 cost</span><span class="mb-margin">$1.90 margin</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="sec-h"><h3>Palette</h3><span class="idx">[ brand kit ]</span></div>
   <div class="pal">
     <div class="sw"><div class="chip" style="background:#E52687"></div><div class="cap"><b>Primary</b><span>#E52687</span></div></div>
@@ -137,5 +214,13 @@ a{color:inherit}
   </footer>
 
 </div>
+<script>
+(function(){
+  var targets=[document.getElementById('belec'),document.getElementById('mbar')].filter(Boolean);
+  if(!('IntersectionObserver' in window)){targets.forEach(function(t){t.classList.add('drawn');});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}});},{threshold:.35});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
 </body>
 </html>
