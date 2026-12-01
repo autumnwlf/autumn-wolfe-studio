@@ -70,8 +70,9 @@ main p{text-wrap:pretty}
 .nav ul a b{font-weight:500; color:var(--blue-d); margin-right:3px}
 .nav ul a:hover{color:var(--ink)}
 @media (max-width:680px){.nav ul li.x{display:none}}
+@media (max-width:600px){.nav ul li:nth-child(3),.nav ul li:nth-child(4){display:none} .nav ul{gap:18px}}
 
-.hero{display:grid; grid-template-columns:1.3fr .9fr; gap:clamp(32px,5vw,72px); align-items:end; padding-block:clamp(44px,7vw,92px) clamp(36px,5vw,64px)}
+.hero{display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(30px,5vw,64px); align-items:start; padding-block:clamp(36px,5vw,72px) clamp(32px,5vw,56px)}
 .hero .hi{font-family:var(--script); font-size:clamp(34px,4.2vw,54px); line-height:1; color:var(--blue-d); display:block; margin-bottom:.12em; padding-left:.34em}
 .hero h1{font-size:clamp(70px,11.5vw,162px); text-transform:uppercase; letter-spacing:-.01em; line-height:.82}
 .hero h1 i{font-style:italic; text-transform:lowercase; letter-spacing:-.02em}
@@ -300,6 +301,7 @@ a.cc:hover .th{transform:translateY(-4px) rotate(-.4deg)}
 .fw{position:absolute; right:-14px; bottom:-18px; width:120px; height:120px; color:var(--base); opacity:.1; pointer-events:none}
 .fw svg{width:100%; height:100%}
 @media (max-width:860px){.facts{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.facts{grid-template-columns:1fr} .fact .fc{min-height:150px; aspect-ratio:auto}}
 @media (max-width:460px){.facts{gap:12px} .ff{padding:16px}}
 
 .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
@@ -320,6 +322,28 @@ footer .fbot{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
 footer .fbot .scr{font-size:22px; color:var(--blue-d)}
 footer .colo{display:inline-flex; align-items:center; gap:8px}
 .moon-sm{width:13px; height:13px; opacity:.85}
+
+.hero-intro{position:sticky; top:calc(env(safe-area-inset-top,0px) + 88px); align-self:start}
+.hero-journey{position:relative; padding-top:6px}
+.jcap{font-family:var(--mono); font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); margin:0 0 18px; max-width:30ch; line-height:1.5}
+.jcap span{color:var(--blue-d)}
+.journey{position:relative; --fill:0%}
+.journey::before{content:""; position:absolute; left:11px; top:6px; bottom:10px; width:2.5px; background:linear-gradient(var(--gold) var(--fill), var(--line) var(--fill)); z-index:1}
+.jli{position:relative; padding:0 0 clamp(20px,2.4vw,28px) 44px}
+.jli:last-child{padding-bottom:0}
+.jnode{position:absolute; left:0; top:0; width:24px; height:24px; display:grid; place-items:center; background:var(--base); border-radius:50%; box-shadow:0 0 0 4px var(--base); z-index:2}
+.jnode .moon{width:22px; height:22px}
+.jnode .moon .disc{stroke:var(--muted); stroke-opacity:.35; transition:stroke .5s ease, stroke-opacity .5s ease}
+.jnode .moon .lit{fill:var(--muted); fill-opacity:.3; transition:fill .5s ease, fill-opacity .5s ease}
+.jli.lit .jnode .moon .disc{stroke:var(--gold); stroke-opacity:.5}
+.jli.lit .jnode .moon .lit{fill:var(--gold); fill-opacity:1}
+.jli .yr{font-family:var(--mono); font-size:12px; color:var(--blue-d); letter-spacing:.04em}
+.jli h3{font-size:clamp(17px,1.5vw,21px); margin:1px 0 4px; line-height:1.12}
+.jli p{margin:0; font-size:13.5px; color:var(--muted); line-height:1.5; max-width:42ch}
+.aboutpic{position:relative; border-radius:14px; overflow:hidden; box-shadow:var(--elev); margin:6px 0 clamp(30px,4vw,46px); aspect-ratio:16/6}
+.aboutpic img{width:100%; height:100%; object-fit:cover; object-position:center 30%}
+@media (max-width:760px){.hero-intro{position:static; top:auto} .hero-journey{margin-top:8px}}
+@media (max-width:560px){.aboutpic{aspect-ratio:16/10}}
 </style>
 </head>
 <body>
@@ -332,27 +356,14 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
       <li><a href="#reel"><b>03</b>reel</a></li>
       <li><a href="#services"><b>04</b>services</a></li>
       <li class="x"><a href="#about"><b>05</b>about</a></li>
-      <li class="x"><a href="#timeline"><b>06</b>story</a></li>
       <li><a href="#contact">contact</a></li>
     </ul>
   </div>
 </nav>
 
 <main class="wrap" id="top">
-  <div class="moonrail" id="moonrail">
-    <span class="mr-label">scroll — new moon to full</span>
-    <div class="mr-phases" aria-hidden="true">
-      <svg class="moon" viewBox="0 0 20 20"><circle class="disc" cx="10" cy="10" r="8"/></svg>
-      <svg class="moon" viewBox="0 0 20 20"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A6 8 0 0 0 10 2 Z"/></svg>
-      <svg class="moon" viewBox="0 0 20 20"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A3 8 0 0 0 10 2 Z"/></svg>
-      <svg class="moon" viewBox="0 0 20 20"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A0.01 8 0 0 0 10 2 Z"/></svg>
-      <svg class="moon" viewBox="0 0 20 20"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A3 8 0 0 1 10 2 Z"/></svg>
-      <svg class="moon" viewBox="0 0 20 20"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A6 8 0 0 1 10 2 Z"/></svg>
-      <svg class="moon" viewBox="0 0 20 20"><circle class="disc" cx="10" cy="10" r="8"/><circle class="lit" cx="10" cy="10" r="8"/></svg>
-    </div>
-  </div>
   <header class="hero">
-    <div>
+    <div class="hero-intro">
       <span class="hi">hi, i'm</span>
       <h1>Autumn<br><i>wolfe</i></h1>
       <p class="roleline"><span class="rc" id="rc">content creator</span></p>
@@ -363,9 +374,18 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
       </div>
       <div class="meta idx"><span><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>austin, texas</span><span>open to freelance + collabs</span><span>résumé ↗</span></div>
     </div>
-    <div class="hwrap">
-      <div class="portrait haze"><img class="media" src="media/hero.jpg" alt="Autumn Wolfe, golden hour"></div>
-    </div>
+    <aside class="hero-journey">
+      <p class="jcap">the short version — <span>new moon to full, as you scroll</span></p>
+      <div class="journey" id="tl">
+        <div class="jli"><span class="jnode"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A6 8 0 0 0 10 2 Z"/></svg></span><span class="yr">2021</span><h3>Picked up a camera</h3><p>Started posting workouts and recipes, then taught myself editing to make them better.</p></div>
+        <div class="jli"><span class="jnode"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A4 8 0 0 0 10 2 Z"/></svg></span><span class="yr">2022</span><h3>Found a community</h3><p>People didn't follow the polish — they followed the real version. That became the whole idea.</p></div>
+        <div class="jli"><span class="jnode"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A2 8 0 0 0 10 2 Z"/></svg></span><span class="yr">2023</span><h3>Went all-in online</h3><p>Switched to UT High School online and used the freedom to build content and skills full-time.</p></div>
+        <div class="jli"><span class="jnode"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A0.01 8 0 0 0 10 2 Z"/></svg></span><span class="yr">2024</span><h3>First brand partner</h3><p>Became a DFYNE athlete and learned how real brand partnerships work from the inside.</p></div>
+        <div class="jli"><span class="jnode"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A3 8 0 0 1 10 2 Z"/></svg></span><span class="yr">2025</span><h3>Learned design, took clients</h3><p>Belli grew from a microeconomics project into a full brand. I started building Framer sites and editing video for real businesses.</p></div>
+        <div class="jli"><span class="jnode"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A6 8 0 0 1 10 2 Z"/></svg></span><span class="yr">2026</span><h3>Gold's desk + a second partner</h3><p>Took a front-desk job at my gym and became the familiar face for women in the weight room; signed as an EHPlabs athlete.</p></div>
+        <div class="jli"><span class="jnode"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><circle class="lit" cx="10" cy="10" r="8"/></svg></span><span class="yr">2027</span><h3>Next: UT Austin, Advertising</h3><p>Headed into advertising to turn instinct into craft — proving the most honest version of a thing is also the most persuasive.</p></div>
+      </div>
+    </aside>
   </header>
 
   <div class="reach" aria-label="Audience">
@@ -500,6 +520,7 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
       <div><span class="idx">[05] about</span><h2>how i <span class="scr">work</span></h2></div>
       <p>I started posting workouts and recipes, learned editing to make them better, and learned design to give them a home. Now I have a small studio's worth of skills.</p>
     </div>
+    <div class="aboutpic"><img class="media" src="media/hero.jpg" alt="Autumn Wolfe, golden hour in Austin"></div>
     <div class="values">
       <div class="prin"><span class="pn">01</span><h3>real <span class="scr">over</span> staged</h3><p>Content should look like something a person would post, because that's what people watch.</p></div>
       <div class="prin"><span class="pn">02</span><h3>one brand, <span class="scr">everywhere</span></h3><p>The site, the reel and the email should feel like they came from the same place.</p></div>
@@ -543,22 +564,6 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
       <button class="fact reveal" type="button"><div class="fc"><div class="ff front"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="3.5" width="8" height="17" rx="2.4"/><path d="M8 7.5h8M8 16.5h8" stroke-width="1.3"/></svg></span><span class="ft">where belli started</span><span class="fh">tap to flip ↻</span></div><div class="ff back"><p>Belli was a microeconomics assignment before it was ever a brand.</p></div></div></button>
       <button class="fact reveal" type="button"><div class="fc"><div class="ff front"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20C3 15 3 4 12 4C21 4 21 15 17 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="6.6" cy="18.3" r=".95" fill="currentColor"/><circle cx="17.4" cy="18.3" r=".95" fill="currentColor"/></svg></span><span class="ft">off the clock</span><span class="fh">tap to flip ↻</span></div><div class="ff back"><p>I'm happiest around horses and ranch life — about as far from a content calendar as it gets.</p></div></div></button>
       <button class="fact reveal" type="button"><div class="fc"><div class="ff front"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v4a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4Z"/><path d="M3.5 11h17"/><path d="M2.6 13h2.4M19 13h2.4"/></svg></span><span class="ft">in the kitchen</span><span class="fh">tap to flip ↻</span></div><div class="ff back"><p>Hand me Greek yogurt and oats and I'll turn it into a high-protein recipe.</p></div></div></button>
-    </div>
-  </section>
-
-  <section id="timeline">
-    <div class="sh">
-      <div><span class="idx">[06] the story</span><h2>how i got <span class="scr">here</span></h2></div>
-      <p>Not a straight line — a few years of posting, learning and building, one skill at a time.</p>
-    </div>
-    <div class="tl" id="tl">
-      <div class="tli reveal"><span class="node"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A6 8 0 0 0 10 2 Z"/></svg></span><div class="tlc"><span class="yr">2021</span><h3>Picked up a camera</h3><p>Started posting workouts and recipes, then taught myself editing to make them better.</p></div></div>
-      <div class="tli reveal"><span class="node"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A4 8 0 0 0 10 2 Z"/></svg></span><div class="tlc"><span class="yr">2022</span><h3>Found a community</h3><p>People didn't follow the polish — they followed the real, unglamorous version. That became the whole idea.</p></div></div>
-      <div class="tli reveal"><span class="node"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A2 8 0 0 0 10 2 Z"/></svg></span><div class="tlc"><span class="yr">2023</span><h3>Went all-in online</h3><p>Switched to UT High School online and used the freedom to build content and skills full-time.</p></div></div>
-      <div class="tli reveal"><span class="node"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A0.01 8 0 0 0 10 2 Z"/></svg></span><div class="tlc"><span class="yr">2024</span><h3>First brand partner</h3><p>Became a DFYNE athlete and learned how real brand partnerships work from the inside.</p></div></div>
-      <div class="tli reveal"><span class="node"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A3 8 0 0 1 10 2 Z"/></svg></span><div class="tlc"><span class="yr">2025</span><h3>Learned design, took clients</h3><p>Belli began as a microeconomics project and grew into a full brand. I started building Framer sites and editing video for real businesses.</p></div></div>
-      <div class="tli reveal"><span class="node"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A6 8 0 0 1 10 2 Z"/></svg></span><div class="tlc"><span class="yr">2026</span><h3>Gold's desk + a second partner</h3><p>Took a front-desk job at my gym and became the familiar face for women in the weight room; signed as an EHPlabs athlete.</p></div></div>
-      <div class="tli reveal"><span class="node"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><circle class="lit" cx="10" cy="10" r="8"/></svg></span><div class="tlc"><span class="yr">2027</span><h3>Next: UT Austin, Advertising</h3><p>Headed into advertising to turn instinct into craft — set on proving the most honest version of a thing is also the most persuasive.</p></div></div>
     </div>
   </section>
 
@@ -610,29 +615,16 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
     setInterval(function(){ ri=(ri+1)%roles.length; rc.style.opacity='0'; setTimeout(function(){ rc.textContent=roles[ri]; rc.style.opacity='1'; },380); },2600);
   }
 
-  var mr=document.getElementById('moonrail');
-  if(mr){
-    var phases=[].slice.call(mr.querySelectorAll('.moon'));
-    var litMoon=function(){
-      var h=document.documentElement; var max=h.scrollHeight-h.clientHeight;
-      var p=max>0?h.scrollTop/max:0; p=p<0?0:(p>1?1:p);
-      var n=Math.max(1,Math.round(p*phases.length));
-      phases.forEach(function(m,i){ m.classList.toggle('on', i<n); });
-    };
-    window.addEventListener('scroll',litMoon,{passive:true});
-    window.addEventListener('resize',litMoon); litMoon();
-  }
-
   var tl=document.getElementById('tl');
   if(tl){
-    var tnodes=[].slice.call(tl.querySelectorAll('.tli'));
+    var tnodes=[].slice.call(tl.querySelectorAll('.jli'));
     var drawSpine=function(){
       var r=tl.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
       var p=(vh*0.56 - r.top)/r.height; p=p<0?0:(p>1?1:p);
       tl.style.setProperty('--fill',(p*100).toFixed(2)+'%');
       var fillPx=p*r.height;
       tnodes.forEach(function(t){
-        var nd=t.querySelector('.node');
+        var nd=t.querySelector('.jnode');
         var c=nd.getBoundingClientRect().top - r.top + nd.offsetHeight/2;
         if(c<=fillPx+2){ t.classList.add('lit'); } else { t.classList.remove('lit'); }
       });
