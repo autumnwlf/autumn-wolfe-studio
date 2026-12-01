@@ -166,7 +166,7 @@ a.cc:hover .th{transform:translateY(-4px) rotate(-.4deg)}
 .chtop .idx{color:var(--blue-d); letter-spacing:.06em}
 .chtop .chsub{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line)}
 .chtop .chsub:hover{border-color:var(--ink)}
-.chgrid{display:grid; grid-template-columns:1.3fr 1fr; gap:16px; align-items:stretch}
+.chgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; align-items:stretch}
 .yt{text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:12px}
 .ythumb{position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; box-shadow:var(--elev); background:#17120f; display:block}
 .ythumb img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease}
@@ -175,11 +175,13 @@ a.cc:hover .th{transform:translateY(-4px) rotate(-.4deg)}
 .ytpill{position:absolute; left:12px; bottom:12px; font-family:var(--mono); font-size:12px; color:#fff; background:rgba(0,0,0,.6); padding:6px 12px; border-radius:999px}
 .ytt{font-family:var(--display); font-size:21px; display:flex; flex-direction:column; line-height:1.1}
 .ytt em{font-style:normal; font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:4px}
-.chcta{background:var(--surf-2); border:1px solid var(--line); border-radius:14px; padding:24px; display:flex; flex-direction:column; gap:10px; justify-content:center}
-.chcta .chbig{font-family:var(--display); font-size:56px; line-height:.85; color:var(--ink)}
-.chcta p{margin:0; color:var(--muted); font-size:14.5px; line-height:1.5}
-.chcta .btn{align-self:flex-start; margin-top:6px}
-@media(max-width:640px){.chgrid{grid-template-columns:1fr}}
+.chmore{text-decoration:none; color:inherit; background:var(--surf-2); border:1px solid var(--line); border-radius:14px; padding:22px; display:flex; flex-direction:column; justify-content:center; gap:7px; transition:border-color .3s ease}
+.chmore:hover{border-color:var(--blue-d)}
+.chmore .chbig{font-family:var(--display); font-size:48px; line-height:.8; color:var(--ink)}
+.chmore .chmoretxt{color:var(--muted); font-size:14px; line-height:1.45}
+.chmore .chlink{font-family:var(--mono); font-size:13px; color:var(--blue-d); margin-top:4px}
+@media(max-width:760px){.chgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.chgrid{grid-template-columns:1fr}}
 .vid{display:flex; flex-direction:column}
 .vid .fr{aspect-ratio:9/16; max-width:100%; border-radius:12px; box-shadow:var(--elev); display:grid; place-items:center; overflow:hidden; position:relative}
 .vid .fr .ph{left:10px; right:10px; bottom:10px; text-align:center}
@@ -406,17 +408,21 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
     </div>
 
     <div class="channel">
-      <div class="chtop"><span class="idx">[ on the channel ]</span><a class="chsub" href="https://linktr.ee/autumn.wolfe" target="_blank" rel="noopener">youtube ↗</a></div>
+      <div class="chtop"><span class="idx">[ on the channel ]</span><a class="chsub" href="https://www.youtube.com/@autumn.wl.735" target="_blank" rel="noopener">youtube ↗</a></div>
       <div class="chgrid">
         <a class="yt" href="https://youtu.be/q_A6hnMx7sU" target="_blank" rel="noopener">
-          <span class="ythumb"><img src="https://i.ytimg.com/vi/q_A6hnMx7sU/hqdefault.jpg" alt="" loading="lazy"><span class="ytnew">most watched</span><span class="ytpill">▶ watch on youtube</span></span>
+          <span class="ythumb"><img src="https://i.ytimg.com/vi/q_A6hnMx7sU/hqdefault.jpg" alt="" loading="lazy"><span class="ytnew">most watched</span><span class="ytpill">▶ watch</span></span>
           <span class="ytt">My first video<em>170K+ views</em></span>
         </a>
-        <div class="chcta">
+        <a class="yt" href="https://www.youtube.com/watch?v=JUR-ls2dNEg" target="_blank" rel="noopener">
+          <span class="ythumb"><img src="https://i.ytimg.com/vi/JUR-ls2dNEg/hqdefault.jpg" alt="" loading="lazy"><span class="ytpill">▶ watch</span></span>
+          <span class="ytt">Latest vlog<em>on YouTube</em></span>
+        </a>
+        <a class="chmore" href="https://www.youtube.com/@autumn.wl.735" target="_blank" rel="noopener">
           <span class="chbig">15K</span>
-          <p>subscribers on YouTube — longer cuts, vlogs and the full versions of what you see here.</p>
-          <a class="btn" href="https://linktr.ee/autumn.wolfe" target="_blank" rel="noopener">subscribe ↗</a>
-        </div>
+          <span class="chmoretxt">subscribers — new vlogs on the way.</span>
+          <span class="chlink">view channel ↗</span>
+        </a>
       </div>
     </div>
   </section>
