@@ -30,8 +30,10 @@ a{color:inherit}
 .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(8px);opacity:.5}
 .hero::before{width:260px;height:260px;background:var(--b-soft);top:-90px;left:-60px}
 .hero::after{width:200px;height:200px;background:var(--b-primary);bottom:-80px;right:-50px;opacity:.28}
-.hero .logo{position:relative;font-family:var(--script);font-size:clamp(84px,18vw,190px);color:var(--b-primary);line-height:.9;margin:0}
-.hero .tag{position:relative;font-family:var(--mono);letter-spacing:.42em;text-transform:uppercase;font-size:clamp(12px,1.6vw,15px);color:var(--b-deep);margin:14px 0 0;padding-left:.42em}
+.hero .logo-img{position:relative;display:block;width:min(64%,440px);margin:0 auto;mix-blend-mode:multiply}
+.type .card.wmcard{background:var(--b-cream);display:grid;place-items:center;gap:4px}
+.type .card.wmcard .k{align-self:start}
+.type .card .wordmark{width:62%;max-width:230px;mix-blend-mode:multiply}
 
 .lede{margin:clamp(40px,6vw,72px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
 .lede h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.4vw,52px);line-height:1.04;margin:8px 0 0}
@@ -92,6 +94,20 @@ a{color:inherit}
 .belec-svg .lbl{font-size:12px;fill:var(--muted)}
 .belec-svg .lbl.axv{font-size:11px}
 .belec-svg .tag{font-size:12.5px;font-weight:500}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.chart-head .ct{margin:0 0 5px}
+.chart-head .ch{margin:0}
+.chart-read{font-family:var(--mono);font-size:12.5px;color:var(--muted);background:var(--b-cream);border:1px solid var(--line);border-radius:999px;padding:8px 15px;white-space:nowrap;transition:color .2s}
+.chart-read.live{color:var(--b-deep)}
+.chart-read b{color:var(--b-primary);font-weight:500}
+.belec-svg{touch-action:pan-y}
+.belec-svg .area{opacity:0;transition:opacity .8s ease .9s}
+.belec-svg.drawn .area{opacity:1}
+.belec-svg .cross{opacity:0;transition:opacity .2s ease;pointer-events:none}
+.belec-svg.show-cross .cross{opacity:1}
+.belec-svg .cross .cx{stroke:var(--b-deep);stroke-width:1;stroke-dasharray:3 4;opacity:.55}
+.maths{font-family:var(--mono);font-size:12.5px;color:var(--muted);line-height:1.7;margin:16px 0 0;border-top:1px solid var(--line);padding-top:14px}
+.maths b{color:var(--b-deep);font-weight:500}
 .marginblock{margin-top:22px}
 .marginblock .mt{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;margin:0 0 10px}
 .marginbar{display:flex;height:48px;border-radius:10px;overflow:hidden;font-family:var(--mono);font-size:12.5px}
@@ -120,8 +136,7 @@ a{color:inherit}
   </header>
 
   <section class="hero">
-    <p class="logo">belli</p>
-    <p class="tag">sparkling tonic · 2026</p>
+    <img class="logo-img" src="media/belli/concept1.png" alt="Belli — sparkling tonic 2026">
   </section>
 
   <section class="lede">
@@ -142,39 +157,50 @@ a{color:inherit}
   <div class="sec-h"><h3>The economics</h3><span class="idx">[ the cost model ]</span></div>
   <section class="econ">
     <div class="stats">
-      <div class="stat"><b>$2.50</b><span>price per can — a premium over soda, under its functional rivals</span></div>
-      <div class="stat"><b>$1.90</b><span>margin per can · ~76%, on a $0.60 unit cost</span></div>
-      <div class="stat"><b>15,800</b><span>cans a month to break even ($39.5K revenue)</span></div>
-      <div class="stat"><b>$164.7B</b><span>functional-beverage market, growing ~8.5% a year</span></div>
+      <div class="stat"><b data-pre="$" data-val="2.5" data-dec="2">$2.50</b><span>price per can — a premium over soda, under its functional rivals</span></div>
+      <div class="stat"><b data-pre="$" data-val="1.9" data-dec="2">$1.90</b><span>margin per can · ~76%, on a $0.60 unit cost</span></div>
+      <div class="stat"><b data-val="15800" data-comma="1">15,800</b><span>cans a month to break even ($39.5K revenue)</span></div>
+      <div class="stat"><b data-pre="$" data-val="164.7" data-dec="1" data-suf="B">$164.7B</b><span>functional-beverage market, growing ~8.5% a year</span></div>
     </div>
     <div class="chartwrap">
-      <p class="ct">UNIT ECONOMICS · WHERE BELLI STARTS TO PROFIT</p>
-      <h2 class="ch">A co-packer model keeps fixed costs low, so profit scales fast past 15,800 cans.</h2>
+      <div class="chart-head">
+        <div>
+          <p class="ct">UNIT ECONOMICS · WHERE BELLI STARTS TO PROFIT</p>
+          <h2 class="ch">Every can past 15,800 is profit.</h2>
+        </div>
+        <div class="chart-read" id="cread">drag across the chart to read any month &rarr;</div>
+      </div>
       <svg class="belec-svg" id="belec" viewBox="0 0 640 352" role="img" aria-label="Break-even chart: revenue passes total cost at about 15,800 cans per month.">
-        <!-- axes -->
+        <defs>
+          <linearGradient id="revfill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#E52687" stop-opacity="0.20"/>
+            <stop offset="1" stop-color="#E52687" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
         <line class="ax" x1="56" y1="318" x2="616" y2="318"/>
         <line class="ax" x1="56" y1="20" x2="56" y2="318"/>
-        <!-- profit region (beyond break-even) -->
-        <polygon class="fillreg" points="350.9,163.1 616,23.9 616,129.8" fill="#F28DC0" fill-opacity="0.28"/>
-        <text class="fillreg tag" x="560" y="95" text-anchor="end" fill="#7A1046">profit</text>
-        <!-- break-even guide -->
+        <path class="area" d="M56 318 L616 23.9 L616 318 Z" fill="url(#revfill)"/>
+        <polygon class="fillreg" points="350.9,163.1 616,23.9 616,129.8" fill="#F28DC0" fill-opacity="0.26"/>
+        <text class="fillreg tag" x="560" y="92" text-anchor="end" fill="#7A1046">profit zone</text>
         <g class="be">
           <line class="gl" x1="350.9" y1="163.1" x2="350.9" y2="318"/>
           <circle cx="350.9" cy="163.1" r="5" fill="#E52687" stroke="#FFFFED" stroke-width="2"/>
           <text class="tag" x="350.9" y="150" text-anchor="middle" fill="#393028">break-even</text>
           <text class="lbl" x="350.9" y="334" text-anchor="middle">15.8K cans</text>
         </g>
-        <!-- total cost line: $30k fixed + $0.60/can -->
         <path class="ln cost" d="M56 200.4 L616 129.8"/>
-        <!-- revenue line: $2.50/can -->
         <path class="ln rev" d="M56 318 L616 23.9"/>
-        <!-- line labels -->
-        <text class="tag" x="610" y="20" text-anchor="end" fill="#E52687">revenue · $2.50/can</text>
+        <text class="tag" x="610" y="20" text-anchor="end" fill="#E52687">revenue &middot; $2.50/can</text>
         <text class="tag" x="610" y="124" text-anchor="end" fill="#7A1046">total cost</text>
-        <!-- axis endpoints -->
         <text class="lbl axv" x="52" y="322" text-anchor="end">$0</text>
         <text class="lbl axv" x="616" y="334" text-anchor="end">30K cans</text>
+        <g class="cross" id="cross">
+          <line class="cx" x1="0" y1="20" x2="0" y2="318"/>
+          <circle class="cdr" r="4.5" fill="#E52687"/>
+          <circle class="cdc" r="4.5" fill="#7A1046"/>
+        </g>
       </svg>
+      <p class="maths">Revenue = <b>$2.50</b> &times; cans. &nbsp; Total cost = <b>$30,000</b> fixed + <b>$0.60</b> &times; cans. &nbsp; They meet at <b>15,800</b> cans a month.</p>
       <div class="marginblock">
         <p class="mt">WHERE EACH $2.50 CAN GOES</p>
         <div class="marginbar" id="mbar">
@@ -194,7 +220,7 @@ a{color:inherit}
 
   <div class="sec-h"><h3>Typography</h3><span class="idx">[ voice ]</span></div>
   <div class="type">
-    <div class="card"><div class="k">DISPLAY SCRIPT — the wordmark</div><div class="script">belli</div></div>
+    <div class="card wmcard"><div class="k">THE WORDMARK — custom bubble script</div><img class="wordmark" src="media/belli/concept1.png" alt="Belli wordmark"></div>
     <div class="card"><div class="k">SANS CAPS — supporting</div><div class="caps">Sparkling Tonic<small>· 2026 · best served cold ·</small></div></div>
   </div>
 
@@ -216,10 +242,45 @@ a{color:inherit}
 </div>
 <script>
 (function(){
-  var targets=[document.getElementById('belec'),document.getElementById('mbar')].filter(Boolean);
-  if(!('IntersectionObserver' in window)){targets.forEach(function(t){t.classList.add('drawn');});return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}});},{threshold:.35});
-  targets.forEach(function(t){io.observe(t);});
+  var belec=document.getElementById('belec'), mbar=document.getElementById('mbar');
+  var stats=[].slice.call(document.querySelectorAll('.stat b[data-val]'));
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function draw(t){ if(t) t.classList.add('drawn'); }
+  function countUp(el){
+    var pre=el.getAttribute('data-pre')||'', suf=el.getAttribute('data-suf')||'', dec=+(el.getAttribute('data-dec')||0), comma=el.getAttribute('data-comma')==='1', tgt=parseFloat(el.getAttribute('data-val'));
+    var t0=null,dur=1150;
+    function fmt(v){ var n = dec?v.toFixed(dec):Math.round(v); n = comma?(dec?v.toFixed(dec):Math.round(v)).toLocaleString('en-US'):String(n); return pre+n+suf; }
+    function step(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-p,3); el.textContent=fmt(tgt*e); if(p<1)requestAnimationFrame(step); else el.textContent=fmt(tgt); }
+    requestAnimationFrame(step);
+  }
+  if(!('IntersectionObserver' in window)){ draw(belec); draw(mbar); }
+  else {
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){
+      if(e.target===belec){ draw(belec); if(!reduce) stats.forEach(countUp); } else draw(e.target);
+      io.unobserve(e.target);
+    }}); },{threshold:.35});
+    if(belec) io.observe(belec); if(mbar) io.observe(mbar);
+  }
+  if(belec){
+    var cross=document.getElementById('cross'), cx=cross.querySelector('.cx'), cdr=cross.querySelector('.cdr'), cdc=cross.querySelector('.cdc'), read=document.getElementById('cread');
+    var X0=56,X1=616,Umax=30000;
+    function money(v){ v=Math.abs(v); return v>=1000?'$'+(v/1000).toFixed(1).replace(/\.0$/,'')+'K':'$'+Math.round(v); }
+    function at(vx){
+      vx=Math.max(X0,Math.min(X1,vx));
+      var units=(vx-X0)/(X1-X0)*Umax;
+      var yr=318+(vx-56)*(-0.525179), yc=200.4+(vx-56)*(-0.126071);
+      cx.setAttribute('x1',vx);cx.setAttribute('x2',vx);
+      cdr.setAttribute('cx',vx);cdr.setAttribute('cy',yr);
+      cdc.setAttribute('cx',vx);cdc.setAttribute('cy',yc);
+      var profit=1.9*units-30000, u=Math.round(units/100)*100;
+      read.classList.add('live');
+      read.innerHTML='at '+u.toLocaleString('en-US')+' cans &rarr; <b>'+money(profit)+(profit>=0?'/mo profit':'/mo short')+'</b>';
+    }
+    function pt(ev){ var r=belec.getBoundingClientRect(); var sx=ev.touches?ev.touches[0].clientX:ev.clientX; belec.classList.add('show-cross'); at((sx-r.left)/r.width*640); }
+    belec.addEventListener('pointermove',pt);
+    belec.addEventListener('pointerleave',function(){ belec.classList.remove('show-cross'); read.classList.remove('live'); read.innerHTML='drag across the chart to read any month &rarr;'; });
+    belec.addEventListener('touchmove',function(e){ pt(e); },{passive:true});
+  }
 })();
 </script>
 </body>
