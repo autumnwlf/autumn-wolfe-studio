@@ -161,14 +161,25 @@ a.cc:hover .th{transform:translateY(-4px) rotate(-.4deg)}
 .filters button{font-family:var(--mono); font-size:12.5px; padding:11px 18px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--muted); cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--butter); color:var(--butter-ink); border-color:var(--butter)}
 .reel{display:grid; grid-template-columns:repeat(auto-fill,minmax(176px,1fr)); gap:18px}
-.ytfeature{margin-bottom:clamp(28px,4vw,44px)}
-.ytframe{position:relative; aspect-ratio:16/9; border-radius:16px; overflow:hidden; box-shadow:var(--elev); background:#17120f}
-.ytframe iframe{position:absolute; inset:0; width:100%; height:100%; border:0; z-index:1}
-.ytfall{position:absolute; inset:0; display:grid; place-items:center; color:var(--base)}
-.ytplay{width:66px; height:66px; border-radius:50%; background:rgba(255,255,255,.16); display:grid; place-items:center; font-size:20px; padding-left:4px}
-.ytcap{margin:12px 2px 0; font-family:var(--mono); font-size:13px; color:var(--muted)}
-.ytcap strong{color:var(--ink); font-weight:500}
-.ytcap a{color:var(--blue-d)}
+.channel{margin-top:clamp(40px,5vw,60px)}
+.chtop{display:flex; justify-content:space-between; align-items:baseline; border-top:1px solid var(--ink); padding-top:15px; margin-bottom:18px; font-family:var(--mono); font-size:13px}
+.chtop .idx{color:var(--blue-d); letter-spacing:.06em}
+.chtop .chsub{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line)}
+.chtop .chsub:hover{border-color:var(--ink)}
+.chgrid{display:grid; grid-template-columns:1.3fr 1fr; gap:16px; align-items:stretch}
+.yt{text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:12px}
+.ythumb{position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; box-shadow:var(--elev); background:#17120f; display:block}
+.ythumb img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease}
+.yt:hover .ythumb img{transform:scale(1.04)}
+.ytnew{position:absolute; left:12px; top:12px; font-family:var(--mono); font-size:11px; color:var(--butter-ink); background:var(--butter); padding:4px 10px; border-radius:999px}
+.ytpill{position:absolute; left:12px; bottom:12px; font-family:var(--mono); font-size:12px; color:#fff; background:rgba(0,0,0,.6); padding:6px 12px; border-radius:999px}
+.ytt{font-family:var(--display); font-size:21px; display:flex; flex-direction:column; line-height:1.1}
+.ytt em{font-style:normal; font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:4px}
+.chcta{background:var(--surf-2); border:1px solid var(--line); border-radius:14px; padding:24px; display:flex; flex-direction:column; gap:10px; justify-content:center}
+.chcta .chbig{font-family:var(--display); font-size:56px; line-height:.85; color:var(--ink)}
+.chcta p{margin:0; color:var(--muted); font-size:14.5px; line-height:1.5}
+.chcta .btn{align-self:flex-start; margin-top:6px}
+@media(max-width:640px){.chgrid{grid-template-columns:1fr}}
 .vid{display:flex; flex-direction:column}
 .vid .fr{aspect-ratio:9/16; max-width:100%; border-radius:12px; box-shadow:var(--elev); display:grid; place-items:center; overflow:hidden; position:relative}
 .vid .fr .ph{left:10px; right:10px; bottom:10px; text-align:center}
@@ -378,13 +389,6 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
       <div><span class="idx">[03] the reel</span><h2>shot, cut &amp; <span class="scr">posted</span></h2></div>
       <p>Partner content, originals and client edits — tap any to watch the full post.</p>
     </div>
-    <div class="ytfeature">
-      <div class="ytframe">
-        <span class="ytfall" aria-hidden="true"><span class="ytplay">▶</span></span>
-        <iframe src="https://www.youtube-nocookie.com/embed/q_A6hnMx7sU?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=q_A6hnMx7sU&amp;controls=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" title="Autumn Wolfe on YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p class="ytcap"><strong>170K+ views</strong> — my first YouTube video. <a href="https://youtu.be/q_A6hnMx7sU" target="_blank" rel="noopener">watch on YouTube ↗</a></p>
-    </div>
     <div class="filters" role="group" aria-label="Filter videos">
       <button type="button" id="f-all" data-f="all" aria-pressed="true">all</button>
       <button type="button" id="f-brand" data-f="brand" aria-pressed="false">brand / ugc</button>
@@ -399,6 +403,21 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
       <div class="vid" data-c="life"><div class="fr"><video class="media" src="media/grwm.mp4" poster="media/poster_grwm.jpg" autoplay muted loop playsinline preload="metadata"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener" aria-label="Morning GRWM on TikTok"></a></div><h4>Morning GRWM</h4><span class="s">lifestyle</span></div>
       <div class="vid" data-c="life"><div class="fr"><video class="media" src="media/grocery.mp4" poster="media/poster_grocery.jpg" autoplay muted loop playsinline preload="metadata"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener" aria-label="A day in the life on TikTok"></a></div><h4>A day in the life</h4><span class="s">lifestyle</span></div>
       <div class="vid" data-c="food"><div class="fr"><video class="media" src="media/clip_eat.mp4" poster="media/poster_eat.jpg" autoplay muted loop playsinline preload="metadata"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%A5%91%20what%20i%20eat%20in%20a%20day-7595389497211194143" target="_blank" rel="noopener" aria-label="What I eat playlist on TikTok"></a></div><h4>What I eat in a day</h4><span class="s">recipes</span></div>
+    </div>
+
+    <div class="channel">
+      <div class="chtop"><span class="idx">[ on the channel ]</span><a class="chsub" href="https://linktr.ee/autumn.wolfe" target="_blank" rel="noopener">youtube ↗</a></div>
+      <div class="chgrid">
+        <a class="yt" href="https://youtu.be/q_A6hnMx7sU" target="_blank" rel="noopener">
+          <span class="ythumb"><img src="https://i.ytimg.com/vi/q_A6hnMx7sU/hqdefault.jpg" alt="" loading="lazy"><span class="ytnew">most watched</span><span class="ytpill">▶ watch on youtube</span></span>
+          <span class="ytt">My first video<em>170K+ views</em></span>
+        </a>
+        <div class="chcta">
+          <span class="chbig">15K</span>
+          <p>subscribers on YouTube — longer cuts, vlogs and the full versions of what you see here.</p>
+          <a class="btn" href="https://linktr.ee/autumn.wolfe" target="_blank" rel="noopener">subscribe ↗</a>
+        </div>
+      </div>
     </div>
   </section>
 
