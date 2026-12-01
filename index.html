@@ -230,15 +230,36 @@ a.cc:hover .th{transform:translateY(-4px) rotate(-.4deg)}
 .bchip:not(:last-child)::after{content:"·"; color:var(--gold); margin:0 10px}
 .brands.submore{margin-top:clamp(44px,6vw,72px)}
 .submore .subnote{margin:14px 0 0; color:var(--muted); font-size:15px}
-.tl{border-top:1px solid var(--ink)}
-.tli{display:grid; grid-template-columns:132px minmax(0,1fr); gap:32px; padding-block:28px; border-bottom:1px solid var(--line)}
-.tli .yr{display:flex; flex-direction:row; align-items:center; gap:9px; font-family:var(--mono); font-size:13px; color:var(--blue-d); letter-spacing:.04em; padding-top:6px}
+.tl{position:relative; max-width:920px; margin:6px auto 0; --fill:0%}
+.tl::before{content:""; position:absolute; left:50%; top:4px; bottom:4px; width:2.5px; transform:translateX(-50%); background:linear-gradient(var(--gold) var(--fill), var(--line) var(--fill)); z-index:1}
+.tli{position:relative; width:50%; box-sizing:border-box; padding:20px 46px 24px}
+.tli:nth-child(odd){left:0; text-align:right}
+.tli:nth-child(even){left:50%}
+.node{position:absolute; top:24px; width:30px; height:30px; display:grid; place-items:center; background:var(--base); border-radius:50%; box-shadow:0 0 0 5px var(--base); z-index:2}
+.tli:nth-child(odd) .node{right:-15px}
+.tli:nth-child(even) .node{left:-15px}
 .moon{width:18px; height:18px; display:block; flex:none}
 .moon .disc{fill:none; stroke:var(--gold); stroke-opacity:.38; stroke-width:1.25}
 .moon .lit{fill:var(--gold)}
-.tlc h3{font-size:clamp(26px,3vw,36px)}
-.tlc p{margin:12px 0 0; color:var(--muted); max-width:58ch}
-@media (max-width:640px){.tli{grid-template-columns:1fr; gap:8px}}
+.tl .node .moon{width:24px; height:24px}
+.tl .node .moon .disc{stroke:var(--muted); stroke-opacity:.35; transition:stroke .5s ease, stroke-opacity .5s ease}
+.tl .node .moon .lit{fill:var(--muted); fill-opacity:.3; transition:fill .5s ease, fill-opacity .5s ease}
+.tl .tli.lit .node .moon .disc{stroke:var(--gold); stroke-opacity:.5}
+.tl .tli.lit .node .moon .lit{fill:var(--gold); fill-opacity:1}
+.tlc .yr{display:block; font-family:var(--mono); font-size:13px; color:var(--blue-d); letter-spacing:.05em; margin-bottom:6px}
+.tlc h3{font-size:clamp(21px,2.3vw,29px); line-height:1.12}
+.tlc p{margin:10px 0 0; color:var(--muted); line-height:1.5; max-width:44ch}
+.tli:nth-child(odd) .tlc p{margin-left:auto}
+@media (max-width:680px){
+  .tl{max-width:600px; margin-left:0}
+  .tl::before{left:15px}
+  .tli{width:100%; left:0; text-align:left; padding:16px 0 20px 46px}
+  .tli:nth-child(odd){text-align:left}
+  .tli:nth-child(even){left:0}
+  .tli:nth-child(odd) .node,.tli:nth-child(even) .node{right:auto; left:1px}
+  .tli:nth-child(odd) .tlc p{margin-left:0}
+  .tlc p{max-width:none}
+}
 
 .facts{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
 .fact{border:0; background:none; padding:0; font:inherit; color:inherit; cursor:pointer; perspective:1000px; text-align:left; transition:transform .3s ease}
@@ -261,9 +282,7 @@ a.cc:hover .th{transform:translateY(-4px) rotate(-.4deg)}
 
 .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
 .reveal.in{opacity:1; transform:none}
-.tli .moon{transition:transform .55s cubic-bezier(.2,.9,.3,1.35) .12s}
-.tli.reveal:not(.in) .moon{transform:scale(.45)}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1; transform:none; transition:none} .fact .fc{transition:none} .tli .moon{transition:none} .tli.reveal:not(.in) .moon{transform:none}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1; transform:none; transition:none} .fact .fc{transition:none} .tl .node .moon .disc,.tl .node .moon .lit{transition:none}}
 
 .email{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
 .email code{font-family:var(--mono); font-size:15px; user-select:all; word-break:break-all}
@@ -501,14 +520,14 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
       <div><span class="idx">[06] the story</span><h2>how i got <span class="scr">here</span></h2></div>
       <p>Not a straight line — a few years of posting, learning and building, one skill at a time.</p>
     </div>
-    <div class="tl">
-      <div class="tli reveal"><span class="yr"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A6 8 0 0 0 10 2 Z"/></svg><span>2021</span></span><div class="tlc"><h3>Picked up a camera</h3><p>Started posting workouts and recipes, then taught myself editing to make them better.</p></div></div>
-      <div class="tli reveal"><span class="yr"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A4 8 0 0 0 10 2 Z"/></svg><span>2022</span></span><div class="tlc"><h3>Found a community</h3><p>People didn't follow the polish — they followed the real, unglamorous version. That became the whole idea.</p></div></div>
-      <div class="tli reveal"><span class="yr"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A2 8 0 0 0 10 2 Z"/></svg><span>2023</span></span><div class="tlc"><h3>Went all-in online</h3><p>Switched to UT High School online and used the freedom to build content and skills full-time.</p></div></div>
-      <div class="tli reveal"><span class="yr"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A0.01 8 0 0 0 10 2 Z"/></svg><span>2024</span></span><div class="tlc"><h3>First brand partner</h3><p>Became a DFYNE athlete and learned how real brand partnerships work from the inside.</p></div></div>
-      <div class="tli reveal"><span class="yr"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A3 8 0 0 1 10 2 Z"/></svg><span>2025</span></span><div class="tlc"><h3>Learned design, took clients</h3><p>Belli began as a microeconomics project and grew into a full brand. I started building Framer sites and editing video for real businesses.</p></div></div>
-      <div class="tli reveal"><span class="yr"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A6 8 0 0 1 10 2 Z"/></svg><span>2026</span></span><div class="tlc"><h3>Gold's desk + a second partner</h3><p>Took a front-desk job at my gym and became the familiar face for women in the weight room; signed as an EHPlabs athlete.</p></div></div>
-      <div class="tli reveal"><span class="yr"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><circle class="lit" cx="10" cy="10" r="8"/></svg><span>2027</span></span><div class="tlc"><h3>Next: UT Austin, Advertising</h3><p>Headed into advertising to turn instinct into craft — set on proving the most honest version of a thing is also the most persuasive.</p></div></div>
+    <div class="tl" id="tl">
+      <div class="tli reveal"><span class="node"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A6 8 0 0 0 10 2 Z"/></svg></span><div class="tlc"><span class="yr">2021</span><h3>Picked up a camera</h3><p>Started posting workouts and recipes, then taught myself editing to make them better.</p></div></div>
+      <div class="tli reveal"><span class="node"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A4 8 0 0 0 10 2 Z"/></svg></span><div class="tlc"><span class="yr">2022</span><h3>Found a community</h3><p>People didn't follow the polish — they followed the real, unglamorous version. That became the whole idea.</p></div></div>
+      <div class="tli reveal"><span class="node"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A2 8 0 0 0 10 2 Z"/></svg></span><div class="tlc"><span class="yr">2023</span><h3>Went all-in online</h3><p>Switched to UT High School online and used the freedom to build content and skills full-time.</p></div></div>
+      <div class="tli reveal"><span class="node"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A0.01 8 0 0 0 10 2 Z"/></svg></span><div class="tlc"><span class="yr">2024</span><h3>First brand partner</h3><p>Became a DFYNE athlete and learned how real brand partnerships work from the inside.</p></div></div>
+      <div class="tli reveal"><span class="node"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A3 8 0 0 1 10 2 Z"/></svg></span><div class="tlc"><span class="yr">2025</span><h3>Learned design, took clients</h3><p>Belli began as a microeconomics project and grew into a full brand. I started building Framer sites and editing video for real businesses.</p></div></div>
+      <div class="tli reveal"><span class="node"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A6 8 0 0 1 10 2 Z"/></svg></span><div class="tlc"><span class="yr">2026</span><h3>Gold's desk + a second partner</h3><p>Took a front-desk job at my gym and became the familiar face for women in the weight room; signed as an EHPlabs athlete.</p></div></div>
+      <div class="tli reveal"><span class="node"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><circle class="lit" cx="10" cy="10" r="8"/></svg></span><div class="tlc"><span class="yr">2027</span><h3>Next: UT Austin, Advertising</h3><p>Headed into advertising to turn instinct into craft — set on proving the most honest version of a thing is also the most persuasive.</p></div></div>
     </div>
   </section>
 
@@ -551,6 +570,25 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var el=e.target; var i=[].indexOf.call(el.parentNode.children, el); el.style.transitionDelay=(Math.max(0,i)*70)+'ms'; el.classList.add('in'); io.unobserve(el); } }); },{threshold:.12});
     rev.forEach(function(el){ io.observe(el); });
   } else { rev.forEach(function(el){ el.classList.add('in'); }); }
+
+  var tl=document.getElementById('tl');
+  if(tl){
+    var tnodes=[].slice.call(tl.querySelectorAll('.tli'));
+    var drawSpine=function(){
+      var r=tl.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
+      var p=(vh*0.56 - r.top)/r.height; p=p<0?0:(p>1?1:p);
+      tl.style.setProperty('--fill',(p*100).toFixed(2)+'%');
+      var fillPx=p*r.height;
+      tnodes.forEach(function(t){
+        var nd=t.querySelector('.node');
+        var c=nd.getBoundingClientRect().top - r.top + nd.offsetHeight/2;
+        if(c<=fillPx+2){ t.classList.add('lit'); } else { t.classList.remove('lit'); }
+      });
+    };
+    window.addEventListener('scroll',drawSpine,{passive:true});
+    window.addEventListener('resize',drawSpine);
+    drawSpine();
+  }
 })();
 </script>
 
