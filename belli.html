@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Belli — Case Study</title>
+<meta name="description" content="Belli — a sparkling tonic brand identity by Autumn Wolfe, born from a microeconomics cost model.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Pinyon+Script&display=swap">
+<style>
+:root{
+  --base:#FAF8F4;--surf:#F6F2EC;--surf2:#EFE9DF;--ink:#393028;--muted:#7A6E62;--line:#E4DCCF;
+  --b-primary:#E52687;--b-soft:#F28DC0;--b-cream:#FFFFED;--b-deep:#7A1046;
+  --display:"Instrument Serif",Georgia,serif;--script:"Pinyon Script",cursive;--mono:"DM Mono",monospace;--body:"DM Sans",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--base);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding-inline:clamp(16px,4vw,44px)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto}
+.cs-top{display:flex;justify-content:space-between;align-items:center;padding-block:22px;font-family:var(--mono);font-size:13px}
+.cs-top a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:2px}
+.cs-top a:hover{border-color:var(--ink)}
+.cs-top .lab{color:var(--muted)}
+.idx{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--b-deep)}
+
+.hero{background:var(--b-cream);border-radius:22px;padding:clamp(40px,8vw,96px) clamp(24px,5vw,64px);text-align:center;margin-top:8px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(8px);opacity:.5}
+.hero::before{width:260px;height:260px;background:var(--b-soft);top:-90px;left:-60px}
+.hero::after{width:200px;height:200px;background:var(--b-primary);bottom:-80px;right:-50px;opacity:.28}
+.hero .logo{position:relative;font-family:var(--script);font-size:clamp(84px,18vw,190px);color:var(--b-primary);line-height:.9;margin:0}
+.hero .tag{position:relative;font-family:var(--mono);letter-spacing:.42em;text-transform:uppercase;font-size:clamp(12px,1.6vw,15px);color:var(--b-deep);margin:14px 0 0;padding-left:.42em}
+
+.lede{margin:clamp(40px,6vw,72px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.lede h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.4vw,52px);line-height:1.04;margin:8px 0 0}
+.lede h2 em{font-style:italic;color:var(--b-primary)}
+.lede p{margin:0 0 16px;color:var(--muted);max-width:52ch;line-height:1.6}
+.lede p:last-child{margin-bottom:0}
+.lede p strong{color:var(--ink);font-weight:500}
+
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-block:1px solid var(--line);padding-block:26px;margin-bottom:clamp(40px,6vw,72px)}
+.meta div span{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
+.meta div strong{font-family:var(--display);font-weight:400;font-size:clamp(19px,2.2vw,24px)}
+
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:22px}
+.sec-h h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,36px);text-transform:uppercase;letter-spacing:.01em;margin:0}
+
+.pal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:clamp(40px,6vw,64px)}
+.sw{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.sw .chip{height:120px}
+.sw .cap{padding:12px 14px;font-family:var(--mono);font-size:12px;background:var(--surf)}
+.sw .cap b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px;letter-spacing:.04em}
+.sw .cap span{color:var(--muted)}
+
+.type{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:clamp(40px,6vw,64px)}
+.type .card{border:1px solid var(--line);border-radius:14px;padding:28px;background:var(--surf)}
+.type .card .k{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:14px}
+.type .card .script{font-family:var(--script);font-size:68px;color:var(--b-primary);line-height:.9}
+.type .card .caps{font-family:var(--body);font-weight:500;letter-spacing:.34em;text-transform:uppercase;font-size:18px;color:var(--ink)}
+.type .card .caps small{display:block;letter-spacing:.2em;font-size:12px;color:var(--muted);margin-top:10px}
+
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:clamp(44px,6vw,72px)}
+.logos figure{margin:0;background:var(--b-cream);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;place-items:center;aspect-ratio:1/1}
+.logos img{mix-blend-mode:multiply}
+
+.foot{border-top:1px solid var(--ink);padding-block:clamp(32px,5vw,56px) 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.foot .back{font-family:var(--display);font-size:clamp(24px,3vw,34px);text-decoration:none;color:var(--ink)}
+.foot .back span{color:var(--b-primary)}
+.foot a.btn{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--base);background:var(--ink);padding:11px 20px;border-radius:999px}
+
+@media(max-width:720px){
+  .lede{grid-template-columns:1fr}
+  .meta{grid-template-columns:1fr 1fr}
+  .pal{grid-template-columns:1fr 1fr}
+  .type{grid-template-columns:1fr}
+  .logos{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cs-top">
+    <a href="/">← Autumn Wolfe</a>
+    <span class="lab">case study · belli</span>
+  </header>
+
+  <section class="hero">
+    <p class="logo">belli</p>
+    <p class="tag">sparkling tonic · 2026</p>
+  </section>
+
+  <section class="lede">
+    <div><span class="idx">[ the brief ]</span><h2>A drink that had to make <em>business sense</em> before it had a logo.</h2></div>
+    <div>
+      <p>Belli didn't start in a sketchbook — it started in a <strong>microeconomics class</strong>. The assignment was a cost model: price a product, account for the unit economics, and prove it could actually turn a profit.</p>
+      <p>I picked a sparkling tonic, and once the numbers worked, I couldn't leave it as a spreadsheet. I built it into a full brand — name, voice, logo, palette and packaging direction — a drink that looks as considered as its margins.</p>
+      <p>The result is <strong>Belli</strong>: playful, feminine and modern, but grounded in a product that was designed to sell before it was designed to look good.</p>
+    </div>
+  </section>
+
+  <div class="meta">
+    <div><span>Role</span><strong>Brand identity &amp; design</strong></div>
+    <div><span>Scope</span><strong>Naming · logo · palette · packaging</strong></div>
+    <div><span>Year</span><strong>2026</strong></div>
+  </div>
+
+  <div class="sec-h"><h3>Palette</h3><span class="idx">[ brand kit ]</span></div>
+  <div class="pal">
+    <div class="sw"><div class="chip" style="background:#E52687"></div><div class="cap"><b>Primary</b><span>#E52687</span></div></div>
+    <div class="sw"><div class="chip" style="background:#F28DC0"></div><div class="cap"><b>Soft</b><span>#F28DC0</span></div></div>
+    <div class="sw"><div class="chip" style="background:#FFFFED;box-shadow:inset 0 0 0 1px var(--line)"></div><div class="cap"><b>Cream</b><span>#FFFFED</span></div></div>
+    <div class="sw"><div class="chip" style="background:#7A1046"></div><div class="cap"><b>Deep</b><span>#7A1046</span></div></div>
+  </div>
+
+  <div class="sec-h"><h3>Typography</h3><span class="idx">[ voice ]</span></div>
+  <div class="type">
+    <div class="card"><div class="k">DISPLAY SCRIPT — the wordmark</div><div class="script">belli</div></div>
+    <div class="card"><div class="k">SANS CAPS — supporting</div><div class="caps">Sparkling Tonic<small>· 2026 · best served cold ·</small></div></div>
+  </div>
+
+  <div class="sec-h"><h3>Logo exploration</h3><span class="idx">[ 6 routes ]</span></div>
+  <div class="logos">
+    <figure><img src="media/belli/concept1.png" alt="Belli logo concept"></figure>
+    <figure><img src="media/belli/concept2.png" alt="Belli logo concept"></figure>
+    <figure><img src="media/belli/concept3.png" alt="Belli logo concept"></figure>
+    <figure><img src="media/belli/concept4.png" alt="Belli logo concept"></figure>
+    <figure><img src="media/belli/concept5.png" alt="Belli logo concept"></figure>
+    <figure><img src="media/belli/concept6.png" alt="Belli logo concept"></figure>
+  </div>
+
+  <footer class="foot">
+    <a class="back" href="/">back to <span>Autumn Wolfe</span></a>
+    <a class="btn" href="/#contact">get in touch ↗</a>
+  </footer>
+
+</div>
+</body>
+</html>
