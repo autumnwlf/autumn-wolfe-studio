@@ -117,7 +117,12 @@ a{color:inherit}
 .mb-cost{background:var(--b-deep)}
 .mb-margin{background:var(--b-primary)}
 @media(prefers-reduced-motion:reduce){.belec-svg .ln{stroke-dashoffset:0}.belec-svg .fillreg,.belec-svg .be{opacity:1}.marginbar .mb-cost{width:24%}.marginbar .mb-margin{width:76%}.marginbar span{transition:none}}
+.posters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:clamp(44px,6vw,72px)}
+.posters figure{margin:0}
+.posters img{width:100%;border-radius:12px;display:block;box-shadow:0 2px 4px rgba(57,48,40,.05),0 18px 40px -28px rgba(57,48,40,.3)}
+.posters figcaption{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:9px;letter-spacing:.02em;text-align:center}
 @media(max-width:720px){
+  .posters{grid-template-columns:1fr 1fr}
   .lede{grid-template-columns:1fr}
   .meta{grid-template-columns:1fr 1fr}
   .stats{grid-template-columns:1fr 1fr}
@@ -232,6 +237,14 @@ a{color:inherit}
     <figure><img src="media/belli/concept4.png" alt="Belli logo concept"></figure>
     <figure><img src="media/belli/concept5.png" alt="Belli logo concept"></figure>
     <figure><img src="media/belli/concept6.png" alt="Belli logo concept"></figure>
+  </div>
+
+  <div class="sec-h"><h3>Packaging</h3><span class="idx">[ four flavors ]</span></div>
+  <div class="posters">
+    <figure><img src="media/belli/poster-lemonade.png" alt="Belli pink lemonade — light and endlessly refreshing"><figcaption>Pink Lemonade</figcaption></figure>
+    <figure><img src="media/belli/poster-matcha.png" alt="Belli strawberry matcha poster"><figcaption>Strawberry Matcha</figcaption></figure>
+    <figure><img src="media/belli/poster-cherry.png" alt="Belli cherry cola poster"><figcaption>Cherry Cola</figcaption></figure>
+    <figure><img src="media/belli/poster-orange.png" alt="Belli orange cream poster"><figcaption>Orange Cream</figcaption></figure>
   </div>
 
   <footer class="foot">
