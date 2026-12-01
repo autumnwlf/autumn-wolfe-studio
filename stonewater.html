@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stone & Water — Case Study</title>
+<meta name="description" content="Stone & Water — video editing and brand motion for a luxury Austin landscape company, by Autumn Wolfe.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap">
+<style>
+:root{
+  --base:#FAF8F4;--surf:#F3F1EA;--surf2:#EAE7DD;--ink:#2B2A26;--muted:#78736A;--line:#E0DCD0;
+  --sw-deep:#3A4035;--sw-sage:#6E7A63;--sw-stone:#8A8172;--sw-cream:#F4F1EA;--sw-gold:#B8A06B;
+  --display:"Instrument Serif",Georgia,serif;--mono:"DM Mono",monospace;--body:"DM Sans",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--base);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding-inline:clamp(16px,4vw,44px)}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto}
+.cs-top{display:flex;justify-content:space-between;align-items:center;padding-block:22px;font-family:var(--mono);font-size:13px}
+.cs-top a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:2px}
+.cs-top a:hover{border-color:var(--ink)}
+.cs-top .lab{color:var(--muted)}
+.idx{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--sw-sage)}
+
+.hero{background:var(--sw-deep);border-radius:22px;padding:clamp(44px,8vw,104px) clamp(24px,5vw,64px);text-align:center;margin-top:8px;position:relative;overflow:hidden}
+.hero .logo{position:relative;font-family:var(--display);font-weight:400;font-size:clamp(46px,9vw,104px);color:var(--sw-cream);line-height:1;margin:0;letter-spacing:.01em}
+.hero .logo i{font-style:italic;color:var(--sw-gold)}
+.hero .tag{position:relative;font-family:var(--mono);letter-spacing:.4em;text-transform:uppercase;font-size:clamp(11px,1.5vw,14px);color:var(--sw-stone);margin:16px 0 0;padding-left:.4em}
+
+.lede{margin:clamp(40px,6vw,72px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.lede h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.4vw,52px);line-height:1.04;margin:8px 0 0}
+.lede h2 em{font-style:italic;color:var(--sw-sage)}
+.lede p{margin:0 0 16px;color:var(--muted);max-width:52ch;line-height:1.6}
+.lede p:last-child{margin-bottom:0}
+.lede p strong{color:var(--ink);font-weight:500}
+
+.filmwrap{border-radius:16px;overflow:hidden;background:#17120f;box-shadow:0 2px 4px rgba(43,42,38,.06),0 26px 54px -30px rgba(43,42,38,.4);margin-bottom:clamp(14px,2vw,18px);position:relative}
+.filmwrap video{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.filmcap{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:center;margin:0 0 clamp(40px,6vw,64px)}
+
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-block:1px solid var(--line);padding-block:26px;margin-bottom:clamp(40px,6vw,72px)}
+.meta div span{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
+.meta div strong{font-family:var(--display);font-weight:400;font-size:clamp(19px,2.2vw,24px)}
+
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:22px}
+.sec-h h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,36px);text-transform:uppercase;letter-spacing:.01em;margin:0}
+
+.work-list{display:grid;gap:14px;margin-bottom:clamp(40px,6vw,64px)}
+.wrow{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:baseline;border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:var(--surf)}
+.wrow .n{font-family:var(--mono);font-size:12px;color:var(--sw-sage)}
+.wrow h4{font-family:var(--display);font-weight:400;font-size:clamp(19px,2.2vw,25px);margin:0 0 6px}
+.wrow p{margin:0;color:var(--muted);font-size:15px;line-height:1.55;max-width:60ch}
+
+.ph{border:1px dashed var(--line);border-radius:14px;padding:26px;background:var(--surf);color:var(--muted);font-family:var(--mono);font-size:13px;line-height:1.6;margin-bottom:clamp(40px,6vw,64px)}
+.ph b{color:var(--ink);font-weight:500;font-family:var(--body)}
+
+.sitecard{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;background:var(--sw-deep);color:var(--sw-cream);border-radius:16px;padding:clamp(24px,4vw,40px);margin-bottom:clamp(40px,6vw,64px)}
+.sitecard .st h4{font-family:var(--display);font-weight:400;font-size:clamp(22px,3vw,30px);margin:0 0 4px}
+.sitecard .st span{font-family:var(--mono);font-size:12.5px;color:var(--sw-stone)}
+.sitecard a.btn{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--sw-deep);background:var(--sw-cream);padding:12px 22px;border-radius:999px;white-space:nowrap}
+
+.foot{border-top:1px solid var(--ink);padding-block:clamp(32px,5vw,56px) 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.foot .back{font-family:var(--display);font-size:clamp(24px,3vw,34px);text-decoration:none;color:var(--ink)}
+.foot .back span{color:var(--sw-sage)}
+.foot a.btn{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--base);background:var(--ink);padding:11px 20px;border-radius:999px}
+
+@media(max-width:720px){
+  .lede{grid-template-columns:1fr}
+  .meta{grid-template-columns:1fr}
+  .wrow{grid-template-columns:1fr;gap:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cs-top">
+    <a href="/">← Autumn Wolfe</a>
+    <span class="lab">case study · stone &amp; water</span>
+  </header>
+
+  <section class="hero">
+    <p class="logo">Stone <i>&amp; Water</i></p>
+    <p class="tag">luxury landscapes · austin, tx</p>
+  </section>
+
+  <section class="lede">
+    <div><span class="idx">[ the brief ]</span><h2>Make 20 years of craftsmanship move like <em>luxury</em>.</h2></div>
+    <div>
+      <p>Stone &amp; Water builds custom pools, stonework and outdoor living spaces across Austin and the Hill Country — the kind of work that looks incredible in a still, but <strong>sells in motion</strong>.</p>
+      <p>The team flies a drone over finished projects and hands me the raw footage. I turn it into <strong>branded 30–60 second films</strong> for their website and social — color-graded, beat-synced, and cut to feel as considered as the builds themselves.</p>
+      <p>The goal: give a word-of-mouth company a feed that looks as premium as the backyards they build.</p>
+    </div>
+  </section>
+
+  <div class="filmwrap">
+    <video src="media/stonewater.mp4" poster="media/poster_stonewater.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  </div>
+  <p class="filmcap">A recent cut — raw drone footage, edited and branded for their site and social.</p>
+
+  <div class="meta">
+    <div><span>Role</span><strong>Video editing &amp; brand motion</strong></div>
+    <div><span>Scope</span><strong>Drone edits · color · social cuts</strong></div>
+    <div><span>Status</span><strong>Ongoing · 2026</strong></div>
+  </div>
+
+  <div class="sec-h"><h3>What I do</h3><span class="idx">[ the work ]</span></div>
+  <div class="work-list">
+    <div class="wrow"><span class="n">01</span><div><h4>Edit the raw footage</h4><p>Take the drone and ground footage and cut it into a tight 30–60 second story — the reveal, the detail shots, the hero wide.</p></div></div>
+    <div class="wrow"><span class="n">02</span><div><h4>Color &amp; grade</h4><p>Grade each clip toward a warm, high-end look that stays consistent across every project video.</p></div></div>
+    <div class="wrow"><span class="n">03</span><div><h4>Brand the cut</h4><p>Add the logo, type and pacing that make a clip unmistakably Stone &amp; Water, built for both the website and vertical social.</p></div></div>
+  </div>
+
+  <div class="ph">
+    <b>To flesh this out with you:</b><br>
+    · A few still frames / before-and-after grabs from the edits to show here<br>
+    · Any result worth naming (more inquiries, a video the client loved, reach)<br>
+    · Confirm whether you also touched the brand/site, or video only
+  </div>
+
+  <div class="sitecard">
+    <div class="st"><h4>See it live</h4><span>stoneandwater.live</span></div>
+    <a class="btn" href="https://www.stoneandwater.live/" target="_blank" rel="noopener">visit the site ↗</a>
+  </div>
+
+  <footer class="foot">
+    <a class="back" href="/">back to <span>Autumn Wolfe</span></a>
+    <a class="btn" href="/#contact">get in touch ↗</a>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -163,6 +163,20 @@ a.cc:hover .th{transform:translateY(-4px) rotate(-.4deg)}
 .t-drone{aspect-ratio:16/10; max-width:100%; background:#17120f}
 .t-drone video{width:100%; height:100%; object-fit:cover; display:block}
 .t-drone .tc{color:#fff; background:rgba(0,0,0,.34); padding:3px 9px; border-radius:999px; backdrop-filter:blur(3px)}
+.t-eflow{aspect-ratio:16/10; max-width:100%; background:linear-gradient(180deg,#F7FAFE,#EAF1FD); display:flex; flex-direction:column}
+.t-eflow .mb{display:flex; align-items:center; gap:6px; padding:9px 12px; border-bottom:1px solid #DEE4EC; background:#EEF2F7}
+.t-eflow .mb i{width:7px; height:7px; border-radius:50%; background:#CBD3DF; display:block}
+.t-eflow .mb .u{margin-left:8px; font-family:var(--mono); font-size:10px; color:#6C7689; background:#fff; border:1px solid #DEE4EC; border-radius:999px; padding:3px 9px}
+.t-eflow .bd{flex:1; display:grid; place-items:center; text-align:center; padding:10px}
+.t-eflow .bd b{font-family:var(--display); font-weight:400; font-size:clamp(22px,3.4vw,34px); color:#13203A; line-height:1.04}
+.t-eflow .bd b em{font-style:italic; color:#2E6CF0}
+.alsorow{margin-top:clamp(20px,3vw,30px); display:grid; grid-template-columns:auto 1fr; gap:clamp(14px,2vw,22px); align-items:center}
+.alsolab{font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.12em; text-transform:uppercase}
+.also{border:1px solid var(--line); border-radius:12px; padding:16px 20px; background:var(--surf)}
+.also h4{margin:0 0 3px; font-family:var(--display); font-weight:400; font-size:clamp(17px,1.8vw,21px)}
+.also h4 i{font-style:italic; color:var(--muted)}
+.also p{margin:0; font-size:13.5px; color:var(--muted); line-height:1.5; max-width:72ch}
+@media (max-width:560px){.alsorow{grid-template-columns:1fr; gap:8px}}
 .play{width:54px; height:54px; border-radius:50%; background:rgba(255,255,255,.85); display:grid; place-items:center; position:relative; z-index:2}
 .play::after{content:""; border-left:13px solid #393028; border-top:8px solid transparent; border-bottom:8px solid transparent; margin-left:4px}
 .tc{position:absolute; top:12px; left:14px; z-index:2; font-family:var(--mono); font-size:11px; color:#393028}
@@ -442,20 +456,28 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
 
   <section id="work">
     <div class="sh">
-      <div><span class="idx">[02] client work</span><h2>for real <span class="scr">businesses</span></h2></div>
-      <p>Paid and family-business projects.</p>
+      <div><span class="idx">[02] client work</span><h2>live &amp; <span class="scr">deployed</span></h2></div>
+      <p>Real businesses — shipped, branded and online.</p>
     </div>
     <div class="work">
-      <a class="cc" href="https://www.stoneandwater.live/" target="_blank" rel="noopener">
+      <a class="cc" href="/eflow.html">
+        <div class="th t-eflow"><div class="mb"><i></i><i></i><i></i><span class="u">eflowmerchgroup.com</span></div><div class="bd"><b>Better payments.<br><em>Better flow.</em></b></div></div>
+        <div class="top"><h3>E-<i>FLOW</i></h3><span class="chip">live site</span></div>
+        <p>A payment-processing company that had to look trustworthy on day one. I designed and shipped the site in Framer, then wired up its domain and email.</p>
+        <span class="go">case study →</span>
+      </a>
+      <a class="cc" href="/stonewater.html">
         <div class="th t-drone"><video class="media swv" src="media/stonewater.mp4" poster="media/poster_stonewater.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="tc">stone &amp; water · my edit</span></div>
         <div class="top"><h3>Stone <i>&amp; Water</i></h3><span class="chip">video · ongoing</span></div>
-        <p>A landscape design studio. The team flies the drone and I turn the raw footage into branded 30–60 second videos for their site and social.</p>
-        <span class="go">visit site ↗</span>
+        <p>A luxury Austin landscaper. They fly the drone; I turn the raw footage into branded 30–60 second films for their site and social.</p>
+        <span class="go">case study →</span>
       </a>
-      <div class="cc">
-        <div class="th t-wolfe"><div class="mk"><b>Spray Foam: A Builder's Reference</b><div class="ln"></div><div class="ln s"></div><div class="blk"><span></span><span></span><span></span></div><div class="ln"></div></div></div>
-        <div class="top"><h3>Wolfe <i>Insulation</i></h3><span class="chip">b2b content</span></div>
-        <p>A multi-page technical guide for Central Texas custom home builders, delivered print-ready and as a Canva file the team can edit.</p>
+    </div>
+    <div class="alsorow">
+      <span class="alsolab">also</span>
+      <div class="also">
+        <h4>Wolfe <i>Insulation</i></h4>
+        <p>A spreadsheet cost tool and a B2B builder's reference for a family insulation business — not pretty, but my crash course in structuring data and learning an industry from the inside.</p>
       </div>
     </div>
   </section>

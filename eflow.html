@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>E-FLOW — Case Study</title>
+<meta name="description" content="E-FLOW Merchant Group — a payment-processing website designed and shipped in Framer by Autumn Wolfe.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<style>
+:root{
+  --base:#FAF9F6;--surf:#F1F4F8;--surf2:#E7ECF3;--ink:#17233B;--muted:#6C7689;--line:#DEE4EC;
+  --ef-blue:#2E6CF0;--ef-teal:#13A7A0;--ef-deep:#13203A;--ef-soft:#EAF1FD;--ef-cream:#F7FAFE;
+  --display:"Instrument Serif",Georgia,serif;--mono:"DM Mono",monospace;--body:"DM Sans",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--base);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding-inline:clamp(16px,4vw,44px)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto}
+.cs-top{display:flex;justify-content:space-between;align-items:center;padding-block:22px;font-family:var(--mono);font-size:13px}
+.cs-top a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:2px}
+.cs-top a:hover{border-color:var(--ink)}
+.cs-top .lab{color:var(--muted)}
+.idx{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ef-blue)}
+
+/* hero = a browser mock of the shipped site */
+.hero{margin-top:8px;margin-bottom:clamp(40px,6vw,72px)}
+.browser{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 2px 4px rgba(23,35,59,.05),0 30px 60px -34px rgba(23,35,59,.4);background:#fff}
+.bbar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--surf);border-bottom:1px solid var(--line)}
+.bbar .dot{width:11px;height:11px;border-radius:50%;background:#CBD3DF}
+.bbar .url{margin-left:12px;font-family:var(--mono);font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px}
+.bscreen{background:linear-gradient(180deg,var(--ef-cream),#fff);padding:clamp(40px,7vw,88px) clamp(24px,5vw,60px);text-align:center}
+.bscreen .nav{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-bottom:clamp(36px,6vw,64px)}
+.bscreen .nav b{color:var(--ef-deep);font-family:var(--body);font-weight:600;letter-spacing:.02em}
+.bscreen .nav .lk{display:flex;gap:18px}
+.bscreen h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,6.6vw,76px);line-height:1.02;margin:0 0 16px;color:var(--ef-deep)}
+.bscreen h1 em{font-style:italic;color:var(--ef-blue)}
+.bscreen .sub{color:var(--muted);max-width:46ch;margin:0 auto 26px}
+.bscreen .cta{display:inline-flex;gap:12px}
+.bscreen .cta span{font-family:var(--mono);font-size:13px;padding:11px 20px;border-radius:999px}
+.bscreen .cta .p{background:var(--ef-blue);color:#fff}
+.bscreen .cta .s{background:#fff;border:1px solid var(--line);color:var(--ef-deep)}
+.bscreen .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:clamp(36px,6vw,56px)}
+.bscreen .cards div{border:1px solid var(--line);border-radius:10px;padding:16px 10px;font-family:var(--mono);font-size:11px;color:var(--muted);background:#fff}
+
+.lede{margin:0 0 clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.lede h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.4vw,52px);line-height:1.04;margin:8px 0 0}
+.lede h2 em{font-style:italic;color:var(--ef-blue)}
+.lede p{margin:0 0 16px;color:var(--muted);max-width:52ch;line-height:1.6}
+.lede p:last-child{margin-bottom:0}
+.lede p strong{color:var(--ink);font-weight:500}
+
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-block:1px solid var(--line);padding-block:26px;margin-bottom:clamp(40px,6vw,72px)}
+.meta div span{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
+.meta div strong{font-family:var(--display);font-weight:400;font-size:clamp(19px,2.2vw,24px)}
+
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:22px}
+.sec-h h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,36px);text-transform:uppercase;letter-spacing:.01em;margin:0}
+
+.work-list{display:grid;gap:14px;margin-bottom:clamp(40px,6vw,64px)}
+.wrow{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:baseline;border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:var(--surf)}
+.wrow .n{font-family:var(--mono);font-size:12px;color:var(--ef-blue)}
+.wrow h4{font-family:var(--display);font-weight:400;font-size:clamp(19px,2.2vw,25px);margin:0 0 6px}
+.wrow p{margin:0;color:var(--muted);font-size:15px;line-height:1.55;max-width:60ch}
+
+.ph{border:1px dashed var(--line);border-radius:14px;padding:26px;background:var(--surf);color:var(--muted);font-family:var(--mono);font-size:13px;line-height:1.6;margin-bottom:clamp(40px,6vw,64px)}
+.ph b{color:var(--ink);font-weight:500;font-family:var(--body)}
+
+.sitecard{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;background:var(--ef-deep);color:#fff;border-radius:16px;padding:clamp(24px,4vw,40px);margin-bottom:clamp(40px,6vw,64px)}
+.sitecard .st h4{font-family:var(--display);font-weight:400;font-size:clamp(22px,3vw,30px);margin:0 0 4px}
+.sitecard .st span{font-family:var(--mono);font-size:12.5px;color:#9FB0CC}
+.sitecard a.btn{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ef-deep);background:#fff;padding:12px 22px;border-radius:999px;white-space:nowrap}
+
+.foot{border-top:1px solid var(--ink);padding-block:clamp(32px,5vw,56px) 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.foot .back{font-family:var(--display);font-size:clamp(24px,3vw,34px);text-decoration:none;color:var(--ink)}
+.foot .back span{color:var(--ef-blue)}
+.foot a.btn{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--base);background:var(--ink);padding:11px 20px;border-radius:999px}
+
+@media(max-width:720px){
+  .lede{grid-template-columns:1fr}
+  .meta{grid-template-columns:1fr}
+  .wrow{grid-template-columns:1fr;gap:6px}
+  .bscreen .cards{grid-template-columns:1fr 1fr}
+  .bscreen .nav .lk{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cs-top">
+    <a href="/">← Autumn Wolfe</a>
+    <span class="lab">case study · e-flow</span>
+  </header>
+
+  <section class="hero">
+    <div class="browser">
+      <div class="bbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">eflowmerchgroup.com</span></div>
+      <div class="bscreen">
+        <div class="nav"><b>e-Flow</b><span class="lk"><span>Products</span><span>How it works</span><span>Why us</span><span>Contact</span></span></div>
+        <h1>Better payments.<br><em>Better flow.</em></h1>
+        <p class="sub">Transparent card processing for small businesses — set up for you, with one real person as your point of contact.</p>
+        <div class="cta"><span class="p">Get my free review</span><span class="s">See how it works</span></div>
+        <div class="cards"><div>Online payments</div><div>In-person terminals</div><div>Developer API</div><div>Statement review</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lede">
+    <div><span class="idx">[ the brief ]</span><h2>A payments startup that needed to look <em>trustworthy</em> on day one.</h2></div>
+    <div>
+      <p>E-FLOW Merchant Group helps small businesses accept card payments at lower, clearer rates — a leaner alternative to the big processors. As a brand-new company competing on trust, it needed a site that felt <strong>established and plain-spoken</strong>, not like a startup's first week.</p>
+      <p>I designed and built the site in <strong>Framer</strong>, starting from a template and reworking it into E-FLOW's own lighter, cleaner identity, then connected the custom domain and professional email so everything matched.</p>
+      <p>The brief was deliberately lean: get a clear, working site <strong>live first</strong>, then keep improving it over time.</p>
+    </div>
+  </section>
+
+  <div class="meta">
+    <div><span>Role</span><strong>Web design &amp; build</strong></div>
+    <div><span>Scope</span><strong>Framer site · domain · email</strong></div>
+    <div><span>Status</span><strong>Live · 2026</strong></div>
+  </div>
+
+  <div class="sec-h"><h3>What I built</h3><span class="idx">[ the work ]</span></div>
+  <div class="work-list">
+    <div class="wrow"><span class="n">01</span><div><h4>A clear one-page story</h4><p>Hero, product grid, a three-step "how switching works," a why-us comparison and an FAQ — ordered so a business owner understands the offer in one scroll.</p></div></div>
+    <div class="wrow"><span class="n">02</span><div><h4>A lighter, custom identity</h4><p>Reworked a Framer template into E-FLOW's own look — calmer color, cleaner type and spacing — so it reads as a real, settled company.</p></div></div>
+    <div class="wrow"><span class="n">03</span><div><h4>Domain &amp; professional email</h4><p>Connected the custom domain and set up matching business email, so the brand is consistent from the site to the inbox.</p></div></div>
+    <div class="wrow"><span class="n">04</span><div><h4>Built to keep shipping</h4><p>Structured so the bare-minimum site could go live fast, then grow with new sections and copy over time.</p></div></div>
+  </div>
+
+  <div class="ph">
+    <b>To flesh this out with you:</b><br>
+    · A screenshot or two of the real live site to swap in above<br>
+    · Your role in the words &amp; brand (did you write the copy, pick the palette?)<br>
+    · Any result worth naming (first client signed, leads from the site, launch date)
+  </div>
+
+  <div class="sitecard">
+    <div class="st"><h4>See it live</h4><span>eflowmerchgroup.com</span></div>
+    <a class="btn" href="https://eflowmerchgroup.com/" target="_blank" rel="noopener">visit the site ↗</a>
+  </div>
+
+  <footer class="foot">
+    <a class="back" href="/">back to <span>Autumn Wolfe</span></a>
+    <a class="btn" href="/#contact">get in touch ↗</a>
+  </footer>
+
+</div>
+</body>
+</html>
