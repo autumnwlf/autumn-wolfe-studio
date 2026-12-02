@@ -176,6 +176,10 @@ a.cc:hover .th{transform:translateY(-4px) rotate(-.4deg)}
 .filters button{font-family:var(--mono); font-size:12.5px; padding:11px 18px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--muted); cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--butter); color:var(--butter-ink); border-color:var(--butter)}
 .reel{display:grid; grid-template-columns:repeat(auto-fill,minmax(176px,1fr)); gap:18px}
+.reel-more{display:flex; justify-content:center; margin-top:30px}
+.reel-more button{font-family:var(--mono); font-size:12.5px; letter-spacing:.05em; padding:12px 28px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--muted); cursor:pointer; transition:border-color .2s,color .2s}
+.reel-more button:hover{border-color:var(--butter); color:var(--butter-ink)}
+.reel-more[hidden]{display:none}
 .channel{margin-top:clamp(40px,5vw,60px)}
 .chtop{display:flex; justify-content:space-between; align-items:baseline; border-top:1px solid var(--ink); padding-top:15px; margin-bottom:18px; font-family:var(--mono); font-size:13px}
 .chtop .idx{color:var(--blue-d); letter-spacing:.06em}
@@ -483,23 +487,24 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
       <button type="button" id="f-life" data-f="life" aria-pressed="false">lifestyle</button>
     </div>
     <div class="reel" id="reelGrid">
-      <div class="vid" data-c="brand"><div class="fr"><video class="media" src="media/youngla.mp4" poster="media/poster_youngla.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener" aria-label="YoungLA haul on TikTok"></a></div><h4>YoungLA haul</h4><span class="s">brand · ugc</span></div>
+      <div class="vid" data-feat data-c="brand"><div class="fr"><video class="media" src="media/youngla.mp4" poster="media/poster_youngla.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener" aria-label="YoungLA haul on TikTok"></a></div><h4>YoungLA haul</h4><span class="s">brand · ugc</span></div>
       <div class="vid" data-c="fitness"><div class="fr"><video class="media" src="media/upper.mp4" poster="media/poster_upper.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391" target="_blank" rel="noopener" aria-label="Workouts playlist on TikTok"></a></div><h4>Upper body routine</h4><span class="s">fitness</span></div>
       <div class="vid" data-c="fitness"><div class="fr"><video class="media" src="media/glute.mp4" poster="media/poster_glute.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391" target="_blank" rel="noopener" aria-label="Workouts playlist on TikTok"></a></div><h4>Training day</h4><span class="s">fitness</span></div>
       <div class="vid" data-c="life"><div class="fr"><video class="media" src="media/grwm.mp4" poster="media/poster_grwm.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener" aria-label="Morning GRWM on TikTok"></a></div><h4>Morning GRWM</h4><span class="s">lifestyle</span></div>
-      <div class="vid" data-c="life"><div class="fr"><video class="media" src="media/grocery.mp4" poster="media/poster_grocery.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener" aria-label="A day in the life on TikTok"></a></div><h4>A day in the life</h4><span class="s">lifestyle</span></div>
+      <div class="vid" data-feat data-c="life"><div class="fr"><video class="media" src="media/grocery.mp4" poster="media/poster_grocery.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener" aria-label="A day in the life on TikTok"></a></div><h4>A day in the life</h4><span class="s">lifestyle</span></div>
       <div class="vid" data-c="life"><div class="fr"><video class="media" src="media/reel_new1.mp4" poster="media/poster_new1.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener" aria-label="4AM morning vlog on TikTok"></a></div><h4>4AM morning vlog</h4><span class="s">lifestyle</span></div>
       <div class="vid" data-c="food"><div class="fr"><video class="media" src="media/clip_eat.mp4" poster="media/poster_eat.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%A5%91%20what%20i%20eat%20in%20a%20day-7595389497211194143" target="_blank" rel="noopener" aria-label="What I eat playlist on TikTok"></a></div><h4>What I eat in a day</h4><span class="s">recipes</span></div>
       <div class="vid" data-c="life"><div class="fr"><video class="media" src="media/reel_day.mp4" poster="media/poster_reel_day.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener" aria-label="A day with me on TikTok"></a></div><h4>A day with me</h4><span class="s">lifestyle</span></div>
-      <div class="vid" data-c="fitness"><div class="fr"><video class="media" src="media/reel_shoulders.mp4" poster="media/poster_reel_shoulders.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391" target="_blank" rel="noopener" aria-label="Shoulder day on TikTok"></a></div><h4>Shoulder day</h4><span class="s">fitness</span></div>
-      <div class="vid" data-c="food"><div class="fr"><video class="media" src="media/reel_breakfast.mp4" poster="media/poster_reel_breakfast.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%A5%91%20what%20i%20eat%20in%20a%20day-7595389497211194143" target="_blank" rel="noopener" aria-label="High-protein breakfast on TikTok"></a></div><h4>High-protein breakfast</h4><span class="s">recipes</span></div>
-      <div class="vid" data-c="brand"><div class="fr"><video class="media" src="media/reel_haul.mp4" poster="media/poster_reel_haul.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener" aria-label="Try-on haul on TikTok"></a></div><h4>Pink try-on haul</h4><span class="s">brand · ugc</span></div>
-      <div class="vid" data-c="fitness"><div class="fr"><video class="media" src="media/reel_vacation.mp4" poster="media/poster_reel_vacation.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391" target="_blank" rel="noopener" aria-label="Back after vacation on TikTok"></a></div><h4>Back after vacation</h4><span class="s">fitness</span></div>
+      <div class="vid" data-feat data-c="fitness"><div class="fr"><video class="media" src="media/reel_shoulders.mp4" poster="media/poster_reel_shoulders.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391" target="_blank" rel="noopener" aria-label="Shoulder day on TikTok"></a></div><h4>Shoulder day</h4><span class="s">fitness</span></div>
+      <div class="vid" data-feat data-c="food"><div class="fr"><video class="media" src="media/reel_breakfast.mp4" poster="media/poster_reel_breakfast.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%A5%91%20what%20i%20eat%20in%20a%20day-7595389497211194143" target="_blank" rel="noopener" aria-label="High-protein breakfast on TikTok"></a></div><h4>High-protein breakfast</h4><span class="s">recipes</span></div>
+      <div class="vid" data-feat data-c="brand"><div class="fr"><video class="media" src="media/reel_haul.mp4" poster="media/poster_reel_haul.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener" aria-label="Try-on haul on TikTok"></a></div><h4>Pink try-on haul</h4><span class="s">brand · ugc</span></div>
+      <div class="vid" data-feat data-c="fitness"><div class="fr"><video class="media" src="media/reel_vacation.mp4" poster="media/poster_reel_vacation.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391" target="_blank" rel="noopener" aria-label="Back after vacation on TikTok"></a></div><h4>Back after vacation</h4><span class="s">fitness</span></div>
       <div class="vid" data-c="food"><div class="fr"><video class="media" src="media/reel_snacks.mp4" poster="media/poster_reel_snacks.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%A5%91%20what%20i%20eat%20in%20a%20day-7595389497211194143" target="_blank" rel="noopener" aria-label="High-protein snacks on TikTok"></a></div><h4>High-protein snacks</h4><span class="s">recipes</span></div>
       <div class="vid" data-c="fitness"><div class="fr"><video class="media" src="media/reel_abs.mp4" poster="media/poster_reel_abs.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391" target="_blank" rel="noopener" aria-label="Ab circuit on TikTok"></a></div><h4>Ab circuit</h4><span class="s">fitness</span></div>
       <div class="vid" data-c="fitness"><div class="fr"><video class="media" src="media/reel_glutes2.mp4" poster="media/poster_reel_glutes2.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391" target="_blank" rel="noopener" aria-label="Glute burnout on TikTok"></a></div><h4>Glute burnout</h4><span class="s">fitness</span></div>
       <div class="vid" data-c="fitness"><div class="fr"><video class="media" src="media/reel_core.mp4" poster="media/poster_reel_core.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391" target="_blank" rel="noopener" aria-label="Core finisher on TikTok"></a></div><h4>Core finisher</h4><span class="s">fitness</span></div>
     </div>
+    <div class="reel-more"><button type="button" id="reelMore" aria-expanded="false" aria-controls="reelGrid"></button></div>
 
     <div class="channel">
       <div class="chtop"><span class="idx">[ on the channel ]</span><a class="chsub" href="https://www.youtube.com/@autumn.wl.735" target="_blank" rel="noopener">youtube ↗</a></div>
@@ -603,11 +608,25 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
 <script>
 (function(){
   var btns=document.querySelectorAll('.filters button'), items=document.querySelectorAll('#reelGrid .vid');
+  var moreBtn=document.getElementById('reelMore'), moreWrap=document.querySelector('.reel-more');
+  var cur='all', expanded=false, total=items.length;
+  function render(){
+    items.forEach(function(it){
+      var matches = (cur==='all' || it.getAttribute('data-c')===cur);
+      var show = matches && (cur!=='all' || expanded || it.hasAttribute('data-feat'));
+      it.hidden = !show;
+    });
+    moreWrap.hidden = (cur!=='all');
+    moreBtn.textContent = expanded ? 'show less' : 'show all ' + total + ' videos';
+    moreBtn.setAttribute('aria-expanded', expanded?'true':'false');
+  }
   btns.forEach(function(b){ b.addEventListener('click',function(){
-    var f=b.getAttribute('data-f');
+    cur=b.getAttribute('data-f'); expanded=false;
     btns.forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
-    items.forEach(function(it){ it.hidden = !(f==='all' || it.getAttribute('data-c')===f); });
+    render();
   }); });
+  moreBtn.addEventListener('click',function(){ expanded=!expanded; render(); if(!expanded){ document.getElementById('reelGrid').scrollIntoView({behavior:'smooth',block:'start'}); } });
+  render();
   var cb=document.getElementById('copyBtn');
   cb.addEventListener('click',function(){
     var el=document.getElementById('em');
