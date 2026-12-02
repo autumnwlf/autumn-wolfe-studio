@@ -143,8 +143,11 @@ a.cc:hover .th{transform:translateY(-4px) rotate(-.4deg)}
 .chip{font-family:var(--mono); font-size:11px; border:1px solid var(--line); border-radius:999px; padding:4px 10px; color:var(--muted); white-space:nowrap}
 .chip.hl{background:var(--butter); color:var(--butter-ink); border-color:var(--butter)}
 @media (max-width:820px){.concepts{grid-template-columns:1fr} .concepts .feat .th{flex:none}}
-.t-belli{aspect-ratio:4/3.2; max-width:100%; background:#F4DCE1; overflow:hidden}
-.t-belli .bcan{width:100%; height:100%; object-fit:cover; display:block}
+.t-belli{aspect-ratio:4/3.2; max-width:100%; background:#FFFFED; display:grid; place-items:center; padding:10%}
+.t-belli .belli-mark{display:flex; flex-direction:column; align-items:center; gap:clamp(16px,3vw,28px); width:100%}
+.t-belli .blogo{width:min(74%,280px)}
+.t-belli .flav{display:flex; gap:11px}
+.t-belli .flav span{width:13px; height:13px; border-radius:50%; display:block; box-shadow:inset 0 0 0 1px rgba(57,48,40,.06)}
 .bw{font-family:"Fraunces", "Cooper Black", Georgia, serif; font-weight:900; font-variation-settings:"SOFT" 100; letter-spacing:-.03em; line-height:1; display:inline-flex; align-items:baseline; font-size:clamp(72px,10vw,140px)}
 .bw .i{position:relative; display:inline-block}
 .bw .i b{position:absolute; left:50%; top:-.02em; width:.2em; height:.2em; border-radius:50%; background:#E52687; transform:translateX(-50%); box-shadow:.13em -.14em 0 -.045em #E52687}
@@ -163,13 +166,8 @@ a.cc:hover .th{transform:translateY(-4px) rotate(-.4deg)}
 .t-drone{aspect-ratio:16/10; max-width:100%; background:#17120f}
 .t-drone video{width:100%; height:100%; object-fit:cover; display:block}
 .t-drone .tc{color:#fff; background:rgba(0,0,0,.34); padding:3px 9px; border-radius:999px; backdrop-filter:blur(3px)}
-.t-eflow{aspect-ratio:16/10; max-width:100%; background:linear-gradient(180deg,#F7FAFE,#EAF1FD); display:flex; flex-direction:column}
-.t-eflow .mb{display:flex; align-items:center; gap:6px; padding:9px 12px; border-bottom:1px solid #DEE4EC; background:#EEF2F7}
-.t-eflow .mb i{width:7px; height:7px; border-radius:50%; background:#CBD3DF; display:block}
-.t-eflow .mb .u{margin-left:8px; font-family:var(--mono); font-size:10px; color:#6C7689; background:#fff; border:1px solid #DEE4EC; border-radius:999px; padding:3px 9px}
-.t-eflow .bd{flex:1; display:grid; place-items:center; text-align:center; padding:10px}
-.t-eflow .bd b{font-family:var(--display); font-weight:400; font-size:clamp(22px,3.4vw,34px); color:#13203A; line-height:1.04}
-.t-eflow .bd b em{font-style:italic; color:#2E6CF0}
+.t-eflow{aspect-ratio:16/10; max-width:100%; background:#EAF1FD; overflow:hidden}
+.t-eflow img{width:100%; height:100%; object-fit:cover; object-position:top center; display:block}
 .alsorow{margin-top:clamp(20px,3vw,30px); display:grid; grid-template-columns:auto 1fr; gap:clamp(14px,2vw,22px); align-items:center}
 .alsolab{font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.12em; text-transform:uppercase}
 .also{border:1px solid var(--line); border-radius:12px; padding:16px 20px; background:var(--surf)}
@@ -431,7 +429,10 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
     <div class="concepts">
       <a class="cc feat" href="/belli.html">
         <div class="th t-belli">
-          <img class="bcan" src="media/belli/can-cherry.png" alt="Belli sparkling tonic — cherry cola can">
+          <div class="belli-mark">
+            <img class="blogo" src="media/belli/concept1.png" alt="Belli — sparkling tonic">
+            <div class="flav" aria-hidden="true"><span style="background:#F28DC0"></span><span style="background:#9BB09A"></span><span style="background:#C98A96"></span><span style="background:#E8B088"></span></div>
+          </div>
         </div>
         <div class="top"><h3>Belli</h3><span class="chip hl">full identity</span></div>
         <p>A sparkling tonic brand. It started as my microeconomics cost model, then grew into a full identity — name, logo, palette and packaging direction.</p>
@@ -461,7 +462,7 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
     </div>
     <div class="work">
       <a class="cc" href="/eflow.html">
-        <div class="th t-eflow"><div class="mb"><i></i><i></i><i></i><span class="u">eflowmerchgroup.com</span></div><div class="bd"><b>Better payments.<br><em>Better flow.</em></b></div></div>
+        <div class="th t-eflow"><img src="media/eflow/hero.png" alt="E-FLOW — Better payments. Better flow."></div>
         <div class="top"><h3>E-<i>FLOW</i></h3><span class="chip">live site</span></div>
         <p>A payment-processing company that had to look trustworthy on day one. I designed and shipped the site in Framer, then wired up its domain and email.</p>
         <span class="go">case study →</span>
