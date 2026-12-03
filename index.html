@@ -172,15 +172,23 @@ a.cc:hover .th{transform:translateY(-4px) rotate(-.4deg)}
 .t-wolfe .blk{display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
 .t-wolfe .blk span{height:20px; background:#ECEEF0; border-left:3px solid #D9782E}
 
-.filters{position:relative; display:flex; flex-wrap:nowrap; gap:13px; align-items:center; margin-bottom:26px; overflow-x:auto; scrollbar-width:none; padding:2px 2px 13px}
-.filters::-webkit-scrollbar{display:none}
-.filters .ftrack{position:absolute; left:4px; right:4px; bottom:3px; height:2px; background:var(--line); border-radius:2px; overflow:hidden}
-.filters .ffill{position:absolute; left:0; top:0; height:100%; width:0; background:var(--gold); border-radius:2px; transition:width .12s linear}
-.filters button{position:relative; z-index:1; flex:0 0 auto; white-space:nowrap; font-family:var(--mono); font-size:12.5px; padding:11px 18px; border-radius:999px; border:1px solid var(--line); background:var(--base); color:var(--muted); cursor:pointer; transition:background .25s,color .25s,border-color .25s}
-.filters button[aria-pressed="true"]{background:var(--butter); color:var(--butter-ink); border-color:var(--butter)}
-.reel{display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x proximity; padding:4px 2px 10px; scrollbar-width:none; -webkit-mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 95%,transparent 100%); mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 95%,transparent 100%)}
+.folder{display:flex; align-items:stretch; margin-top:2px}
+.ftabs{display:flex; flex-direction:column; gap:9px; padding-top:18px; flex:0 0 auto; z-index:1}
+.ftab{font-family:var(--mono); font-size:12.5px; letter-spacing:.02em; text-align:left; white-space:nowrap; cursor:pointer; padding:12px 17px; border:1px solid var(--line); border-right-color:transparent; border-radius:11px 0 0 11px; background:var(--surf-2); color:var(--muted); margin-right:-1px; transition:background .2s,color .2s}
+.ftab:hover{color:var(--ink)}
+.ftab[aria-selected="true"]{background:var(--surf); color:var(--ink); border-right-color:var(--surf)}
+.fpanel{flex:1 1 auto; min-width:0; background:var(--surf); border:1px solid var(--line); border-radius:0 16px 16px 16px; padding:16px 0 16px 16px; overflow:hidden}
+.reel{display:flex; gap:15px; overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:4px; scrollbar-width:none}
 .reel::-webkit-scrollbar{display:none}
 .reel-more{display:none}
+@media(max-width:640px){
+  .folder{flex-direction:column}
+  .ftabs{flex-direction:row; flex-wrap:nowrap; gap:7px; padding:0; overflow-x:auto; scrollbar-width:none}
+  .ftabs::-webkit-scrollbar{display:none}
+  .ftab{flex:0 0 auto; border-radius:11px 11px 0 0; border:1px solid var(--line); border-bottom-color:transparent; margin-right:0; margin-bottom:-1px; padding:10px 15px}
+  .ftab[aria-selected="true"]{border-bottom-color:var(--surf)}
+  .fpanel{border-radius:0 0 16px 16px; padding:14px 0 14px 14px}
+}
 .channel{margin-top:clamp(40px,5vw,60px)}
 .chtop{display:flex; justify-content:space-between; align-items:baseline; border-top:1px solid var(--ink); padding-top:15px; margin-bottom:18px; font-family:var(--mono); font-size:13px}
 .chtop .idx{color:var(--blue-d); letter-spacing:.06em}
@@ -202,7 +210,7 @@ a.cc:hover .th{transform:translateY(-4px) rotate(-.4deg)}
 .chmore .chlink{font-family:var(--mono); font-size:13px; color:var(--blue-d); margin-top:4px}
 @media(max-width:760px){.chgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.chgrid{grid-template-columns:1fr}}
-.vid{display:flex; flex-direction:column; flex:0 0 clamp(188px,45vw,224px); scroll-snap-align:center}
+.vid{display:flex; flex-direction:column; flex:0 0 clamp(146px,34vw,174px); scroll-snap-align:start}
 .vid .fr{aspect-ratio:9/16; max-width:100%; border-radius:12px; box-shadow:var(--elev); display:grid; place-items:center; overflow:hidden; position:relative}
 .vid .fr .ph{left:10px; right:10px; bottom:10px; text-align:center}
 .vid h4{margin:13px 0 0; font-family:var(--display); font-weight:400; font-size:21px; line-height:1.12}
@@ -480,15 +488,16 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
       <div><span class="idx">[03] the reel</span><h2>shot, cut &amp; <span class="scr">posted</span></h2></div>
       <p>Partner content, originals and client edits — tap any to watch the full post.</p>
     </div>
-    <div class="filters" role="group" aria-label="Filter videos">
-      <button type="button" id="f-all" data-f="all" aria-pressed="true">all</button>
-      <button type="button" id="f-brand" data-f="brand" aria-pressed="false">brand / ugc</button>
-      <button type="button" id="f-fit" data-f="fitness" aria-pressed="false">fitness</button>
-      <button type="button" id="f-food" data-f="food" aria-pressed="false">recipes</button>
-      <button type="button" id="f-life" data-f="life" aria-pressed="false">lifestyle</button>
-      <span class="ftrack" aria-hidden="true"><span class="ffill"></span></span>
-    </div>
-    <div class="reel" id="reelGrid">
+    <div class="folder">
+      <div class="ftabs" role="tablist" aria-label="Filter videos">
+        <button class="ftab" type="button" role="tab" data-f="all" aria-selected="true">all</button>
+        <button class="ftab" type="button" role="tab" data-f="brand" aria-selected="false">brand / ugc</button>
+        <button class="ftab" type="button" role="tab" data-f="fitness" aria-selected="false">fitness</button>
+        <button class="ftab" type="button" role="tab" data-f="food" aria-selected="false">recipes</button>
+        <button class="ftab" type="button" role="tab" data-f="life" aria-selected="false">lifestyle</button>
+      </div>
+      <div class="fpanel">
+        <div class="reel" id="reelGrid">
       <div class="vid" data-feat data-c="brand"><div class="fr"><video class="media" src="media/youngla.mp4" poster="media/poster_youngla.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener" aria-label="YoungLA haul on TikTok"></a></div><h4>YoungLA haul</h4><span class="s">brand · ugc</span></div>
       <div class="vid" data-c="fitness"><div class="fr"><video class="media" src="media/upper.mp4" poster="media/poster_upper.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391" target="_blank" rel="noopener" aria-label="Workouts playlist on TikTok"></a></div><h4>Upper body routine</h4><span class="s">fitness</span></div>
       <div class="vid" data-c="fitness"><div class="fr"><video class="media" src="media/glute.mp4" poster="media/poster_glute.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391" target="_blank" rel="noopener" aria-label="Workouts playlist on TikTok"></a></div><h4>Training day</h4><span class="s">fitness</span></div>
@@ -505,6 +514,8 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
       <div class="vid" data-c="fitness"><div class="fr"><video class="media" src="media/reel_abs.mp4" poster="media/poster_reel_abs.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391" target="_blank" rel="noopener" aria-label="Ab circuit on TikTok"></a></div><h4>Ab circuit</h4><span class="s">fitness</span></div>
       <div class="vid" data-c="fitness"><div class="fr"><video class="media" src="media/reel_glutes2.mp4" poster="media/poster_reel_glutes2.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391" target="_blank" rel="noopener" aria-label="Glute burnout on TikTok"></a></div><h4>Glute burnout</h4><span class="s">fitness</span></div>
       <div class="vid" data-c="fitness"><div class="fr"><video class="media" src="media/reel_core.mp4" poster="media/poster_reel_core.jpg" muted loop playsinline preload="none"></video><a class="watch" href="https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391" target="_blank" rel="noopener" aria-label="Core finisher on TikTok"></a></div><h4>Core finisher</h4><span class="s">fitness</span></div>
+        </div>
+      </div>
     </div>
 
     <div class="channel">
@@ -609,52 +620,16 @@ footer .colo{display:inline-flex; align-items:center; gap:8px}
 <script>
 (function(){
   var reel=document.getElementById('reelGrid');
-  var btns=[].slice.call(document.querySelectorAll('.filters button'));
-  var fill=document.querySelector('.filters .ffill');
+  var tabs=[].slice.call(document.querySelectorAll('.ftab'));
   if(reel){
     var items=[].slice.call(reel.querySelectorAll('.vid'));
-    var order=['brand','fitness','food','life'];
-    items.sort(function(a,b){ return order.indexOf(a.getAttribute('data-c'))-order.indexOf(b.getAttribute('data-c')); });
-    items.forEach(function(it){ reel.appendChild(it); });
-    function activeCat(){
-      var mx=reel.scrollWidth-reel.clientWidth;
-      if(mx>0 && reel.scrollLeft>=mx-4) return items[items.length-1].getAttribute('data-c');
-      var pt=reel.scrollLeft+reel.clientWidth*0.33, best=items[0], bd=1e9, hit=null;
-      items.forEach(function(it){ var l=it.offsetLeft, r=l+it.offsetWidth; if(pt>=l&&pt<r)hit=it; var d=Math.min(Math.abs(pt-l),Math.abs(pt-r)); if(d<bd){bd=d;best=it;} });
-      return (hit||best).getAttribute('data-c');
+    function show(cat){
+      items.forEach(function(it){ it.hidden = !(cat==='all' || it.getAttribute('data-c')===cat); });
+      tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('data-f')===cat?'true':'false'); });
+      reel.scrollLeft=0;
     }
-    function update(){
-      var max=reel.scrollWidth-reel.clientWidth, prog=max>0?reel.scrollLeft/max:0;
-      if(fill) fill.style.width=(Math.max(0,Math.min(1,prog))*100).toFixed(1)+'%';
-      var cat=activeCat();
-      btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-f')===cat?'true':'false'); });
-    }
-    var paused=false, pT=null;
-    function pauseAuto(ms){ paused=true; if(pT)clearTimeout(pT); pT=ms?setTimeout(function(){paused=false;pT=null;},ms):null; }
-    reel.addEventListener('scroll',function(){ update(); },{passive:true});
-    ['pointerdown','touchstart','wheel'].forEach(function(ev){ reel.addEventListener(ev,function(){ pauseAuto(4500); },{passive:true}); });
-    reel.addEventListener('mouseenter',function(){ paused=true; });
-    reel.addEventListener('mouseleave',function(){ if(!pT) paused=false; });
-    btns.forEach(function(b){ b.addEventListener('click',function(){
-      pauseAuto(5000);
-      var f=b.getAttribute('data-f');
-      var t=(f==='all')?items[0]:items.filter(function(it){return it.getAttribute('data-c')===f;})[0];
-      if(t){ reel.scrollTo({left:Math.max(0,t.offsetLeft-10),behavior:'smooth'}); }
-    }); });
-    update();
-    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!reduce){
-      (function tick(){
-        if(!paused){
-          var max=reel.scrollWidth-reel.clientWidth;
-          if(max>2){
-            if(reel.scrollLeft>=max-1){ pauseAuto(1400); reel.scrollTo({left:0,behavior:'smooth'}); }
-            else { reel.scrollLeft=reel.scrollLeft+1.2; }
-          }
-        }
-        requestAnimationFrame(tick);
-      })();
-    }
+    tabs.forEach(function(t){ t.addEventListener('click',function(){ show(t.getAttribute('data-f')); }); });
+    show('all');
   }
   var cb=document.getElementById('copyBtn');
   cb.addEventListener('click',function(){
