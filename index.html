@@ -121,6 +121,12 @@ section{padding-top:clamp(72px,10vw,124px)}
 .concepts{display:grid; grid-template-columns:1.3fr 1fr; gap:clamp(16px,2.4vw,28px); align-items:stretch}
 .concepts .stack{display:flex; flex-direction:column; gap:clamp(16px,2.4vw,28px); justify-content:space-between}
 .concepts .feat .th{flex:1 1 auto; min-height:260px}
+.concepts.solo{grid-template-columns:1fr}
+@media(min-width:900px){.concepts.solo .feat{display:grid; grid-template-columns:1.35fr 1fr; column-gap:clamp(24px,3.4vw,48px); row-gap:14px; align-content:center}
+.concepts.solo .feat{grid-template-rows:1fr auto auto auto auto 1fr}
+.concepts.solo .feat .th{grid-column:1; grid-row:1 / -1; min-height:380px}
+.concepts.solo .feat > :not(.th){grid-column:2}
+.concepts.solo .feat .top{grid-row:2}.concepts.solo .feat > p{grid-row:3}.concepts.solo .feat .chips{grid-row:4}.concepts.solo .feat .go{grid-row:5; justify-self:start}}
 .cc{display:flex; flex-direction:column; gap:12px; text-decoration:none}
 .cc .th{border-radius:12px; overflow:hidden; box-shadow:var(--elev); position:relative; display:grid; place-items:center; transition:transform .45s ease}
 a.cc:hover .th{transform:translateY(-4px) rotate(-.4deg)}
@@ -514,17 +520,17 @@ body{transition:background-color .5s ease, color .5s ease}
     <div class="roles">
       <div class="role"><span class="idx">[a]</span><h3>creator &amp; brand athlete<small>45K+ on tiktok · ~10 partner videos a month</small></h3><ul><li>Athlete partner with DFYNE and EHPlabs</li><li>Original series: Mic'd Up Mat, Snatched Series, Back to Basics</li><li>Recipes, nutrition, GRWM, what I eat in a day</li></ul></div>
       <div class="role"><span class="idx">[b]</span><h3>brand &amp; web designer<small>identity · framer · email</small></h3><ul><li>Full brand identities, from logo to launch email</li><li>Framer websites and templates</li><li>Social ad sets and email campaigns</li></ul></div>
-      <div class="role"><span class="idx">[c]</span><h3>video editor &amp; photographer<small>sony zv-e10 · capcut</small></h3><ul><li>Drone footage edits for Stone &amp; Water, a landscape design studio</li><li>30–60 second cuts for websites, Reels and TikTok</li><li>Beat-synced, scrapbook-style editing</li></ul></div>
+      <div class="role"><span class="idx">[c]</span><h3>video editor &amp; photographer<small>sony zv-e10 · capcut</small></h3><ul><li>Drone footage edits for Stone &amp; Water, a luxury landscape company</li><li>30–60 second cuts for websites, Reels and TikTok</li><li>Beat-synced, scrapbook-style editing</li></ul></div>
       <div class="role"><span class="idx">[d]</span><h3>marketing &amp; strategy<small>planning · copy · seo</small></h3><ul><li>A Notion content system with 10 pillars and reusable scripts</li><li>B2B technical content for a family insulation business</li><li>Local SEO research for W Aesthetics, a med spa</li></ul></div>
     </div>
   </section>
 
   <section id="concepts">
     <div class="sh">
-      <div><span class="idx">[01] brand concepts</span><h2>brands i <span class="scr">invented</span></h2></div>
-      <p>Self-initiated identities, each built from strategy to finished pieces: logo, packaging, website, emails and ads. They show how I'd handle a real client's launch.</p>
+      <div><span class="idx">[01] brand concepts</span><h2>a brand i <span class="scr">invented</span></h2></div>
+      <p>A self-initiated identity, built from the numbers up to finished packaging — the way I'd handle a real client's launch.</p>
     </div>
-    <div class="concepts">
+    <div class="concepts solo">
       <a class="cc feat" href="/belli.html">
         <div class="th t-belli">
           <div class="belli-mark">
@@ -537,13 +543,6 @@ body{transition:background-color .5s ease, color .5s ease}
         <div class="chips"><span class="chip">naming</span><span class="chip">identity</span><span class="chip">palette</span><span class="chip">packaging</span></div>
         <span class="go">view case study ↗</span>
       </a>
-      <div class="stack">
-      <div class="cc">
-        <div class="th t-day"><span class="dsun" aria-hidden="true"></span><span class="dword">Daybreak</span></div>
-        <div class="top"><h3>Daybreak <i>Coffee Co.</i></h3><span class="chip hl">redesign</span></div>
-        <p>A South Congress café. Rejected by the Framer Marketplace, then rebuilt around one idea: sunrise.</p>
-      </div>
-      </div>
     </div>
   </section>
 
@@ -661,10 +660,10 @@ body{transition:background-color .5s ease, color .5s ease}
         <div class="kv"><span>CapCut</span><span>editing, desktop + mobile</span></div>
         <div class="kv"><span>Sony ZV-E10</span><span>11mm f/1.8 lens</span></div>
         <div class="kv"><span>Notion</span><span>content systems</span></div>
-        <div class="kv"><span>HTML / CSS</span><span>mockups + tweaks</span></div>
+        <div class="kv"><span>HTML / CSS / JS</span><span>hand-coded this site</span></div>
       </div>
       <div class="col"><h3>Education <span class="idx">[school]</span></h3>
-        <div class="kv"><span>UT High School</span><span>online diploma, in progress</span></div>
+        <div class="kv"><span>UT High School</span><span>online diploma, May 2027</span></div>
         <div class="kv"><span>McMurry University</span><span>dual-credit</span></div>
         <div class="kv"><span>Principles of Microeconomics</span><span>where Belli began</span></div>
         <div class="kv"><span>AP Macroeconomics</span><span>+ AP Statistics</span></div>
