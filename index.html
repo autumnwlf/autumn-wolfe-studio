@@ -354,9 +354,9 @@ footer{padding-bottom:0!important}
 /* ===== say hi: layout variants ===== */
 .hi-side{display:none}
 footer .fcol{width:100%}
-:root[data-hi] footer .fcol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,5vw,80px);align-items:center}
-:root[data-hi] footer .fcol>*{grid-column:1}
-:root[data-hi] footer .fcol>.hi-side{grid-column:2;grid-row:1 / span 4}
+:root:is([data-hi=postcard],[data-hi=subjects]) footer .fcol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,5vw,80px);align-items:center}
+:root:is([data-hi=postcard],[data-hi=subjects]) footer .fcol>*{grid-column:1}
+:root:is([data-hi=postcard],[data-hi=subjects]) footer .fcol>.hi-side{grid-column:2;grid-row:1 / span 4}
 :root[data-hi=postcard] .hi-post{display:block}
 :root[data-hi=subjects] .hi-subj{display:block}
 :root[data-hi=big] footer .fcol{display:flex}
@@ -380,7 +380,7 @@ footer .fcol{width:100%}
 .hi-big a{display:block;font-family:var(--display);font-size:clamp(38px,8.2vw,118px);line-height:.95;letter-spacing:-.01em;color:var(--ink);text-decoration:none;word-break:break-all}
 .hi-big a:hover{color:var(--blue-d)}
 :root[data-hi=big] footer .email{display:none}
-@media(max-width:820px){:root[data-hi] footer .fcol{display:flex;flex-direction:column}.hi-post{justify-self:stretch;max-width:none}}
+@media(max-width:820px){:root:is([data-hi=postcard],[data-hi=subjects]) footer .fcol{display:flex;flex-direction:column}.hi-post{justify-self:stretch;max-width:none}}
 /* ===== footer horizon ===== */
 .horizon .hzc,.horizon canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 </style>
