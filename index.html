@@ -1415,7 +1415,7 @@ tb.addEventListener('click',function(){var n=R.getAttribute('data-theme')==='dar
 document.querySelectorAll('.book').forEach(function(b){b.addEventListener('click',function(){var o=b.classList.contains('open');document.querySelectorAll('.book.open').forEach(function(x){x.classList.remove('open')});if(!o)b.classList.add('open');});});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||typeof Lenis==='undefined')return;
 var f=document.querySelector('.rv-feed .feed');document.querySelectorAll('.feed').forEach(function(x){x.setAttribute('data-lenis-prevent','')});
-var lenis=new Lenis({lerp:.09,smoothWheel:true,anchors:{offset:-70}});window.__lenis=lenis;
+var lenis=new Lenis({lerp:.09,smoothWheel:true});window.__lenis=lenis;document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length<2)return;var t=document.querySelector(id);if(!t)return;e.preventDefault();lenis.scrollTo(t,{offset:-70,duration:1.2});history.replaceState(null,'',id);});
 function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
 })();</script>
 </body>
