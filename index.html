@@ -104,35 +104,51 @@
 @media(max-width:560px){.notes{grid-template-columns:1fr}.note.wide{grid-column:auto}}
 @media (prefers-reduced-motion:reduce){.note{transition:none}}
 
-/* ===== reel layout variants ===== */
-.rv-feed .fp2{border-radius:18px!important}
-.rv-feed .feedwrap{grid-template-columns:auto minmax(0,400px);justify-content:center}
+/* ===== reel layout variants (v2) ===== */
 .ftab .cnt{margin-left:8px;opacity:.55;font-size:.92em}
-/* side (fixed): tabs hang off the panel, rounded everywhere */
-:root:not([data-rl]) .rv-feed .ftabs2,:root[data-rl=side] .rv-feed .ftabs2{padding-top:26px}
-/* top tabs */
-:root[data-rl=top] .rv-feed .folder{flex-direction:column}
-:root[data-rl=top] .rv-feed .ftabs2{flex-direction:row;padding:0 0 0 22px;gap:6px;overflow-x:auto;scrollbar-width:none}
-:root[data-rl=top] .rv-feed .ftab{border-radius:12px 12px 0 0;border-right-color:var(--line);border-bottom-color:transparent;margin:0 0 -1px}
-:root[data-rl=top] .rv-feed .ftab[aria-selected=true]{border-bottom-color:var(--surf)}
-/* pill bar */
-:root[data-rl=pill] .rv-feed .folder{flex-direction:column;align-items:center;gap:22px}
-:root[data-rl=pill] .rv-feed .ftabs2{flex-direction:row;padding:5px;gap:2px;background:var(--surf-2);border:1px solid var(--line);border-radius:99px;max-width:100%;overflow-x:auto;scrollbar-width:none}
-:root[data-rl=pill] .rv-feed .ftab{border:0;border-radius:99px;margin:0;background:transparent;padding:10px 16px}
-:root[data-rl=pill] .rv-feed .ftab[aria-selected=true]{background:var(--ink);color:var(--base)}
-:root[data-rl=pill] .rv-feed .fp2{background:transparent;border:0;padding:6px 0 0!important;width:100%}
-/* index list */
-:root[data-rl=index] .rv-feed .folder{display:grid;grid-template-columns:minmax(170px,220px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-:root[data-rl=index] .rv-feed .ftabs2{padding:0;gap:0;border-top:1px solid var(--line)}
-:root[data-rl=index] .rv-feed .ftab{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;background:transparent;padding:15px 4px;font-family:var(--display);font-size:24px;letter-spacing:0;display:flex;justify-content:space-between;transition:padding .25s,color .2s}
-:root[data-rl=index] .rv-feed .ftab .cnt{font-family:var(--mono);font-size:12px;align-self:center}
-:root[data-rl=index] .rv-feed .ftab[aria-selected=true]{color:var(--ink);padding-left:14px;background:transparent}
-:root[data-rl=index] .rv-feed .ftab[aria-selected=true]::before{content:"";position:absolute;left:0;margin-top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
-:root[data-rl=index] .rv-feed .ftab{position:relative}
-:root[data-rl=index] .rv-feed .fp2{background:transparent;border:0;padding:0!important}
-@media(max-width:760px){:root[data-rl=index] .rv-feed .folder{grid-template-columns:1fr}:root[data-rl=index] .rv-feed .ftabs2{flex-direction:row;overflow-x:auto;border-top:0}:root[data-rl=index] .rv-feed .ftab{font-size:19px;padding:10px 12px;border-bottom-width:2px;border-bottom-color:transparent}:root[data-rl=index] .rv-feed .ftab[aria-selected=true]{border-bottom-color:var(--ink);padding-left:12px}:root[data-rl=index] .rv-feed .ftab::before{display:none}}
-@media(max-width:640px){:root:not([data-rl]) .rv-feed .ftabs2,:root[data-rl=side] .rv-feed .ftabs2{padding:0 0 0 14px}}
-
+.rv-feed .fp2,.rv-feed .feedwrap{display:contents}
+.rv-feed .folder{display:grid;column-gap:clamp(24px,4vw,60px);row-gap:14px;align-items:center;margin-top:8px}
+.rv-feed .devstage{grid-area:phone}
+.rv-feed .nowp{grid-area:info;align-self:end}
+.rv-feed .npq{grid-area:queue;align-self:start}
+.rv-feed .ftabs2{grid-area:tabs;padding:0;margin:0}
+.rv-feed .np-btn{margin:16px 0 0}
+.npq .np-list{margin-top:10px}
+/* shared pill look */
+:root[data-rl^=pill] .rv-feed .ftab{border:0;border-radius:99px;margin:0;background:transparent;padding:10px 16px;transition:background .25s,color .25s}
+:root[data-rl^=pill] .rv-feed .ftab:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+:root[data-rl^=pill] .rv-feed .ftab[aria-selected=true]{background:var(--ink);color:var(--base)}
+/* index */
+:root:not([data-rl]) .rv-feed .folder,:root[data-rl=index] .rv-feed .folder,:root[data-rl=pill-stack] .rv-feed .folder{grid-template-columns:minmax(170px,210px) auto minmax(0,1fr);grid-template-areas:"tabs phone info" "tabs phone queue"}
+:root:not([data-rl]) .rv-feed .ftabs2,:root[data-rl=index] .rv-feed .ftabs2{border-top:1px solid var(--line);gap:0}
+:root:not([data-rl]) .rv-feed .ftab,:root[data-rl=index] .rv-feed .ftab{position:relative;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;background:transparent;padding:15px 4px;font-family:var(--display);font-size:24px;letter-spacing:0;display:flex;justify-content:space-between;transition:padding .25s,color .2s}
+:root:not([data-rl]) .rv-feed .ftab .cnt,:root[data-rl=index] .rv-feed .ftab .cnt{font-family:var(--mono);font-size:12px;align-self:center}
+:root:not([data-rl]) .rv-feed .ftab[aria-selected=true],:root[data-rl=index] .rv-feed .ftab[aria-selected=true]{color:var(--ink);padding-left:16px}
+:root:not([data-rl]) .rv-feed .ftab[aria-selected=true]::before,:root[data-rl=index] .rv-feed .ftab[aria-selected=true]::before{content:"";position:absolute;left:2px;top:50%;margin-top:-3px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+/* pill stack: vertical pills in a soft tray */
+:root[data-rl=pill-stack] .rv-feed .ftabs2{flex-direction:column;gap:3px;padding:6px;background:var(--surf-2);border:1px solid var(--line);border-radius:24px}
+:root[data-rl=pill-stack] .rv-feed .ftab{display:flex;justify-content:space-between;font-size:13px}
+/* pill split: pill on top of the text column, phone on the right */
+:root[data-rl=pill-split] .rv-feed .folder{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"tabs phone" "info phone" "queue phone";grid-template-rows:auto auto 1fr;column-gap:clamp(30px,6vw,90px)}
+:root[data-rl=pill-split] .rv-feed .ftabs2{flex-direction:row;flex-wrap:wrap;justify-self:start;align-self:end;padding:5px;gap:2px;background:var(--surf-2);border:1px solid var(--line);border-radius:28px}
+:root[data-rl=pill-split] .rv-feed .nowp{align-self:start;margin-top:18px}
+/* pill trio: centered pill, queue | phone | now playing */
+:root[data-rl=pill-trio] .rv-feed .folder{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"tabs tabs tabs" "queue phone info"}
+:root[data-rl=pill-trio] .rv-feed .ftabs2{flex-direction:row;justify-self:center;padding:5px;gap:2px;background:var(--surf-2);border:1px solid var(--line);border-radius:99px;margin-bottom:18px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+:root[data-rl=pill-trio] .rv-feed .nowp{align-self:center}
+:root[data-rl=pill-trio] .rv-feed .npq{align-self:center;justify-self:end;text-align:right}
+:root[data-rl=pill-trio] .rv-feed .npq .np-list button{flex-direction:row-reverse}
+@media(max-width:860px){
+ .rv-feed .folder,:root[data-rl] .rv-feed .folder{grid-template-columns:1fr!important;grid-template-areas:"tabs" "phone" "info"!important}
+ .rv-feed .npq{display:none}
+ .rv-feed .ftabs2,:root[data-rl] .rv-feed .ftabs2{flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto;justify-self:stretch!important;scrollbar-width:none;border-top:0!important}
+ :root:not([data-rl]) .rv-feed .ftab,:root[data-rl=index] .rv-feed .ftab{font-size:19px;padding:8px 12px;border-bottom:2px solid transparent;flex:none}
+ :root:not([data-rl]) .rv-feed .ftab[aria-selected=true],:root[data-rl=index] .rv-feed .ftab[aria-selected=true]{border-bottom-color:var(--ink);padding-left:12px}
+ :root:not([data-rl]) .rv-feed .ftab::before,:root[data-rl=index] .rv-feed .ftab::before{display:none}
+ :root[data-rl^=pill] .rv-feed .ftab{flex:none}
+ .rv-feed .nowp{text-align:center;align-items:center;align-self:start!important}
+ .rv-feed .np-btn{justify-content:center}
+}
 /* ===== about: combined layout option ===== */
 .note-photo{display:none;padding:10px 10px 46px;background:#FFFDF8}
 .note-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:3px}
@@ -742,9 +758,9 @@ body{transition:background-color .5s ease, color .5s ease}
               <h3 class="np-t">YoungLA haul</h3>
               <span class="np-c">brand · ugc</span>
               <div class="np-btn"><button type="button" class="np-prev" aria-label="Previous video">↑</button><button type="button" class="np-next" aria-label="Next video">↓</button><a class="np-watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener">watch the full post ↗</a></div>
-              <span class="idx np-up">up next</span>
-              <ul class="np-list"></ul>
             </div>
+            <div class="npq"><span class="idx np-up">up next</span>
+              <ul class="np-list"></ul></div>
           </div>
         </div>
       </div>
