@@ -5,7 +5,101 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Autumn Wolfe — content creator, brand athlete and designer in Austin, TX.">
 <script>try{document.documentElement.setAttribute('data-place',(window.innerWidth||1200)<900?'side':'bg');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mintro');}catch(e){}</script>
-<style>html{color-scheme:light;-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>html{color-scheme:light;-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ===== reel: phone feeds ===== */
+.rv{display:none}
+:root:not([data-reel]) .rv-feed,:root[data-reel=feed] .rv-feed{display:block}
+:root[data-reel=strip] .rv-strip{display:block}
+:root[data-reel=three] .rv-three{display:block}
+.fp2{padding:clamp(18px,3vw,34px)!important}
+.feedwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4.5vw,64px);align-items:center}
+.devstage{perspective:1400px;display:grid;justify-items:center;position:relative;padding-bottom:26px}
+.dev{--w:clamp(230px,23vw,290px);width:var(--w);aspect-ratio:9/19.2;border-radius:calc(var(--w)*.165);padding:calc(var(--w)*.032);position:relative;
+ background:linear-gradient(150deg,#4a4541 0%,#151312 22%,#2c2826 55%,#0d0c0b 80%,#3b3632 100%);
+ box-shadow:inset 0 0 0 1.4px rgba(255,255,255,.16),inset 0 0 0 calc(var(--w)*.012) #050505,0 40px 70px -34px rgba(40,30,20,.55),0 14px 26px -16px rgba(40,30,20,.4);
+ transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .6s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.dev::before,.dev::after{content:"";position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#2a2624,#5a544f)}
+.dev::before{right:-2px;top:26%;height:13%}
+.dev::after{left:-2px;top:20%;height:7%;box-shadow:0 calc(var(--w)*.13) 0 #3a3532,0 calc(var(--w)*.24) 0 #3a3532}
+.dev .scr{position:relative;width:100%;height:100%;border-radius:calc(var(--w)*.135);overflow:hidden;background:#0b0a09;isolation:isolate}
+.island{position:absolute;top:2.1%;left:50%;transform:translateX(-50%);width:31%;height:3.3%;background:#000;border-radius:99px;z-index:8}
+.glare{position:absolute;inset:0;pointer-events:none;z-index:9;background:linear-gradient(var(--ga,118deg),rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 28%,transparent 46%);mix-blend-mode:screen}
+.devstage .shadow{position:absolute;bottom:4px;left:50%;width:70%;height:22px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(40,30,20,.32),transparent);filter:blur(4px);transition:opacity .5s,transform .5s}
+@keyframes devfloat{0%,100%{--ty:0px}50%{--ty:-7px}}
+@property --ty{syntax:"<length>";inherits:false;initial-value:0px}
+.dev.idle{animation:devfloat 5.5s ease-in-out infinite}
+/* feed */
+.feed{position:absolute;inset:0;overflow:hidden;touch-action:pan-x}
+.card{position:absolute;left:5%;right:5%;top:8.5%;height:83%;border-radius:calc(var(--w)*.075);overflow:hidden;background:#1a1613;
+ transform:translateY(calc(var(--o)*104%)) scale(var(--sc,1));opacity:var(--op,1);transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s;will-change:transform}
+.card.jump{transition:none}
+.card video,.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .ov{position:absolute;left:0;right:0;bottom:0;padding:38% 9% 8%;background:linear-gradient(transparent,rgba(10,8,6,.78));color:#fff;z-index:2;font-size:calc(var(--w)*.047);line-height:1.3}
+.card .who{display:flex;align-items:center;gap:6px;font-weight:600;margin-bottom:3px}
+.card .av{width:1.55em;height:1.55em;border-radius:50%;background:#FAF0BF;color:#393028;display:grid;place-items:center;font-family:var(--display);font-size:1.05em}
+.card .ct{display:block;opacity:.9}
+.card .cc{display:inline-block;margin-top:5px;font-family:var(--mono);font-size:.82em;opacity:.75}
+.card .rail{position:absolute;right:6%;bottom:30%;display:grid;gap:12px;z-index:2;color:#fff;opacity:.9}
+.card .rail svg{width:calc(var(--w)*.075);height:auto;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.bars{position:absolute;left:8%;right:8%;top:5.8%;display:flex;gap:3px;z-index:7}
+.bars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.32);overflow:hidden;position:relative}
+.bars i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(var(--p,0))}
+.paused-ico{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);z-index:7;width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.4);display:grid;place-items:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.paused .paused-ico{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.paused-ico::before{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.feed:focus-visible{outline:2px solid var(--blue-d);outline-offset:-2px}
+/* now playing */
+.nowp{display:flex;flex-direction:column;gap:6px;min-width:0}
+.np-t{font-size:clamp(34px,4vw,52px);line-height:1;margin:4px 0 2px}
+.np-c{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.np-btn{display:flex;gap:8px;align-items:center;margin:18px 0 26px;flex-wrap:wrap}
+.np-btn button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--base);color:var(--ink);font-size:17px;cursor:pointer}
+.np-btn button:hover{background:var(--ink);color:var(--base)}
+.np-watch{margin-left:6px;font-family:var(--mono);font-size:13px;color:var(--blue-d);text-decoration:none;border-bottom:1px solid currentColor}
+.np-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.np-list button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;width:100%;padding:6px;border-radius:12px;transition:background .2s}
+.np-list button:hover{background:var(--surf-2)}
+.np-list button:focus-visible{outline:2px solid var(--blue-d)}
+.np-list img{width:38px;height:56px;object-fit:cover;border-radius:7px;flex:none}
+.np-list b{font-family:var(--display);font-weight:400;font-size:20px;display:block;line-height:1.1}
+.np-list span{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+@media(max-width:760px){.feedwrap{grid-template-columns:1fr}.nowp{text-align:center;align-items:center}.np-list{display:none}.np-btn{margin:10px 0 0;justify-content:center}.np-up{display:none}}
+/* three phones */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,28px);align-items:end;padding-top:10px}
+.tph{margin:0;display:grid;justify-items:center}
+.tph .dev{--w:clamp(200px,20vw,258px)}
+.tph:first-child .devstage{transform:rotate(-3deg)}
+.tph:last-child .devstage{transform:rotate(3deg)}
+.tph.mid{transform:translateY(-18px)}
+.tph figcaption{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:4px}
+.tph figcaption .scr{font-size:40px;line-height:1;color:var(--blue-d)}
+@media(max-width:860px){.trio{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:16px 8px}.tph{flex:0 0 78%;scroll-snap-align:center}.tph.mid{transform:none}.tph .devstage{transform:none!important}}
+/* youtube device */
+.ytv{display:none}
+:root:not([data-yt]) .ytv-dev,:root[data-yt=device] .ytv-dev{display:block}
+:root[data-yt=thumbs] .ytv-old{display:block}
+.ytlay{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.ytstage{perspective:1600px;position:relative;display:grid;justify-items:center;padding-bottom:26px}
+.dev.land{--w:min(100%,640px);aspect-ratio:19.2/9;border-radius:calc(var(--w)*.075);padding:calc(var(--w)*.016)}
+.ytstage .dev.land{width:min(100%,640px)}
+.dev.land .scr{border-radius:calc(var(--w)*.062)}
+.dev.land .island{top:50%;left:2.2%;transform:translateY(-50%);width:3.4%;height:30%}
+.dev.land::before{right:auto;left:26%;top:-2px;width:13%;height:3px}
+.dev.land::after{display:none}
+.ytscreen,.ytscreen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytscreen iframe{transform:scale(1.02)}
+.ytscreen .ytfb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#d9d1c6;font-family:var(--mono);font-size:13px;padding:20px;background:radial-gradient(circle at 50% 40%,#2b2521,#0e0c0b)}
+.ytcover{position:absolute;inset:0;z-index:6}
+.ytcover::after{content:"▶ watch with sound";position:absolute;right:5%;bottom:7%;font-family:var(--mono);font-size:12px;color:#fff;background:rgba(0,0,0,.5);padding:7px 11px;border-radius:99px;backdrop-filter:blur(6px)}
+.ytside{display:grid;gap:10px}
+.ytpick{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surf);transition:border-color .2s,background .2s}
+.ytpick b{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.1}
+.ytpick span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.ytpick.on{border-color:var(--ink);background:var(--base)}
+.ytpick:focus-visible{outline:2px solid var(--blue-d)}
+@media(max-width:760px){.ytlay{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.dev,.card{transition:none!important;animation:none!important}}
+</style>
 <title>Autumn Wolfe Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -579,6 +673,7 @@ body{transition:background-color .5s ease, color .5s ease}
       <div><span class="idx">[03] the reel</span><h2>shot, cut &amp; <span class="scr">posted</span></h2></div>
       <p>Partner content, originals and client edits — tap any to watch the full post.</p>
     </div>
+    <div class="rv rv-strip">
     <div class="folder">
       <div class="ftabs" role="tablist" aria-label="Filter videos">
         <button class="ftab" type="button" role="tab" data-f="all" aria-selected="true">all</button>
@@ -609,8 +704,41 @@ body{transition:background-color .5s ease, color .5s ease}
       </div>
     </div>
 
+    </div>
+    <div class="rv rv-feed">
+      <div class="folder">
+        <div class="ftabs ftabs2" role="tablist" aria-label="Filter videos">
+          <button class="ftab" type="button" role="tab" data-f="all" aria-selected="true">all</button>
+          <button class="ftab" type="button" role="tab" data-f="brand" aria-selected="false">brand / ugc</button>
+          <button class="ftab" type="button" role="tab" data-f="fitness" aria-selected="false">fitness</button>
+          <button class="ftab" type="button" role="tab" data-f="food" aria-selected="false">recipes</button>
+          <button class="ftab" type="button" role="tab" data-f="life" aria-selected="false">lifestyle</button>
+        </div>
+        <div class="fpanel fp2">
+          <div class="feedwrap">
+            <div class="devstage" data-feed="main"></div>
+            <div class="nowp" aria-live="polite">
+              <span class="idx np-n">01 / 16</span>
+              <h3 class="np-t">YoungLA haul</h3>
+              <span class="np-c">brand · ugc</span>
+              <div class="np-btn"><button type="button" class="np-prev" aria-label="Previous video">↑</button><button type="button" class="np-next" aria-label="Next video">↓</button><a class="np-watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener">watch the full post ↗</a></div>
+              <span class="idx np-up">up next</span>
+              <ul class="np-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="rv rv-three">
+      <div class="trio">
+        <figure class="tph"><div class="devstage" data-feed="fitness"></div><figcaption><span class="scr">train</span><span class="idx">fitness</span></figcaption></figure>
+        <figure class="tph mid"><div class="devstage" data-feed="food"></div><figcaption><span class="scr">eat</span><span class="idx">recipes</span></figcaption></figure>
+        <figure class="tph"><div class="devstage" data-feed="lifebrand"></div><figcaption><span class="scr">live</span><span class="idx">lifestyle + brand</span></figcaption></figure>
+      </div>
+    </div>
     <div class="channel">
       <div class="chtop"><span class="idx">[ on the channel ]</span><a class="chsub" href="https://www.youtube.com/@autumn.wl.735" target="_blank" rel="noopener">youtube ↗</a></div>
+      <div class="ytv ytv-old">
       <div class="chgrid">
         <a class="yt" href="https://youtu.be/q_A6hnMx7sU" target="_blank" rel="noopener">
           <span class="ythumb"><img src="https://i.ytimg.com/vi/q_A6hnMx7sU/hqdefault.jpg" alt="" loading="lazy"><span class="ytnew">most watched</span><span class="ytpill">▶ watch</span></span>
@@ -625,6 +753,17 @@ body{transition:background-color .5s ease, color .5s ease}
           <span class="chmoretxt">subscribers — new vlogs on the way.</span>
           <span class="chlink">view channel ↗</span>
         </a>
+      </div>
+      </div>
+      <div class="ytv ytv-dev">
+        <div class="ytlay">
+          <div class="ytstage"><div class="dev land" id="ytDev"><div class="scr"><span class="island" aria-hidden="true"></span><div class="ytscreen" id="ytScreen"></div><a class="ytcover" id="ytCover" href="https://youtu.be/q_A6hnMx7sU" target="_blank" rel="noopener" aria-label="Watch on YouTube"></a><span class="glare" aria-hidden="true"></span></div></div><span class="shadow" aria-hidden="true"></span></div>
+          <div class="ytside">
+            <button type="button" class="ytpick on" data-id="q_A6hnMx7sU" data-start="15"><b>My first video</b><span>170K+ views · most watched</span></button>
+            <button type="button" class="ytpick" data-id="JUR-ls2dNEg" data-start="15"><b>Latest vlog</b><span>new on the channel</span></button>
+            <a class="chmore" href="https://www.youtube.com/@autumn.wl.735" target="_blank" rel="noopener"><span class="chbig">15K</span><span class="chmoretxt">subscribers — new vlogs on the way.</span><span class="chlink">view channel ↗</span></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -711,7 +850,7 @@ body{transition:background-color .5s ease, color .5s ease}
 <script>
 (function(){
   var reel=document.getElementById('reelGrid');
-  var tabs=[].slice.call(document.querySelectorAll('.ftab'));
+  var tabs=[].slice.call(document.querySelectorAll('.rv-strip .ftab'));
   if(reel){
     var items=[].slice.call(reel.querySelectorAll('.vid'));
     function show(cat){
@@ -1101,5 +1240,90 @@ body{transition:background-color .5s ease, color .5s ease}
 })();
 </script>
 
+<script>
+(function(){
+var CLIPS=[{"c": "brand", "src": "media/youngla.mp4", "poster": "media/poster_youngla.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "YoungLA haul", "s": "brand · ugc"}, {"c": "fitness", "src": "media/upper.mp4", "poster": "media/poster_upper.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391", "t": "Upper body routine", "s": "fitness"}, {"c": "fitness", "src": "media/glute.mp4", "poster": "media/poster_glute.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391", "t": "Training day", "s": "fitness"}, {"c": "life", "src": "media/grwm.mp4", "poster": "media/poster_grwm.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "Morning GRWM", "s": "lifestyle"}, {"c": "life", "src": "media/grocery.mp4", "poster": "media/poster_grocery.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "A day in the life", "s": "lifestyle"}, {"c": "life", "src": "media/reel_new1.mp4", "poster": "media/poster_new1.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "4AM morning vlog", "s": "lifestyle"}, {"c": "food", "src": "media/clip_eat.mp4", "poster": "media/poster_eat.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%A5%91%20what%20i%20eat%20in%20a%20day-7595389497211194143", "t": "What I eat in a day", "s": "recipes"}, {"c": "life", "src": "media/reel_day.mp4", "poster": "media/poster_reel_day.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "A day with me", "s": "lifestyle"}, {"c": "fitness", "src": "media/reel_shoulders.mp4", "poster": "media/poster_reel_shoulders.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391", "t": "Shoulder day", "s": "fitness"}, {"c": "food", "src": "media/reel_breakfast.mp4", "poster": "media/poster_reel_breakfast.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%A5%91%20what%20i%20eat%20in%20a%20day-7595389497211194143", "t": "High-protein breakfast", "s": "recipes"}, {"c": "brand", "src": "media/reel_haul.mp4", "poster": "media/poster_reel_haul.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "Pink try-on haul", "s": "brand · ugc"}, {"c": "fitness", "src": "media/reel_vacation.mp4", "poster": "media/poster_reel_vacation.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391", "t": "Back after vacation", "s": "fitness"}, {"c": "food", "src": "media/reel_snacks.mp4", "poster": "media/poster_reel_snacks.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%A5%91%20what%20i%20eat%20in%20a%20day-7595389497211194143", "t": "High-protein snacks", "s": "recipes"}, {"c": "fitness", "src": "media/reel_abs.mp4", "poster": "media/poster_reel_abs.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391", "t": "Ab circuit", "s": "fitness"}, {"c": "fitness", "src": "media/reel_glutes2.mp4", "poster": "media/poster_reel_glutes2.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391", "t": "Glute burnout", "s": "fitness"}, {"c": "fitness", "src": "media/reel_core.mp4", "poster": "media/poster_reel_core.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391", "t": "Core finisher", "s": "fitness"}];
+var CATN={brand:'brand · ugc',fitness:'fitness',food:'recipes',life:'lifestyle'};
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var ICONS='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.4 1.1 4.2 2.4h2C13.8 6.1 15.2 5 17.2 5c3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.9 2 11.6c0 2.6 1.4 4.9 3.6 6.5L5 21.5l4-2.2c1 .3 2 .4 3 .4 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 4v4C7 9 4 13 3 19c2.5-3.5 6-5 11-5v4l7-7z"/></svg>';
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function tiltify(stage,dev){
+  if(RM) return; dev.classList.add('idle');
+  stage.addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    dev.classList.remove('idle');dev.style.setProperty('--ry',(x*16)+'deg');dev.style.setProperty('--rx',(-y*10)+'deg');dev.style.setProperty('--ty','-8px');
+    var g=dev.querySelector('.glare');if(g)g.style.setProperty('--ga',(118+x*40)+'deg');});
+  stage.addEventListener('pointerleave',function(){dev.style.setProperty('--ry','0deg');dev.style.setProperty('--rx','0deg');dev.style.removeProperty('--ty');dev.classList.add('idle');});
+}
+function Feed(stage,list,onChange){
+  var self=this; this.list=list; this.cur=0; this.playing=true; this.inView=false; this.onChange=onChange;
+  stage.innerHTML='<div class="dev"><div class="scr"><span class="island" aria-hidden="true"></span><div class="bars"></div><div class="feed" tabindex="0" aria-label="Video feed. Use up and down arrows."></div><span class="paused-ico" aria-hidden="true"></span><span class="glare" aria-hidden="true"></span></div></div><span class="shadow" aria-hidden="true"></span>';
+  this.dev=stage.querySelector('.dev'); this.feed=stage.querySelector('.feed'); this.bars=stage.querySelector('.bars'); this.scr=stage.querySelector('.scr');
+  tiltify(stage,this.dev);
+  this.build();
+  var f=this.feed, lock=0;
+  f.addEventListener('wheel',function(e){e.preventDefault();var n=Date.now();if(n-lock<650||Math.abs(e.deltaY)<8)return;lock=n;self.go(self.cur+(e.deltaY>0?1:-1));},{passive:false});
+  var sy=null,st=0;
+  f.addEventListener('touchstart',function(e){sy=e.touches[0].clientY;st=Date.now();},{passive:true});
+  f.addEventListener('touchend',function(e){if(sy==null)return;var dy=e.changedTouches[0].clientY-sy;if(Math.abs(dy)>40)self.go(self.cur+(dy<0?1:-1));else if(Date.now()-st<300)self.toggle();sy=null;});
+  f.addEventListener('click',function(e){if(e.target.closest('a'))return;if(!('ontouchstart' in window))self.toggle();});
+  f.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){self.go(self.cur+1);e.preventDefault()}if(e.key==='ArrowUp'){self.go(self.cur-1);e.preventDefault()}if(e.key===' '){self.toggle();e.preventDefault()}});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){self.inView=es[0].isIntersecting;self.sync();},{threshold:.35}).observe(stage);} else {this.inView=true;}
+  (function tick(){var v=self.vid();if(v&&v.duration){var b=self.bars.children[self.cur];if(b)b.firstChild.style.setProperty('--p',Math.min(1,v.currentTime/v.duration));}requestAnimationFrame(tick);})();
+}
+Feed.prototype.vid=function(){var c=this.cards&&this.cards[this.cur];return c&&c.querySelector('video');};
+Feed.prototype.build=function(){
+  var self=this,L=this.list;
+  this.feed.innerHTML=L.map(function(c,i){return '<div class="card" data-i="'+i+'"><video muted playsinline preload="none" poster="'+c.poster+'" data-src="'+c.src+'"></video><div class="rail" aria-hidden="true">'+ICONS+'</div><div class="ov"><span class="who"><span class="av">a</span>@autumn.wlf</span><span class="ct">'+esc(c.t)+'</span><a class="cc" href="'+c.href+'" target="_blank" rel="noopener">'+esc(CATN[c.c]||c.c)+' · watch ↗</a></div></div>';}).join('');
+  this.bars.innerHTML=L.map(function(){return '<i><b></b></i>';}).join('');
+  this.cards=[].slice.call(this.feed.children);
+  this.cards.forEach(function(card,i){var v=card.querySelector('video');v.addEventListener('ended',function(){if(i===self.cur)self.go(self.cur+1);});});
+  this.cur=0; this.layout(true); this.sync(); if(this.onChange)this.onChange(this);
+};
+Feed.prototype.setList=function(L){this.cards.forEach(function(c){var v=c.querySelector('video');try{v.pause()}catch(e){}});this.list=L;this.build();};
+Feed.prototype.layout=function(first){
+  var n=this.cards.length,cur=this.cur;
+  this.cards.forEach(function(card,i){var o=i-cur;if(n>2){o=((o%n)+n)%n;if(o>n/2)o-=n;}
+    var prev=+card.dataset.o; var far=Math.abs(o)>1;
+    card.classList.toggle('jump',!!first||(Math.abs(prev-o)>1));
+    card.dataset.o=o;card.style.setProperty('--o',o);card.style.setProperty('--sc',o===0?1:.88);card.style.setProperty('--op',far?0:(o===0?1:.6));card.style.visibility=far?'hidden':'visible';card.style.zIndex=o===0?3:1;});
+  var bs=this.bars.children;for(var b=0;b<bs.length;b++)bs[b].firstChild.style.setProperty('--p',b<cur?1:0);
+};
+Feed.prototype.go=function(i){var n=this.cards.length;if(!n)return;this.cur=((i%n)+n)%n;this.playing=true;this.layout();this.sync();if(this.onChange)this.onChange(this);};
+Feed.prototype.toggle=function(){this.playing=!this.playing;this.sync();};
+Feed.prototype.sync=function(){
+  var self=this;this.scr.classList.toggle('paused',!this.playing);
+  this.cards.forEach(function(card,i){var v=card.querySelector('video');var n=self.cards.length;var d=Math.abs(i-self.cur);d=Math.min(d,n-d);
+    if(d<=1&&!v.getAttribute('src')){v.setAttribute('src',v.dataset.src);v.preload=i===self.cur?'auto':'metadata';}
+    if(i===self.cur&&self.playing&&self.inView&&!RM){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+    else{try{v.pause()}catch(e){} if(i!==self.cur){try{v.currentTime=0}catch(e){}}}});
+};
+// main feed
+var mainStage=document.querySelector('.devstage[data-feed=main]');
+if(mainStage){
+  var nowN=document.querySelector('.np-n'),nowT=document.querySelector('.np-t'),nowC=document.querySelector('.np-c'),nowW=document.querySelector('.np-watch'),up=document.querySelector('.np-list');
+  var main=new Feed(mainStage,CLIPS,function(f){var c=f.list[f.cur],n=f.list.length;nowN.textContent=String(f.cur+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');nowT.textContent=c.t;nowC.textContent=CATN[c.c]||c.c;nowW.href=c.href;
+    var h='';for(var k=1;k<=Math.min(3,n-1);k++){var j=(f.cur+k)%n,x=f.list[j];h+='<li><button type="button" data-j="'+j+'"><img src="'+x.poster+'" alt=""><span><b>'+esc(x.t)+'</b><span>'+esc(CATN[x.c]||x.c)+'</span></span></button></li>';}up.innerHTML=h;});
+  up.addEventListener('click',function(e){var b=e.target.closest('button');if(b)main.go(+b.dataset.j);});
+  document.querySelector('.np-prev').addEventListener('click',function(){main.go(main.cur-1)});
+  document.querySelector('.np-next').addEventListener('click',function(){main.go(main.cur+1)});
+  var t2=[].slice.call(document.querySelectorAll('.ftabs2 .ftab'));
+  t2.forEach(function(t){t.addEventListener('click',function(){var f=t.dataset.f;t2.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false')});main.setList(f==='all'?CLIPS:CLIPS.filter(function(c){return c.c===f}));});});
+}
+// three phones
+[['fitness',['fitness']],['food',['food']],['lifebrand',['life','brand']]].forEach(function(d){var st=document.querySelector('.devstage[data-feed='+d[0]+']');if(st)new Feed(st,CLIPS.filter(function(c){return d[1].indexOf(c.c)>=0}));});
+// youtube device
+var scrn=document.getElementById('ytScreen'),cover=document.getElementById('ytCover'),ydev=document.getElementById('ytDev');
+if(scrn){
+  tiltify(document.querySelector('.ytstage'),ydev);
+  var canEmbed=!/claude|anthropic/.test(location.hostname);
+  var load=function(id,start){cover.href='https://youtu.be/'+id;
+    if(!canEmbed){scrn.innerHTML='<div class="ytfb">Your vlog plays here, muted and looping, on the real site.<br>(The Claude preview blocks YouTube.)</div>';return;}
+    scrn.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&controls=0&modestbranding=1&rel=0&playsinline=1&start='+start+'" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" loading="lazy" tabindex="-1"></iframe>';};
+  var picks=[].slice.call(document.querySelectorAll('.ytpick')),started=false;
+  picks.forEach(function(b){b.addEventListener('click',function(){picks.forEach(function(x){x.classList.toggle('on',x===b)});load(b.dataset.id,b.dataset.start);started=true;});});
+  if('IntersectionObserver' in window){var yo=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;load(picks[0].dataset.id,picks[0].dataset.start);yo.disconnect();}},{rootMargin:'200px'});yo.observe(scrn);} else load(picks[0].dataset.id,picks[0].dataset.start);
+}
+})();
+</script>
 </body>
 </html>
