@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
 <style>
 :root{
-  --base:#FAF9F6;--surf:#F1F4F8;--surf2:#E7ECF3;--ink:#17233B;--muted:#6C7689;--line:#DEE4EC;
-  --ef-blue:#2E6CF0;--ef-teal:#13A7A0;--ef-deep:#13203A;--ef-soft:#EAF1FD;--ef-cream:#F7FAFE;
+  --base:#F6F5F1;--surf:#EEF0EA;--surf2:#E2E7DE;--ink:#1D2A22;--muted:#66705F;--line:#DADFD3;
+  --ef-blue:#566A58;--ef-teal:#8F9E80;--ef-deep:#15271D;--ef-soft:#E7ECE2;--ef-cream:#F6F5F1;--ef-sage:#8F9E80;--ef-forest:#303B33;
   --display:"Instrument Serif",Georgia,serif;--mono:"DM Mono",monospace;--body:"DM Sans",sans-serif;
   color-scheme:light;
 }
@@ -89,6 +89,32 @@ a{color:inherit}
   .bscreen .cards{grid-template-columns:1fr 1fr}
   .bscreen .nav .lk{display:none}
 }
+
+.brandx{margin-bottom:clamp(50px,7vw,90px)}
+.bx-lede{font-size:clamp(17px,1.5vw,19px);line-height:1.6;max-width:62ch;color:var(--ink);margin:0 0 28px}
+.bx-explore{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:14px;border:1px dashed var(--line);border-radius:16px;margin-bottom:22px}
+.bx-explore figure{margin:0;border-radius:10px;overflow:hidden;filter:grayscale(.35);opacity:.85;transition:filter .3s,opacity .3s,transform .3s}
+.bx-explore figure:hover{filter:none;opacity:1;transform:translateY(-3px)}
+.bx-explore img,.bx-final img,.bx-card img{display:block;width:100%;height:auto}
+.bx-tag{position:absolute;top:-10px;left:18px;background:var(--base);padding:0 8px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.bx-final{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;margin-bottom:22px}
+.bx-final figure,.bx-apps figure{margin:0}
+.bx-final img{border-radius:14px;aspect-ratio:1;object-fit:cover;box-shadow:0 20px 40px -30px rgba(21,39,29,.6)}
+.bx-final figcaption,.bx-apps figcaption{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:8px}
+.bx-pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:14px;overflow:hidden;margin-bottom:22px}
+.bx-pal span{background:var(--c);color:var(--t,#F6F5F1);padding:44px 14px 14px;display:flex;flex-direction:column;gap:2px}
+.bx-pal b{font-family:var(--display);font-weight:400;font-size:20px}
+.bx-pal i{font-style:normal;font-family:var(--mono);font-size:11px;opacity:.75}
+.bx-apps{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+.bx-card{background:var(--surf);border-radius:16px;padding:26px;position:relative;min-height:260px}
+.bx-card img{width:72%;border-radius:8px;box-shadow:0 18px 30px -18px rgba(21,39,29,.5)}
+.bx-card img+img{position:absolute;right:22px;bottom:44px;width:62%;rotate:-6deg}
+.bx-card figcaption{position:absolute;left:26px;bottom:16px}
+.bx-sig .mail{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 18px 30px -24px rgba(21,39,29,.4)}
+.mbar{display:flex;gap:5px;margin-bottom:14px}.mbar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.bx-sig p{font-size:14px;margin:0 0 6px;color:var(--ink)}
+.bx-sig img{width:62%;border-top:1px solid var(--line);padding-top:8px}
+@media(max-width:820px){.bx-explore{grid-template-columns:repeat(3,minmax(0,1fr))}.bx-final{grid-template-columns:1fr 1fr}.bx-mark{grid-column:span 2}.bx-pal{grid-template-columns:repeat(2,minmax(0,1fr))}.bx-apps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -129,6 +155,36 @@ a{color:inherit}
     <div class="wrow"><span class="n">04</span><div><h4>Built to keep shipping</h4><p>Structured so the bare-minimum site could go live fast, then grow with new sections and copy over time.</p></div></div>
   </div>
 
+
+  <div class="sec-h"><h3>The identity</h3><span class="idx">[ from sketch to mark ]</span></div>
+  <section class="brandx">
+    <p class="bx-lede">Before the site, the company needed a face. I worked through two dozen marks in Canva, from literal money icons to abstract shields, before landing on three stacked bars that step upward, like a payment moving forward.</p>
+    <div class="bx-explore">
+      <figure><img src="media/eflow/brand/x1.jpg" alt="Early E-FLOW logo exploration: money motion icon"></figure>
+      <figure><img src="media/eflow/brand/x2.jpg" alt="Early E-FLOW logo exploration: fanned bills"></figure>
+      <figure><img src="media/eflow/brand/x3.jpg" alt="Early E-FLOW logo exploration: shield"></figure>
+      <figure><img src="media/eflow/brand/x4.jpg" alt="Early E-FLOW logo exploration: woven rings"></figure>
+      <figure><img src="media/eflow/brand/x5.jpg" alt="Early E-FLOW logo exploration: hexagon badge"></figure>
+      <figure><img src="media/eflow/brand/x6.jpg" alt="Early E-FLOW logo exploration: stepped shapes"></figure>
+      <span class="bx-tag">explorations</span>
+    </div>
+    <div class="bx-final">
+      <figure class="bx-mark"><img src="media/eflow/brand/mark.jpg" alt="Final E-FLOW mark: three green bars stepping upward"><figcaption>the mark</figcaption></figure>
+      <figure class="bx-dark"><img src="media/eflow/brand/dark.jpg" alt="E-FLOW logo on forest green with the line Better payments. Better flow."><figcaption>better payments. better flow.</figcaption></figure>
+      <figure class="bx-light"><img src="media/eflow/brand/light.jpg" alt="E-FLOW stacked logo on light background"><figcaption>light lockup</figcaption></figure>
+    </div>
+    <div class="bx-pal">
+      <span style="--c:#15271D"><b>forest night</b><i>#15271D</i></span>
+      <span style="--c:#303B33"><b>deep pine</b><i>#303B33</i></span>
+      <span style="--c:#566A58"><b>fern</b><i>#566A58</i></span>
+      <span style="--c:#8F9E80"><b>sage</b><i>#8F9E80</i></span>
+      <span style="--c:#F6F5F1;--t:#1D2A22"><b>paper</b><i>#F6F5F1</i></span>
+    </div>
+    <div class="bx-apps">
+      <figure class="bx-card"><img src="media/eflow/brand/card1.jpg" alt="E-FLOW business card front"><img src="media/eflow/brand/card2.jpg" alt="E-FLOW business card back"><figcaption>business cards</figcaption></figure>
+      <figure class="bx-sig"><div class="mail"><span class="mbar"><i></i><i></i><i></i></span><p>Thanks, talk soon —</p><img src="media/eflow/brand/sig.jpg" alt="E-FLOW email signature lockup"></div><figcaption>email signature, so the brand follows every reply</figcaption></figure>
+    </div>
+  </section>
   <div class="sec-h"><h3>The site</h3><span class="idx">[ live pages ]</span></div>
   <div class="shots">
     <img src="media/eflow/review.png" alt="E-FLOW free statement review section">
