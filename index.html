@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-pal="daylight">
+<html lang="en" data-pal="daylight" data-rl="pill-trio">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Autumn Wolfe — content creator, brand athlete and designer in Austin, TX.">
-<script>try{document.documentElement.setAttribute('data-place',(window.innerWidth||1200)<900?'side':'bg');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mintro');}catch(e){}</script>
+<script>try{var _t=localStorage.getItem('aw-theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t);}catch(e){}try{document.documentElement.setAttribute('data-place',(window.innerWidth||1200)<900?'side':'bg');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mintro');}catch(e){}</script>
 <style>html{color-scheme:light;-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 /* ===== reel: phone feeds ===== */
 .fp2{padding:clamp(18px,3vw,34px)!important}
@@ -167,6 +167,23 @@
 @media(max-width:860px){:root[data-ab=combined] #about>.notes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){:root[data-ab=combined] #about>.notes{grid-template-columns:1fr}:root[data-ab=combined] .note-photo{grid-row:auto;max-width:300px;justify-self:center}}
 .notes{counter-reset:nn}.note:not(.note-photo){counter-increment:nn}.nn::before{content:"no. 0" counter(nn)}
+.nav ul{margin-left:auto}
+
+/* ===== night mode touch-ups ===== */
+:root[data-theme=dark] .note{border-color:#3A332C;box-shadow:0 1px 2px rgba(0,0,0,.3),0 18px 34px -24px rgba(0,0,0,.7)}
+:root[data-theme=dark] .n-paper{background:#2C2621}
+:root[data-theme=dark] .n-butter{background:#3A3322;border-color:#4A4129}
+:root[data-theme=dark] .n-blue{background:#27313A;border-color:#34404A}
+:root[data-theme=dark] .n-butter .ni,:root[data-theme=dark] .n-blue .ni{background:#F3EDE3;color:#2B2420}
+:root[data-theme=dark] .n-ink{background:#F3E6A6;border-color:#F3E6A6}
+:root[data-theme=dark] .n-ink p,:root[data-theme=dark] .n-ink h4{color:#2B2420}
+:root[data-theme=dark] .n-ink .nn{color:#6b5f52}
+:root[data-theme=dark] .n-ink .ni{background:#2B2420;color:#F3E6A6}
+:root[data-theme=dark] .n-ink em{color:#7a5a2e}
+:root[data-theme=dark] .note .tape{background:rgba(243,237,227,.18);border-color:rgba(255,255,255,.06)}
+:root[data-theme=dark] .note-photo{background:#F3EDE3}
+:root[data-theme=dark] .yframe{background:#0f0c0a;box-shadow:0 0 0 1px #3A332C,0 30px 60px -36px rgba(0,0,0,.7)}
+@media(max-width:600px){.nav .brand{white-space:nowrap}.nav ul li:not(:last-child){display:none}.thm{margin-left:4px}}
 </style>
 <title>Autumn Wolfe Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -633,6 +650,7 @@ body{transition:background-color .5s ease, color .5s ease}
       <li class="x"><a href="#about"><b>05</b>about</a></li>
       <li><a href="#contact">contact</a></li>
     </ul>
+    <button class="thm" id="thm" type="button" aria-label="Switch to night mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><defs><mask id="thm-m"><rect x="-4" y="-4" width="32" height="32" fill="#fff"/><circle class="bite" cx="12" cy="12" r="7.2" fill="#000"/></mask></defs><circle class="body" cx="12" cy="12" r="8.6" mask="url(#thm-m)"/><g class="rays"><line x1="12" y1="1.6" x2="12" y2="3.6"/><line x1="12" y1="20.4" x2="12" y2="22.4"/><line x1="1.6" y1="12" x2="3.6" y2="12"/><line x1="20.4" y1="12" x2="22.4" y2="12"/><line x1="4.6" y1="4.6" x2="6" y2="6"/><line x1="18" y1="18" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6" y2="18"/><line x1="18" y1="6" x2="19.4" y2="4.6"/></g></svg></button>
   </div>
 </nav>
 
@@ -1338,5 +1356,8 @@ if(scrn){
 }
 })();
 </script>
+<script>(function(){var tb=document.getElementById('thm');if(!tb)return;var R=document.documentElement;
+function sync(){var d=R.getAttribute('data-theme')==='dark';tb.setAttribute('aria-pressed',d?'true':'false');tb.setAttribute('aria-label',d?'Switch to day mode':'Switch to night mode');}
+tb.addEventListener('click',function(){var n=R.getAttribute('data-theme')==='dark'?'light':'dark';R.setAttribute('data-theme',n);try{localStorage.setItem('aw-theme',n)}catch(e){}sync();});sync();})();</script>
 </body>
 </html>
