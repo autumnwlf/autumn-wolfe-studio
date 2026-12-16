@@ -250,6 +250,47 @@ html.lenis,html.lenis body{height:auto}
 /* services: fade only, so the divider lines don't jump */
 #services .svc.reveal{transform:none!important}
 :root[data-ab=combined] #about>.shelfwrap{order:2;margin-bottom:clamp(40px,5vw,64px)}
+
+/* services: static dividers drawn on the grid itself */
+#services .svc{border-left:0!important;border-top:0!important}
+#services .services{background-image:linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line));background-size:1px 100%;background-repeat:no-repeat;background-position:25% 0,50% 0,75% 0}
+@media(max-width:900px){#services .services{background-image:linear-gradient(var(--line),var(--line));background-position:50% 0}#services .svc:nth-child(n+3){border-top:1px solid var(--line)!important}}
+@media(max-width:560px){#services .services{background-image:none}#services .svc+.svc{border-top:1px solid var(--line)!important}}
+/* two shelves */
+.shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,60px);align-items:end}
+.shelfcol{display:flex;flex-direction:column;gap:12px;align-items:center}
+.shl{align-self:flex-start}
+.shelves .books{height:clamp(230px,24vw,290px)}
+.nb .bsp{background:linear-gradient(90deg,rgba(0,0,0,.08),transparent 18%,transparent 82%,rgba(0,0,0,.12)),var(--bc);border-radius:3px}
+.nb .bsp::after{content:"";position:absolute;inset:6px 4px;border:1px dashed currentColor;opacity:.25;border-radius:2px;pointer-events:none}
+.nb .band{position:absolute;left:0;right:0;top:62%;height:7px;background:rgba(43,36,32,.55)}
+.nb .bst{font-style:italic}
+.nb .bcv{background:linear-gradient(90deg,rgba(0,0,0,.12),transparent 10%),var(--bc)}
+.nb .bq{font-size:clamp(14px,1.1vw,16px);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:860px){.shelves{grid-template-columns:1fr}}
+/* reading dialog */
+.rdlg{border:0;padding:0;background:transparent;max-width:min(680px,92vw);width:100%;max-height:86vh}
+.rdlg::backdrop{background:rgba(28,24,21,.55);backdrop-filter:blur(4px)}
+.rdlg article{position:relative;background:#FFFDF8;color:#2B2420;border-radius:6px;padding:clamp(26px,5vw,52px);max-height:86vh;overflow:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);background-image:repeating-linear-gradient(transparent 0 31px,rgba(111,127,134,.14) 31px 32px)}
+:root[data-theme=dark] .rdlg article{background-color:#241F1B;color:#F3EDE3;background-image:repeating-linear-gradient(transparent 0 31px,rgba(255,255,255,.05) 31px 32px)}
+.rtitle{font-family:var(--display);font-weight:400;font-size:clamp(32px,4vw,46px);line-height:1.02;margin:6px 0 22px}
+.rbody p{font-family:var(--display);font-size:clamp(18px,1.6vw,20px);line-height:1.6;margin:0 0 16px}
+.rnote{font-family:var(--script);font-size:26px;color:var(--blue-d);margin:10px 0 0;text-align:right}
+.rclose{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:transparent;color:inherit;font-size:22px;cursor:pointer}
+/* marquee up top */
+.mqtop{margin-top:clamp(36px,5vw,60px)}
+/* footer horizon */
+footer{padding-bottom:0!important}
+.totop{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+.horizon{position:relative;left:50%;width:100vw;margin-left:-50vw;height:clamp(200px,24vw,320px);margin-top:clamp(10px,2vw,24px);overflow:hidden}
+.horizon canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.horizon .gn{position:absolute;left:50%;top:14%;transform:translateX(-50%);font-family:var(--script);font-size:clamp(26px,3vw,38px);color:var(--blue-d);white-space:nowrap;pointer-events:none}
+
+.nb .bst{font-size:clamp(13px,1.05vw,15px);max-height:none;white-space:nowrap}
+.nb .band{top:auto;bottom:18%}
+.rdlg article{background-image:none!important}
+.horizon{margin-top:0;height:clamp(220px,25vw,330px)}
+.horizon .gn{top:8%}
 </style>
 <title>Autumn Wolfe Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -758,6 +799,16 @@ body{transition:background-color .5s ease, color .5s ease}
     <div><strong>170K+</strong><span>views on my first video</span></div>
   </div>
 
+    <div class="brands mqtop">
+      <h3>Worked with <span class="idx">[brands + clients]</span></h3>
+      <div class="marquee" aria-label="Brands and clients">
+        <div class="mtrack">
+          <span class="mitem">DFYNE</span><span class="mitem">EHPlabs</span><span class="mitem">YoungLA</span><span class="mitem">Hunnee</span><span class="mitem">Paragon</span><span class="mitem">Stone &amp; Water</span><span class="mitem">E-FLOW</span><span class="mitem">Wolfe Insulation</span><span class="mitem">W Aesthetics</span>
+          <span class="mitem" aria-hidden="true">DFYNE</span><span class="mitem" aria-hidden="true">EHPlabs</span><span class="mitem" aria-hidden="true">YoungLA</span><span class="mitem" aria-hidden="true">Hunnee</span><span class="mitem" aria-hidden="true">Paragon</span><span class="mitem" aria-hidden="true">Stone &amp; Water</span><span class="mitem" aria-hidden="true">E-FLOW</span><span class="mitem" aria-hidden="true">Wolfe Insulation</span><span class="mitem" aria-hidden="true">W Aesthetics</span>
+        </div>
+      </div>
+    </div>
+
   <section id="roles">
     <div class="sh">
       <div><span class="idx">what i do</span><h2>a swiss army <span class="scr">knife</span></h2></div>
@@ -906,15 +957,6 @@ body{transition:background-color .5s ease, color .5s ease}
         <div class="kv"><span>Studying</span><span>strategy, story + design</span></div>
       </div>
     </div>
-    <div class="brands">
-      <h3>Worked with <span class="idx">[brands + clients]</span></h3>
-      <div class="marquee" aria-label="Brands and clients">
-        <div class="mtrack">
-          <span class="mitem">DFYNE</span><span class="mitem">EHPlabs</span><span class="mitem">YoungLA</span><span class="mitem">Hunnee</span><span class="mitem">Paragon</span><span class="mitem">Stone &amp; Water</span><span class="mitem">E-FLOW</span><span class="mitem">Wolfe Insulation</span><span class="mitem">W Aesthetics</span>
-          <span class="mitem" aria-hidden="true">DFYNE</span><span class="mitem" aria-hidden="true">EHPlabs</span><span class="mitem" aria-hidden="true">YoungLA</span><span class="mitem" aria-hidden="true">Hunnee</span><span class="mitem" aria-hidden="true">Paragon</span><span class="mitem" aria-hidden="true">Stone &amp; Water</span><span class="mitem" aria-hidden="true">E-FLOW</span><span class="mitem" aria-hidden="true">Wolfe Insulation</span><span class="mitem" aria-hidden="true">W Aesthetics</span>
-        </div>
-      </div>
-    </div>
     <div class="brands submore">
       <h3>A few things <span class="idx">[ off the feed ]</span></h3>
       <p class="subnote">Austin, born and raised. The bits that don't fit in a grid of thumbnails.</p>
@@ -929,8 +971,8 @@ body{transition:background-color .5s ease, color .5s ease}
       <figure class="note n-paper"><span class="tape" aria-hidden="true"></span><div class="nh"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 7c0-1.5 1-2 1-3.5M13 7c0-1.5 1-2 1-3.5"/></svg></span><span class="nn"></span></div><h4>in the kitchen</h4><p>Hand me Greek yogurt and oats and I'll turn it into a high-protein recipe.</p></figure>
     </div>
     <div class="shelfwrap">
-      <div class="brands"><h3>On the shelf <span class="idx">[ what i'm reading ]</span></h3><p class="subnote">Tap a spine to pull it out.</p></div>
-      <div class="shelf"><div class="books"><button type="button" class="book" style="--bw:58px;--bh:96%;--bc:#7A2E2A;--bt:#F3D9A4" aria-label="Sunrise on the Reaping by Suzanne Collins"><span class="b3"><span class="bsp"><span class="bst">Sunrise on the Reaping</span><span class="bsa">collins</span></span><span class="bcv"><span class="bcl">Sunrise on the Reaping</span><span class="bq">“You were capable of imagining a different future.”</span><span class="bca">Suzanne Collins</span></span></span></button><button type="button" class="book" style="--bw:46px;--bh:90%;--bc:#2E4A55;--bt:#E9E2D3" aria-label="The Silent Patient by Alex Michaelides"><span class="b3"><span class="bsp"><span class="bst">The Silent Patient</span><span class="bsa">michaelides</span></span><span class="bcv"><span class="bcl">The Silent Patient</span><span class="bq">“Unexpressed emotions will never die. They are buried alive, and will come forth later, in uglier ways.” <span class="qa">— Sigmund Freud</span></span><span class="bca">Alex Michaelides</span></span></span></button><button type="button" class="book" style="--bw:42px;--bh:86%;--bc:#A9C6CF;--bt:#22343A" aria-label="We Were Liars by E. Lockhart"><span class="b3"><span class="bsp"><span class="bst">We Were Liars</span><span class="bsa">lockhart</span></span><span class="bcv"><span class="bcl">We Were Liars</span><span class="bq">“Always do what you’re afraid to do.”</span><span class="bca">E. Lockhart</span></span></span></button><button type="button" class="book" style="--bw:52px;--bh:100%;--bc:#3C3A33;--bt:#D7CFBF" aria-label="Frankenstein by Mary Shelley"><span class="b3"><span class="bsp"><span class="bst">Frankenstein</span><span class="bsa">shelley</span></span><span class="bcv"><span class="bcl">Frankenstein</span><span class="bq">“Beware; for I am fearless, and therefore powerful.”</span><span class="bca">Mary Shelley</span></span></span></button></div><div class="plank" aria-hidden="true"></div></div>
+      <div class="brands"><h3>On the shelf <span class="idx">[ reading + writing ]</span></h3><p class="subnote">Tap a spine to pull it out.</p></div>
+      <div class="shelves"><div class="shelfcol"><span class="idx shl">what i'm reading</span><div class="shelf"><div class="books"><button type="button" class="book" style="--bw:58px;--bh:96%;--bc:#7A2E2A;--bt:#F3D9A4" aria-label="Sunrise on the Reaping by Suzanne Collins"><span class="b3"><span class="bsp"><span class="bst">Sunrise on the Reaping</span><span class="bsa">collins</span></span><span class="bcv"><span class="bcl">Sunrise on the Reaping</span><span class="bq">“You were capable of imagining a different future.”</span><span class="bca">Suzanne Collins</span></span></span></button><button type="button" class="book" style="--bw:46px;--bh:90%;--bc:#2E4A55;--bt:#E9E2D3" aria-label="The Silent Patient by Alex Michaelides"><span class="b3"><span class="bsp"><span class="bst">The Silent Patient</span><span class="bsa">michaelides</span></span><span class="bcv"><span class="bcl">The Silent Patient</span><span class="bq">“Unexpressed emotions will never die. They are buried alive, and will come forth later, in uglier ways.” <span class="qa">— Sigmund Freud</span></span><span class="bca">Alex Michaelides</span></span></span></button><button type="button" class="book" style="--bw:42px;--bh:86%;--bc:#A9C6CF;--bt:#22343A" aria-label="We Were Liars by E. Lockhart"><span class="b3"><span class="bsp"><span class="bst">We Were Liars</span><span class="bsa">lockhart</span></span><span class="bcv"><span class="bcl">We Were Liars</span><span class="bq">“Always do what you’re afraid to do.”</span><span class="bca">E. Lockhart</span></span></span></button><button type="button" class="book" style="--bw:52px;--bh:100%;--bc:#3C3A33;--bt:#D7CFBF" aria-label="Frankenstein by Mary Shelley"><span class="b3"><span class="bsp"><span class="bst">Frankenstein</span><span class="bsa">shelley</span></span><span class="bcv"><span class="bcl">Frankenstein</span><span class="bq">“Beware; for I am fearless, and therefore powerful.”</span><span class="bca">Mary Shelley</span></span></span></button><button type="button" class="book" style="--bw:40px;--bh:84%;--bc:#B5462F;--bt:#F3EDE3" aria-label="1984 by George Orwell"><span class="b3"><span class="bsp"><span class="bst">1984</span><span class="bsa">orwell</span></span><span class="bcv"><span class="bcl">1984</span><span class="bq">“Who controls the past controls the future. Who controls the present controls the past.”</span><span class="bca">George Orwell</span></span></span></button></div><div class="plank" aria-hidden="true"></div></div></div><div class="shelfcol"><span class="idx shl">what i'm writing</span><div class="shelf"><div class="books"><div role="button" tabindex="0" class="book nb" data-w="0" style="--bw:44px;--bh:92%;--bc:#D9D2C3;--bt:#393028" aria-label="always changing, on the moon"><span class="b3"><span class="bsp"><span class="band" aria-hidden="true"></span><span class="bst">always changing</span><span class="bsa">no. 01</span></span><span class="bcv"><span class="bcl">always changing</span><span class="bq">My gaze fixes on the half moon’s glowing face, framed perfectly against the dark night sky by my tiny window.</span><span class="bca">on the moon · tap to read</span></span></span></div><div role="button" tabindex="0" class="book nb" data-w="1" style="--bw:48px;--bh:84%;--bc:#B9C7C4;--bt:#22343A" aria-label="the sunset I couldn’t keep, on not filming everything"><span class="b3"><span class="bsp"><span class="band" aria-hidden="true"></span><span class="bst">the sunset I couldn’t keep</span><span class="bsa">no. 02</span></span><span class="bcv"><span class="bcl">the sunset I couldn’t keep</span><span class="bq">A faint, frosty breeze brushes against my cheek.</span><span class="bca">on not filming everything · tap to read</span></span></span></div><div role="button" tabindex="0" class="book nb" data-w="2" style="--bw:46px;--bh:78%;--bc:#C9A98A;--bt:#2B2420" aria-label="not as good as the book, on adaptations"><span class="b3"><span class="bsp"><span class="band" aria-hidden="true"></span><span class="bst">not as good as the book</span><span class="bsa">no. 03</span></span><span class="bcv"><span class="bcl">not as good as the book</span><span class="bq">As always, it wasn’t as good as the book.</span><span class="bca">on adaptations · tap to read</span></span></span></div><div role="button" tabindex="0" class="book nb" data-w="3" style="--bw:50px;--bh:96%;--bc:#8E9AA6;--bt:#F3EDE3" aria-label="the space between ticks, on growing up"><span class="b3"><span class="bsp"><span class="band" aria-hidden="true"></span><span class="bst">the space between ticks</span><span class="bsa">no. 04</span></span><span class="bcv"><span class="bcl">the space between ticks</span><span class="bq">The older I get, the quicker time seems to move.</span><span class="bca">on growing up · tap to read</span></span></span></div></div><div class="plank" aria-hidden="true"></div></div></div></div><dialog class="rdlg" id="rdlg"><article><button type="button" class="rclose" aria-label="Close">×</button><span class="idx rsub"></span><h3 class="rtitle"></h3><div class="rbody"></div><p class="rnote">from my journal</p></article></dialog>
     </div>
   </section>
 
@@ -942,8 +984,9 @@ body{transition:background-color .5s ease, color .5s ease}
       <div class="socials"><a href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener">tiktok</a><a href="https://www.instagram.com/autumn.wlf" target="_blank" rel="noopener">instagram</a><a href="https://www.pinterest.com/autumnwlf" target="_blank" rel="noopener">pinterest</a><a href="https://linktr.ee/autumn.wolfe" target="_blank" rel="noopener">linktree</a></div>
     </div>
     <div class="fbot">
-      <span class="colo"><svg class="moon moon-sm" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A4 8 0 0 0 10 2 Z"/></svg>© 2026 autumn wolfe · austin, tx</span>
+      <a class="totop" href="#top">back to the top ↑</a><span class="colo"><svg class="moon moon-sm" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A4 8 0 0 0 10 2 Z"/></svg>© 2026 autumn wolfe · austin, tx</span>
     </div>
+    <div class="horizon" aria-hidden="true"><canvas id="hz"></canvas><span class="gn">goodnight from austin</span></div>
   </footer>
 </main>
 
@@ -1436,6 +1479,54 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches||typeof Lenis==='undef
 var f=document.querySelector('.rv-feed .feed');document.querySelectorAll('.feed').forEach(function(x){x.setAttribute('data-lenis-prevent','')});
 var lenis=new Lenis({lerp:.09,smoothWheel:true});window.__lenis=lenis;document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length<2)return;var t=document.querySelector(id);if(!t)return;e.preventDefault();lenis.scrollTo(t,{offset:-70,duration:1.2});history.replaceState(null,'',id);});
 function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+})();</script>
+<script>(function(){
+var WR={"0": {"t": "always changing", "s": "on the moon", "b": "<p>My gaze fixes on the half moon’s glowing face, framed perfectly against the dark night sky by my tiny window. Peering at it, I notice how it appears more golden than silver tonight, now larger than it seemed just a few hours ago on my sunset walk, like it’s been busy eating up the time past, growing with the darkness.</p><p>I quite like that about the moon—how it’s always changing. Even now, I note how the way it begins to sink below the line of stirring shadowy trees as their fronds graze at its face, pulling delicately at the bottom edge where that half splits the light from the dark. It’s steadily shifting away from me, as if making to sink back down beneath the horizon once again after having just peaked to soak its half face in the sun’s fading light amidst the hour of the midnight, reflecting back the day that has past before slinking away again.</p><p>Humans often dislike change. It’s seen as scary and unpredictable. Scary because it is unpredictable. To an extent, I can understand. Even now, as the moon slips away from me again, I have to wonder when I’ll see it again, a peculiar pinch cinching somewhere in my chest. And, even with that thought, I have to consider how I may never see the moon as I just did now—never again in the exact same place, time, color or shape. It’s a mere memory now.</p><p>But at the same time, without change, everything would be the same. There would be no darkness, no shadows to hold the light against. No lows to dip into, leaving no reason to celebrate and cherish the times of the highs. No struggle or challenge to emerge stronger or victorious from. Staying the same is a shapeless existence—no contrast, no beauty.</p><p>My grandfather likes to call me his “moon baby” for that reason. He would always watch me watch the moon. Once I learned its name, I would say it over and over, exclaiming it like a fun fact of existence, or as if trying to introduce it to everyone else, “Moon! Moon.”</p>"}, "1": {"t": "the sunset I couldn’t keep", "s": "on not filming everything", "b": "<p>A faint, frosty breeze brushes against my cheek. I can feel its frigid touch against my skin as I look to the sky. Through the tree’s thin, scraggly fronds, bared by winter, I can see how the late sky is smeared with brushes of cotton candy pink, playful and vibrant. Beautiful—beautiful is really the only word my mind seems to have for it; it’s the only one that feels as if it encompasses every aspect of its beauty. That same word repeats in my head every few steps I make for my car with my eyes fixed upward, like a record that’s spinning, hitting the same nag with each roundabout.</p><p>When I reach my car door, I pull my phone from my hoodie’s pocket. I can already feel my fingers beginning to shrink away at the air’s chill, but I point the lens upward, aiming it toward the beauty above. The screen flares as it locks on the sky, framing the sunset, but against the screen’s grid, something is missing. I look from the screen, to the sky, to the screen again before letting out a huff and pocketing my phone again.</p><p>A twinge of disappointment twists in my chest, but at the same time, a heavy smile tugs at my lips. Like the highs of life are made by the lows, the special, fleeting beauty of the sunset is made only more so by the fact that it never looks the same, not moments after you’ve seen it for the first time, let alone if you try to capture it in a photo. What makes it special is taking it in raw, with your eyes and your feet on the ground beneath it, before watching it slip away, and hoping tomorrow’s will be just as memorable.</p><p>The moon hangs directly above, indifferent to the sunset’s lust. A small crescent tonight, it glows an untainted silver. But, unlike the sunset, I know it’ll be back to see me again like this, even if it’s months or years or decades from now. On a path, like the record in my head, it always comes back around. With that, I let my gaze flit away.</p>"}, "2": {"t": "not as good as the book", "s": "on adaptations", "b": "<p>As always, it wasn’t as good as the book. There’s something about the essence of how words inked onto pages seep into the mind, hearing those voices in your head and seeing each setting, seeing that world through your mind's eye that doesn’t seem to translate onto the screen. Time moves differently between the pages compared to how it does in the choppy, abrasive cuts of film scenes. Sometimes, I think of movies attempting to recreate a book like a child trying to recreate an oil painting by Van Gogh with crayons instead. Crude at times, blocky, colors that come through too strong when they’re meant to be blended into the canvas, and far too many details left out.</p>"}, "3": {"t": "the space between ticks", "s": "on growing up", "b": "<p>The older I get, the quicker time seems to move. Around the holidays, I feel the hustle and bustle more now than I used to—a victim of it myself. Days slip between my fingers like fine sand, the hours they’re made of flickering through my grasp like fireflies I used to catch in the late summer evenings.</p><p>I still remember how, in my younger years, endless seconds smeared into tauntingly slow, boring minutes. I would watch the clock’s minute hand tick, tick, tick, making its measured laps around the clock’s face. I traced the feeling of it in my mind, tracking my perception, how it felt in between the ticks of the endless circles it made on the wall, crossing the 12, then the 3, then the 6, and the 9, before the 12 on top all over again, diving and rising, diving and rising, before I grew bored of even that.</p><p>I had so much time to think, I often considered the nature of a second itself, turning my restless attention to the way the hand ticked in increments rather than the endless circles. Still infinity, but for some reason, this one felt different. Seemingly so short, I pondered about the space between the hand’s movements. Perhaps, it was more like an endless gap? I considered what I had heard others say about the nature of infinity; it was impossible to grasp. A division that never stopped. Able to split one whole into infinite numbers between—but how could infinity be bound, be defined, fit within a space?</p><p>Now, those same hours slip by like how I wished time always would when I watched the clock on the wall. I have less time for pondering things like the nature of infinity. Less time to write. Less time to create. Less time for a lot of things really. As a new adult—by my law’s standards, anyway—I feel like I’m simply ‘getting by’ more than anything else. I still enjoy creative things, but I find I’ve developed a tendency of steeping myself in others' creativity—music, books, and film mostly—just to escape rather than taking part in practicing my own.</p><p>I thought, as a child, being an adult was freedom. And perhaps it is—in some ways. But not in the ways that matter most. Looking back, I realize how, to be a child is to be the most free of all. Free in the mind. We read storybooks to them as if the world isn’t their own personal storybook—everything is new and novel. Only by getting older, by learning the rules and laws of this place, does the magic get snatched away.</p>"}};
+var dlg=document.getElementById('rdlg');
+function openW(k){var w=WR[k];if(!w||!dlg)return;dlg.querySelector('.rsub').textContent='[ '+w.s+' ]';dlg.querySelector('.rtitle').textContent=w.t;dlg.querySelector('.rbody').innerHTML=w.b;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}if(window.__lenis)window.__lenis.stop();}
+if(dlg){dlg.querySelector('.rclose').addEventListener('click',function(){dlg.close()});dlg.addEventListener('close',function(){if(window.__lenis)window.__lenis.start()});dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});}
+document.querySelectorAll('.book.nb').forEach(function(b){
+  function act(){if(b.classList.contains('open')){openW(b.dataset.w);return;}document.querySelectorAll('.book.open').forEach(function(x){x.classList.remove('open')});b.classList.add('open');}
+  b.addEventListener('click',function(e){e.stopImmediatePropagation();act();},true);
+  b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});
+});
+/* ---- footer: grain moon horizon ---- */
+var cv=document.getElementById('hz');if(!cv)return;var ctx=cv.getContext('2d');
+var MW=400,MH=200,MV=new Float32Array(MW*MH);
+try{var bs=atob(window.MOON_TEX||'');for(var i=0;i<MW*MH&&i*2<bs.length;i++)MV[i]=bs.charCodeAt(i*2)/255;}catch(e){}
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var W,H,dpr,G=[],R,cx,cy,rot=0,run=false,mx=-1e4,my=-1e4,last=0,breathe=0;
+function tex(u,v){u=((u%1)+1)%1;v=Math.min(.999,Math.max(0,v));return MV[(v*MH|0)*MW+(u*MW|0)];}
+function build(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+  R=Math.max(W*.95,760);cx=W*.5;cy=H*.34+R;G=[];var n=Math.round(W*H/26);
+  for(var k=0;k<n;k++){var x=Math.random()*W,y=H*.3+Math.random()*H*.7,dx=(x-cx)/R,dy=(y-cy)/R,d=dx*dx+dy*dy;if(d>1)continue;
+    var nz=Math.sqrt(1-d);G.push({x:x,y:y,nx:dx,ny:dy,nz:nz,r:Math.random(),ox:0,oy:0,vx:0,vy:0,ph:Math.random()*6.28,g:Math.random()<.05});}
+  /* rim */
+  for(var a=0;a<W*1.2;a++){var t=-Math.PI/2+(a/(W*1.2)-.5)*1.6;var rr=R*(1-Math.random()*.006);var x=cx+Math.cos(t)*rr,y=cy+Math.sin(t)*rr;if(x<0||x>W||y>H)continue;G.push({x:x,y:y,nx:(x-cx)/R,ny:(y-cy)/R,nz:.02,r:Math.random(),ox:0,oy:0,vx:0,vy:0,ph:Math.random()*6.28,rim:1,g:Math.random()<.2});}
+}
+function draw(t){var dt=Math.min(50,t-last||16);last=t;rot+=dt*.0000045;
+  var dark=document.documentElement.getAttribute('data-theme')==='dark';
+  var ink=dark?'243,237,227':'57,48,40',gold=dark?'212,185,129':'176,140,80';
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  var buckets=[[],[],[],[],[]],gb=[];breathe*=.96;
+  for(var k=0;k<G.length;k++){var p=G[k];
+    var lon=Math.atan2(p.nx,p.nz)+rot*6.28+Math.PI*.15,lat=Math.asin(-p.ny);var b=tex(lon/6.283+.5,.5-lat/3.1416);
+    var a=dark?(b*1.1-.25):(1.05-b*1.0);a=a*(.35+.65*p.nz)+(p.rim?.55:0);if(p.r>a+.12)continue;
+    var ddx=p.x+p.ox-mx,ddy=p.y+p.oy-my,dd=ddx*ddx+ddy*ddy;if(dd<6400){var f=(1-dd/6400)*.9;p.vx+=ddx/Math.sqrt(dd+1)*f;p.vy+=ddy/Math.sqrt(dd+1)*f;}
+    if(breathe>.01){p.vy-=breathe*(p.nz+.2)*.6*Math.random();}
+    p.vx+=-p.ox*.04;p.vy+=-p.oy*.04;p.vx*=.86;p.vy*=.86;p.ox+=p.vx;p.oy+=p.vy;
+    var jx=RM?0:Math.sin(t*.0006+p.ph)*.5;var X=p.x+p.ox+jx,Y=p.y+p.oy;
+    if(p.g)gb.push(X,Y);else buckets[Math.min(4,Math.max(0,(a*5)|0))].push(X,Y);}
+  for(var q=0;q<5;q++){var L=buckets[q];if(!L.length)continue;ctx.fillStyle='rgba('+ink+','+((dark?.18:.3)+q*(dark?.16:.17))+')';ctx.beginPath();for(var m=0;m<L.length;m+=2)ctx.rect(L[m],L[m+1],dark?1.3:1.5,dark?1.3:1.5);ctx.fill();}
+  ctx.fillStyle='rgba('+gold+',.9)';ctx.beginPath();for(var m=0;m<gb.length;m+=2)ctx.rect(gb[m],gb[m+1],1.6,1.6);ctx.fill();
+  if(run&&!RM)requestAnimationFrame(draw);}
+build();
+cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;});
+cv.addEventListener('pointerleave',function(){mx=my=-1e4;});
+cv.addEventListener('click',function(){breathe=1.4;});
+addEventListener('resize',function(){build();if(RM)draw(0);});
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!run){run=true;last=0;requestAnimationFrame(draw);}run=v;},{rootMargin:'100px'}).observe(cv);}else{run=true;requestAnimationFrame(draw);}
+if(RM)draw(0);
 })();</script>
 </body>
 </html>
