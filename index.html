@@ -156,11 +156,11 @@
 :root[data-ab=combined] #about{display:flex;flex-direction:column}
 :root[data-ab=combined] #about>.sh{order:0}
 :root[data-ab=combined] #about>.av,:root[data-ab=combined] #about>.draftnote{display:none!important}
-:root[data-ab=combined] #about>.submore{order:1;margin-top:0}
+:root[data-ab=combined] #about>.submore{order:2;margin-top:0}
 :root[data-ab=combined] #about>.submore h3{display:none}
-:root[data-ab=combined] #about>.notes{order:2;margin-bottom:clamp(40px,5vw,64px);grid-template-columns:minmax(0,1.05fr) repeat(2,minmax(0,1fr));grid-auto-flow:dense}
-:root[data-ab=combined] #about>.values{order:3}
-:root[data-ab=combined] #about>.three{order:4}
+:root[data-ab=combined] #about>.notes{order:3;margin-bottom:clamp(40px,5vw,64px);grid-template-columns:minmax(0,1.05fr) repeat(2,minmax(0,1fr));grid-auto-flow:dense}
+:root[data-ab=combined] #about>.values{order:1;margin-bottom:clamp(40px,5vw,64px)}
+:root[data-ab=combined] #about>.three{order:5}
 :root[data-ab=combined] #about>.brands:not(.submore){order:5}
 :root[data-ab=combined] .note-photo{display:block;grid-row:span 2;align-self:start}
 :root[data-ab=combined] .note-belli{display:none}
@@ -249,7 +249,7 @@ html.lenis,html.lenis body{height:auto}
 .bcv{gap:10px}
 /* services: fade only, so the divider lines don't jump */
 #services .svc.reveal{transform:none!important}
-:root[data-ab=combined] #about>.shelfwrap{order:2;margin-bottom:clamp(40px,5vw,64px)}
+:root[data-ab=combined] #about>.shelfwrap{order:4;margin-bottom:clamp(40px,5vw,64px)}
 
 /* services: static dividers drawn on the grid itself */
 #services .svc{border-left:0!important;border-top:0!important}
@@ -383,11 +383,68 @@ footer .fcol{width:100%}
 @media(max-width:820px){:root:is([data-hi=postcard],[data-hi=subjects]) footer .fcol{display:flex;flex-direction:column}.hi-post{justify-self:stretch;max-width:none}}
 /* ===== footer horizon ===== */
 .horizon .hzc,.horizon canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* ===== read-entry CTA variants ===== */
+.nb .rcta{all:unset;display:block;position:static}
+.nb .rcta>*{display:none}
+:root:not([data-cta]) .nb .c-pill,:root[data-cta=pill] .nb .c-pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11.5px;padding:7px 11px;border-radius:99px;background:#FAF0BF;color:#2B2420;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+:root:not([data-cta]) .nb.open .c-pill,:root[data-cta=pill] .nb.open .c-pill{animation:nudge 1.6s ease-in-out 1s infinite}
+:root[data-cta=marker] .nb .c-mark{display:inline;font-family:var(--script);font-size:24px;line-height:1;background:linear-gradient(transparent 55%,rgba(250,240,191,.95) 55% 90%,transparent 90%) no-repeat 0 0/0% 100%;padding:0 4px;transition:background-size .7s cubic-bezier(.2,.8,.2,1) .35s}
+:root[data-cta=marker] .nb.open .c-mark{background-size:100% 100%}
+:root[data-cta=marker] .nb .c-mark::after{content:" →";font-family:var(--body);font-size:15px}
+:root[data-cta=corner] .nb .c-ear{display:block;position:absolute;right:0;bottom:0;width:0;height:0;border-style:solid;border-width:0 0 34px 34px;border-color:transparent transparent #FFFDF8 transparent;box-shadow:-3px -3px 6px rgba(0,0,0,.18);transition:border-width .4s cubic-bezier(.2,.8,.2,1)}
+:root[data-cta=corner] .nb.open .c-ear{border-width:0 0 48px 48px}
+:root[data-cta=corner] .nb .c-eart{display:block;position:absolute;right:56px;bottom:14px;font-family:var(--script);font-size:22px;line-height:1}
+:root[data-cta=corner] .nb .bca{display:none}
+:root[data-cta=ribbon] .nb .c-rib{display:block;position:absolute;right:22px;top:-6px;width:26px;padding:12px 0 18px;background:#B5462F;color:#F3EDE3;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-align:center;writing-mode:vertical-rl;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+:root[data-cta=ribbon] .nb.open .c-rib{transform:translateY(10px)}
+.nb .bcv{position:absolute}
+/* ===== reader: readable body + living background + soft header ===== */
+.rbody p{font-family:"Newsreader",Georgia,serif!important;font-size:clamp(19px,1.55vw,21px)!important;line-height:1.7!important;font-weight:400}
+.rbody p:first-child::first-letter{font-family:var(--display)}
+.rtop{background:linear-gradient(var(--base) 40%,color-mix(in srgb,var(--base) 0%,transparent))!important;backdrop-filter:none!important;border:0!important;padding-bottom:30px!important}
+.reader::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme=dark] .reader::before{mix-blend-mode:screen;opacity:.12}
+.rsky{animation:skydrift 22s ease-in-out infinite alternate}
+@keyframes skydrift{from{background-position:0 0,0 0;filter:hue-rotate(0)}to{background-position:-40px 18px,30px -20px;filter:hue-rotate(-8deg)}}
+/* ===== say hi v2 ===== */
+:root:is([data-hi=brief],[data-hi=find],[data-hi=split]) footer .fcol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:clamp(24px,5vw,80px);align-items:center}
+:root:is([data-hi=brief],[data-hi=find],[data-hi=split]) footer .fcol>*{grid-column:1}
+:root:is([data-hi=brief],[data-hi=find],[data-hi=split]) footer .fcol>.hi-side{grid-column:2;grid-row:1 / span 4}
+:root[data-hi=brief] .hi-brief,:root[data-hi=find] .hi-find,:root[data-hi=split] .hi-split{display:block}
+.hi-brief{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px);box-shadow:0 30px 50px -40px rgba(57,48,40,.5)}
+.hb-lead{font-family:var(--script);font-size:30px;color:var(--blue-d);margin:0 0 14px;line-height:1}
+.hb-q{margin-bottom:14px}.hb-q .idx{display:block;margin-bottom:8px}
+.hb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.hb-chips button{font:inherit;font-size:14px;padding:8px 13px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:38px}
+.hb-chips button.on{background:var(--ink);color:var(--base);border-color:var(--ink)}
+.hb-draft{border-top:1px dashed var(--line);padding-top:12px;margin-top:6px}
+.hb-text{font-family:"Newsreader",Georgia,serif;font-size:17px;line-height:1.55;margin:6px 0 0;min-height:4.6em}
+.hb-act{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.hb-send{background:var(--ink);color:var(--base);text-decoration:none;padding:11px 16px;border-radius:99px;font-size:14px}
+.hb-copy{font:inherit;font-size:14px;background:transparent;border:0;border-bottom:1px solid currentColor;color:var(--ink);cursor:pointer;padding:4px 0}
+.hi-find{display:none}
+:root[data-hi=find] .hi-find{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.hi-find a{display:flex;flex-direction:column;gap:2px;padding:20px 20px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:background .25s}
+.hi-find a:hover{background:color-mix(in srgb,var(--butter) 40%,transparent)}
+.hi-find b{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.4vw,46px);line-height:1}
+.hi-find span{font-size:14px;color:var(--muted)}
+.hi-find i{font-style:normal;font-family:var(--mono);font-size:12px;margin-top:10px;color:var(--blue-d)}
+.hi-split{position:relative;border-radius:22px;padding:clamp(24px,3.4vw,40px);overflow:hidden;color:#2B2420;background:radial-gradient(70% 90% at 85% 10%,#FBF3CF,transparent 60%),radial-gradient(80% 90% at 10% 100%,#D6E0E3,transparent 65%),#EFE8DC}
+:root[data-theme=dark] .hi-split{color:#F3EDE3;background:radial-gradient(70% 90% at 85% 10%,rgba(243,226,190,.18),transparent 60%),radial-gradient(80% 90% at 10% 100%,rgba(98,124,150,.25),transparent 65%),#241F1B}
+.hs-lead{font-family:var(--script);font-size:30px;margin:0 0 14px;line-height:1;color:inherit;opacity:.85}
+.hi-split ol{list-style:none;counter-reset:hs;margin:0;padding:0;display:grid;gap:14px}
+.hi-split li{counter-increment:hs;display:grid;grid-template-columns:34px 1fr;row-gap:2px}
+.hi-split li::before{content:counter(hs,decimal-leading-zero);grid-row:span 2;font-family:var(--mono);font-size:12px;opacity:.6;padding-top:8px}
+.hi-split b{font-family:var(--display);font-weight:400;font-size:clamp(24px,2.3vw,30px);line-height:1.1}
+.hi-split span{font-size:15px;opacity:.8}
+.hs-foot{font-family:var(--mono);font-size:12px;margin:18px 0 0;opacity:.7}
+@media(max-width:820px){:root:is([data-hi=brief],[data-hi=find],[data-hi=split]) footer .fcol{display:flex;flex-direction:column;align-items:stretch}}
 </style>
 <title>Autumn Wolfe Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Pinyon+Script&family=Caprasimo&family=Fraunces:opsz,wght,SOFT@9..144,900,100&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=DM+Mono:wght@400;500&family=Pinyon+Script&family=Caprasimo&family=Fraunces:opsz,wght,SOFT@9..144,900,100&display=swap">
 <style>
 :root{
   color-scheme:light;
@@ -1064,7 +1121,7 @@ body{transition:background-color .5s ease, color .5s ease}
     </div>
     <div class="shelfwrap">
       <div class="brands"><h3>On the shelf <span class="idx">[ reading + writing ]</span></h3><p class="hand">go on, pull one off the shelf <span aria-hidden="true">↷</span></p></div>
-      <div class="shelves"><div class="shelfcol"><span class="idx shl">what i'm reading</span><div class="shelf"><div class="books"><button type="button" class="book" style="--bw:58px;--bh:96%;--bc:#7A2E2A;--bt:#F3D9A4" aria-label="Sunrise on the Reaping by Suzanne Collins"><span class="b3"><span class="bsp"><span class="bst">Sunrise on the Reaping</span><span class="bsa">collins</span></span><span class="bcv"><span class="bcl">Sunrise on the Reaping</span><span class="bq">“You were capable of imagining a different future.”</span><span class="bca">Suzanne Collins</span></span></span></button><button type="button" class="book" style="--bw:46px;--bh:90%;--bc:#2E4A55;--bt:#E9E2D3" aria-label="The Silent Patient by Alex Michaelides"><span class="b3"><span class="bsp"><span class="bst">The Silent Patient</span><span class="bsa">michaelides</span></span><span class="bcv"><span class="bcl">The Silent Patient</span><span class="bq">“Unexpressed emotions will never die. They are buried alive, and will come forth later, in uglier ways.” <span class="qa">— Sigmund Freud</span></span><span class="bca">Alex Michaelides</span></span></span></button><button type="button" class="book" style="--bw:42px;--bh:86%;--bc:#A9C6CF;--bt:#22343A" aria-label="We Were Liars by E. Lockhart"><span class="b3"><span class="bsp"><span class="bst">We Were Liars</span><span class="bsa">lockhart</span></span><span class="bcv"><span class="bcl">We Were Liars</span><span class="bq">“Always do what you’re afraid to do.”</span><span class="bca">E. Lockhart</span></span></span></button><button type="button" class="book" style="--bw:52px;--bh:100%;--bc:#3C3A33;--bt:#D7CFBF" aria-label="Frankenstein by Mary Shelley"><span class="b3"><span class="bsp"><span class="bst">Frankenstein</span><span class="bsa">shelley</span></span><span class="bcv"><span class="bcl">Frankenstein</span><span class="bq">“Beware; for I am fearless, and therefore powerful.”</span><span class="bca">Mary Shelley</span></span></span></button><button type="button" class="book" style="--bw:40px;--bh:84%;--bc:#B5462F;--bt:#F3EDE3" aria-label="1984 by George Orwell"><span class="b3"><span class="bsp"><span class="bst">1984</span><span class="bsa">orwell</span></span><span class="bcv"><span class="bcl">1984</span><span class="bq">“Who controls the past controls the future. Who controls the present controls the past.”</span><span class="bca">George Orwell</span></span></span></button></div><div class="plank" aria-hidden="true"></div></div></div><div class="shelfcol"><span class="idx shl">what i'm writing</span><div class="shelf"><div class="books"><div role="button" tabindex="0" class="book nb" data-w="0" style="--bw:44px;--bh:92%;--bc:#D9D2C3;--bt:#393028" aria-label="always changing, on the moon"><span class="b3"><span class="bsp"><span class="band" aria-hidden="true"></span><span class="bst">always changing</span><span class="bsa">no. 01</span></span><span class="bcv"><span class="bcl">always changing</span><span class="bq">My gaze fixes on the half moon’s glowing face, framed perfectly against the</span><span class="rcta">read the entry →</span><span class="bca">on the moon</span></span></span></div><div role="button" tabindex="0" class="book nb" data-w="1" style="--bw:48px;--bh:84%;--bc:#B9C7C4;--bt:#22343A" aria-label="the sunset I couldn’t keep, on not filming everything"><span class="b3"><span class="bsp"><span class="band" aria-hidden="true"></span><span class="bst">the sunset</span><span class="bsa">no. 02</span></span><span class="bcv"><span class="bcl">the sunset I couldn’t keep</span><span class="bq">A faint, frosty breeze brushes against my cheek</span><span class="rcta">read the entry →</span><span class="bca">on not filming everything</span></span></span></div><div role="button" tabindex="0" class="book nb" data-w="2" style="--bw:46px;--bh:78%;--bc:#C9A98A;--bt:#2B2420" aria-label="not as good as the book, on adaptations"><span class="b3"><span class="bsp"><span class="band" aria-hidden="true"></span><span class="bst">the book</span><span class="bsa">no. 03</span></span><span class="bcv"><span class="bcl">not as good as the book</span><span class="bq">As always, it wasn’t as good as the book</span><span class="rcta">read the entry →</span><span class="bca">on adaptations</span></span></span></div><div role="button" tabindex="0" class="book nb" data-w="3" style="--bw:50px;--bh:96%;--bc:#8E9AA6;--bt:#F3EDE3" aria-label="the space between ticks, on growing up"><span class="b3"><span class="bsp"><span class="band" aria-hidden="true"></span><span class="bst">between ticks</span><span class="bsa">no. 04</span></span><span class="bcv"><span class="bcl">the space between ticks</span><span class="bq">The older I get, the quicker time seems to move</span><span class="rcta">read the entry →</span><span class="bca">on growing up</span></span></span></div></div><div class="plank" aria-hidden="true"></div></div></div></div><div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rtitle" hidden data-lenis-prevent>
+      <div class="shelves"><div class="shelfcol"><span class="idx shl">what i'm reading</span><div class="shelf"><div class="books"><button type="button" class="book" style="--bw:58px;--bh:96%;--bc:#7A2E2A;--bt:#F3D9A4" aria-label="Sunrise on the Reaping by Suzanne Collins"><span class="b3"><span class="bsp"><span class="bst">Sunrise on the Reaping</span><span class="bsa">collins</span></span><span class="bcv"><span class="bcl">Sunrise on the Reaping</span><span class="bq">“You were capable of imagining a different future.”</span><span class="bca">Suzanne Collins</span></span></span></button><button type="button" class="book" style="--bw:46px;--bh:90%;--bc:#2E4A55;--bt:#E9E2D3" aria-label="The Silent Patient by Alex Michaelides"><span class="b3"><span class="bsp"><span class="bst">The Silent Patient</span><span class="bsa">michaelides</span></span><span class="bcv"><span class="bcl">The Silent Patient</span><span class="bq">“Unexpressed emotions will never die. They are buried alive, and will come forth later, in uglier ways.” <span class="qa">— Sigmund Freud</span></span><span class="bca">Alex Michaelides</span></span></span></button><button type="button" class="book" style="--bw:42px;--bh:86%;--bc:#A9C6CF;--bt:#22343A" aria-label="We Were Liars by E. Lockhart"><span class="b3"><span class="bsp"><span class="bst">We Were Liars</span><span class="bsa">lockhart</span></span><span class="bcv"><span class="bcl">We Were Liars</span><span class="bq">“Always do what you’re afraid to do.”</span><span class="bca">E. Lockhart</span></span></span></button><button type="button" class="book" style="--bw:52px;--bh:100%;--bc:#3C3A33;--bt:#D7CFBF" aria-label="Frankenstein by Mary Shelley"><span class="b3"><span class="bsp"><span class="bst">Frankenstein</span><span class="bsa">shelley</span></span><span class="bcv"><span class="bcl">Frankenstein</span><span class="bq">“Beware; for I am fearless, and therefore powerful.”</span><span class="bca">Mary Shelley</span></span></span></button><button type="button" class="book" style="--bw:40px;--bh:84%;--bc:#B5462F;--bt:#F3EDE3" aria-label="1984 by George Orwell"><span class="b3"><span class="bsp"><span class="bst">1984</span><span class="bsa">orwell</span></span><span class="bcv"><span class="bcl">1984</span><span class="bq">“Who controls the past controls the future. Who controls the present controls the past.”</span><span class="bca">George Orwell</span></span></span></button></div><div class="plank" aria-hidden="true"></div></div></div><div class="shelfcol"><span class="idx shl">what i'm writing</span><div class="shelf"><div class="books"><div role="button" tabindex="0" class="book nb" data-w="0" style="--bw:44px;--bh:92%;--bc:#D9D2C3;--bt:#393028" aria-label="always changing, on the moon"><span class="b3"><span class="bsp"><span class="band" aria-hidden="true"></span><span class="bst">always changing</span><span class="bsa">no. 01</span></span><span class="bcv"><span class="bcl">always changing</span><span class="bq">My gaze fixes on the half moon’s glowing face, framed perfectly against the</span><span class="rcta"><span class="c-pill">read the entry →</span><span class="c-mark">keep reading</span><span class="c-ear" aria-hidden="true"></span><span class="c-eart">turn the page</span><span class="c-rib">open</span></span><span class="bca">on the moon</span></span></span></div><div role="button" tabindex="0" class="book nb" data-w="1" style="--bw:48px;--bh:84%;--bc:#B9C7C4;--bt:#22343A" aria-label="the sunset I couldn’t keep, on not filming everything"><span class="b3"><span class="bsp"><span class="band" aria-hidden="true"></span><span class="bst">the sunset</span><span class="bsa">no. 02</span></span><span class="bcv"><span class="bcl">the sunset I couldn’t keep</span><span class="bq">A faint, frosty breeze brushes against my cheek</span><span class="rcta"><span class="c-pill">read the entry →</span><span class="c-mark">keep reading</span><span class="c-ear" aria-hidden="true"></span><span class="c-eart">turn the page</span><span class="c-rib">open</span></span><span class="bca">on not filming everything</span></span></span></div><div role="button" tabindex="0" class="book nb" data-w="2" style="--bw:46px;--bh:78%;--bc:#C9A98A;--bt:#2B2420" aria-label="not as good as the book, on adaptations"><span class="b3"><span class="bsp"><span class="band" aria-hidden="true"></span><span class="bst">the book</span><span class="bsa">no. 03</span></span><span class="bcv"><span class="bcl">not as good as the book</span><span class="bq">As always, it wasn’t as good as the book</span><span class="rcta"><span class="c-pill">read the entry →</span><span class="c-mark">keep reading</span><span class="c-ear" aria-hidden="true"></span><span class="c-eart">turn the page</span><span class="c-rib">open</span></span><span class="bca">on adaptations</span></span></span></div><div role="button" tabindex="0" class="book nb" data-w="3" style="--bw:50px;--bh:96%;--bc:#8E9AA6;--bt:#F3EDE3" aria-label="the space between ticks, on growing up"><span class="b3"><span class="bsp"><span class="band" aria-hidden="true"></span><span class="bst">between ticks</span><span class="bsa">no. 04</span></span><span class="bcv"><span class="bcl">the space between ticks</span><span class="bq">The older I get, the quicker time seems to move</span><span class="rcta"><span class="c-pill">read the entry →</span><span class="c-mark">keep reading</span><span class="c-ear" aria-hidden="true"></span><span class="c-eart">turn the page</span><span class="c-rib">open</span></span><span class="bca">on growing up</span></span></span></div></div><div class="plank" aria-hidden="true"></div></div></div></div><div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rtitle" hidden data-lenis-prevent>
   <div class="rsky" aria-hidden="true"><canvas class="rstars"></canvas></div>
   <div class="rtop"><span class="idx">[ from my journal ]</span><button type="button" class="rclose" aria-label="Close the entry">close ×</button></div>
   <article class="rpage"><span class="idx rsub"></span><h3 class="rtitle" id="rtitle"></h3><div class="rbody"></div>
@@ -1080,13 +1137,24 @@ body{transition:background-color .5s ease, color .5s ease}
       <p class="fnote">Always up to talk — a project, a collab, or just content.</p>
       <div class="email"><code id="em">wolfeautumn735@gmail.com</code><button class="btn" type="button" id="copyBtn">copy</button></div>
       <div class="socials"><a href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener">tiktok</a><a href="https://www.instagram.com/autumn.wlf" target="_blank" rel="noopener">instagram</a><a href="https://www.pinterest.com/autumnwlf" target="_blank" rel="noopener">pinterest</a><a href="https://linktr.ee/autumn.wolfe" target="_blank" rel="noopener">linktree</a></div>
-      <div class="hi-side hi-post" aria-label="Postcard"><p class="pc-msg">wish you were here — tell me what you're making and I'll tell you how I'd film it.</p><span class="pc-mark">AUSTIN TX<br>78727<br>★</span><span class="pc-stamp"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#F3E6A6"/><circle cx="13" cy="8" r="6" fill="#2B2420"/></svg></span><div class="pc-to"><span>to: autumn wolfe</span><span>wolfeautumn735@gmail.com</span><span>from: austin, tx</span></div></div>
-      <div class="hi-side hi-subj"><p class="lead">pick a reason —</p><ul>
-        <li><a href="mailto:wolfeautumn735@gmail.com?subject=Brand%20partnership"><b>a brand partnership</b><span>ugc · paid posts ↗</span></a></li>
-        <li><a href="mailto:wolfeautumn735@gmail.com?subject=Website%20or%20brand"><b>a website or brand</b><span>framer · identity ↗</span></a></li>
-        <li><a href="mailto:wolfeautumn735@gmail.com?subject=Video%20edit"><b>a video edit</b><span>reels · drone ↗</span></a></li>
-        <li><a href="mailto:wolfeautumn735@gmail.com?subject=Hi"><b>just to say hi</b><span>always welcome ↗</span></a></li></ul></div>
-      <div class="hi-side hi-big"><a href="mailto:wolfeautumn735@gmail.com">wolfeautumn735<br>@gmail.com</a></div>
+      <div class="hi-side hi-brief" aria-label="Start an email">
+        <p class="hb-lead">start the email for me</p>
+        <div class="hb-q"><span class="idx">what are we making?</span><div class="hb-chips" data-g="what"><button type="button" data-v="content / UGC" class="on">content / ugc</button><button type="button" data-v="a brand identity">a brand</button><button type="button" data-v="a website">a website</button><button type="button" data-v="video edits">video edits</button></div></div>
+        <div class="hb-q"><span class="idx">when?</span><div class="hb-chips" data-g="when"><button type="button" data-v="this month">this month</button><button type="button" data-v="in the next few months" class="on">next few months</button><button type="button" data-v="just exploring">just exploring</button></div></div>
+        <div class="hb-draft"><span class="idx">your draft</span><p class="hb-text"></p></div>
+        <div class="hb-act"><a class="hb-send" href="mailto:wolfeautumn735@gmail.com">open in my email ↗</a><button type="button" class="hb-copy">copy draft</button></div>
+      </div>
+      <div class="hi-side hi-find" aria-label="Where to find me">
+        <a href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener"><b>45K</b><span>tiktok</span><i>@autumn.wlf ↗</i></a>
+        <a href="https://www.youtube.com/@autumn.wl.735" target="_blank" rel="noopener"><b>15K</b><span>youtube</span><i>@autumn.wl.735 ↗</i></a>
+        <a href="https://www.instagram.com/autumn.wlf" target="_blank" rel="noopener"><b>11K</b><span>instagram</span><i>@autumn.wlf ↗</i></a>
+        <a href="https://www.pinterest.com/autumnwlf" target="_blank" rel="noopener"><b>700K+</b><span>pinterest views / mo</span><i>@autumnwlf ↗</i></a>
+      </div>
+      <div class="hi-side hi-split" aria-label="What helps in a first email">
+        <p class="hs-lead">the best first emails tell me</p>
+        <ol><li><b>what you're making</b><span>a launch, a product, a site that needs a refresh</span></li><li><b>who it's for</b><span>the person you want to stop scrolling</span></li><li><b>your timing</b><span>a date, or "whenever it's right"</span></li></ol>
+        <p class="hs-foot">I read every one.</p>
+      </div>
     </div>
     <div class="fbot">
       <a class="totop" href="#top">back to the top ↑</a><span class="colo"><svg class="moon moon-sm" viewBox="0 0 20 20" aria-hidden="true"><circle class="disc" cx="10" cy="10" r="8"/><path class="lit" transform="matrix(-1 0 0 1 20 0)" d="M10 2 A8 8 0 0 1 10 18 A4 8 0 0 0 10 2 Z"/></svg>© 2026 autumn wolfe · austin, tx</span>
@@ -1667,5 +1735,12 @@ document.querySelectorAll('.horizon .hzc').forEach(attach);
 addEventListener('resize',function(){all.forEach(function(h){h.build();if(RM)h.frame(0);});});
 new MutationObserver(function(){all.forEach(function(h){if(h.m!==h.mode()){h.build();if(RM)h.frame(0);}});}).observe(document.documentElement,{attributes:true,attributeFilter:['data-ft']});
 })();</script>
+<script>(function(){var box=document.querySelector('.hi-brief');if(!box)return;
+var sel={what:'content / UGC',when:'in the next few months'},t=box.querySelector('.hb-text'),a=box.querySelector('.hb-send');
+function draft(){var body="Hi Autumn — I'm working on "+sel.what+" and would love your help "+sel.when+". Here's a little about it:\n\n";t.textContent=body.trim()+" …";
+  a.href='mailto:wolfeautumn735@gmail.com?subject='+encodeURIComponent('Project: '+sel.what)+'&body='+encodeURIComponent(body);}
+box.querySelectorAll('.hb-chips').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});sel[g.dataset.g]=b.dataset.v;draft();});});
+box.querySelector('.hb-copy').addEventListener('click',function(){var c=this;var txt=t.textContent.replace(' …','');try{navigator.clipboard.writeText(txt).then(function(){c.textContent='copied ✓';setTimeout(function(){c.textContent='copy draft'},1600)})}catch(e){}});
+draft();})();</script>
 </body>
 </html>
