@@ -184,6 +184,53 @@
 :root[data-theme=dark] .note-photo{background:#F3EDE3}
 :root[data-theme=dark] .yframe{background:#0f0c0a;box-shadow:0 0 0 1px #3A332C,0 30px 60px -36px rgba(0,0,0,.7)}
 @media(max-width:600px){.nav .brand{white-space:nowrap}.nav ul li:not(:last-child){display:none}.thm{margin-left:4px}}
+
+/* ===== services: lighter, less button-like ===== */
+.services{gap:0;border-top:1px solid var(--line)}
+.svc{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:none;padding:26px 24px 8px;transition:none}
+.svc:first-child{border-left:0;padding-left:0}
+.svc:hover{transform:none;box-shadow:none}
+.svc .si{width:auto;height:auto;border:0;background:none;border-radius:0;justify-content:start;margin-bottom:18px}
+.svc .si svg{width:24px;height:24px}
+.svc h3{font-size:26px}
+@media(max-width:900px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}.svc:nth-child(3){border-left:0;padding-left:0}.svc:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){.services{grid-template-columns:1fr}.svc{border-left:0!important;padding-left:0!important}.svc+.svc{border-top:1px solid var(--line)}}
+/* ===== phone follows day / night ===== */
+:root:not([data-theme=dark]) .dev{background:linear-gradient(150deg,#FBFAF7 0%,#D9D3CA 20%,#F1EEE8 52%,#CFC8BD 80%,#F7F5F0 100%);box-shadow:inset 0 0 0 1.4px rgba(255,255,255,.9),inset 0 0 0 calc(var(--w)*.012) #1a1714,0 40px 70px -34px rgba(57,48,40,.45),0 14px 26px -16px rgba(57,48,40,.3)}
+:root:not([data-theme=dark]) .dev::before,:root:not([data-theme=dark]) .dev::after{background:linear-gradient(90deg,#cfc8bd,#f4f1ec)}
+:root:not([data-theme=dark]) .dev::after{box-shadow:0 calc(var(--w)*.13) 0 #d8d2c8,0 calc(var(--w)*.24) 0 #d8d2c8}
+:root:not([data-theme=dark]) .dev .scr{background:#EEE8DF}
+:root:not([data-theme=dark]) .bars i{background:rgba(57,48,40,.18)}
+:root:not([data-theme=dark]) .bars i b{background:#393028}
+:root:not([data-theme=dark]) .glare{background:linear-gradient(var(--ga,118deg),rgba(255,255,255,.35) 0%,rgba(255,255,255,.08) 28%,transparent 46%)}
+:root:not([data-theme=dark]) .card{background:#E2DBD0}
+.dev,.dev .scr,.card{transition-property:transform,opacity,background,box-shadow;transition-duration:.55s,.45s,.5s,.5s}
+/* ===== bookshelf ===== */
+.shelfwrap{margin-top:clamp(44px,6vw,70px)}
+.shelf{position:relative;padding:0 clamp(8px,3vw,40px)}
+.books{display:flex;align-items:flex-end;gap:5px;height:clamp(240px,26vw,300px);perspective:1400px;padding-left:4px}
+.book{--cw:clamp(150px,15vw,188px);all:unset;box-sizing:border-box;position:relative;height:var(--bh);width:var(--bw);cursor:pointer;transition:width .6s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1);flex:none}
+.book:hover{transform:translateY(-8px)}
+.book:focus-visible{outline:2px solid var(--blue-d);outline-offset:4px;border-radius:3px}
+.b3{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0 50% 0;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.bsp,.bcv{position:absolute;top:0;bottom:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 3px 3px 2px}
+.bsp{left:0;width:var(--bw);background:var(--bc);color:var(--bt);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0 10px;box-shadow:inset 3px 0 0 rgba(255,255,255,.12),inset -3px 0 6px rgba(0,0,0,.18)}
+.bst{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);font-size:clamp(15px,1.3vw,18px);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:78%}
+.bsa{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:lowercase;opacity:.8;writing-mode:vertical-rl;transform:rotate(180deg)}
+.bcv{left:var(--bw);width:var(--cw);background:var(--bc);color:var(--bt);transform-origin:0 50%;transform:rotateY(90deg);display:flex;flex-direction:column;justify-content:space-between;padding:18px 16px;box-shadow:inset 6px 0 10px -4px rgba(0,0,0,.35)}
+.bcl{font-family:var(--display);font-size:clamp(22px,2vw,27px);line-height:1.02}
+.bca{font-family:var(--mono);font-size:11px;letter-spacing:.04em;opacity:.85}
+.bco{position:absolute;left:16px;right:16px;top:50%;height:1px;background:currentColor;opacity:.35}
+.book.open{width:var(--cw);transform:translateY(-12px)}
+.book.open .b3{transform:rotateY(-90deg) translateZ(calc(var(--bw)*-1))}
+.book.open .b3{transform:translateX(0) rotateY(-90deg)}
+.plank{height:14px;margin:0 -6px;border-radius:3px;background:linear-gradient(#C9B48C,#A88F64);box-shadow:0 10px 18px -8px rgba(57,48,40,.5)}
+:root[data-theme=dark] .plank{background:linear-gradient(#5a4a35,#3d3226);box-shadow:0 10px 18px -8px rgba(0,0,0,.7)}
+@media (prefers-reduced-motion:reduce){.book,.b3{transition:none}}
+/* ===== smooth scroll ===== */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
 </style>
 <title>Autumn Wolfe Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -800,7 +847,7 @@ body{transition:background-color .5s ease, color .5s ease}
 
   <section id="services">
     <div class="sh">
-      <div><span class="idx">[04] services</span><h2>what i can <span class="scr">make</span></h2></div>
+      <div><span class="idx">[04] services</span><h2>what i can <span class="scr">create</span></h2></div>
       <p>Book one piece, or bundle them so your content, site and emails all match. Every project starts with a short call about who you're trying to reach.</p>
     </div>
     <div class="services">
@@ -861,6 +908,10 @@ body{transition:background-color .5s ease, color .5s ease}
       <figure class="note note-belli n-paper"><span class="tape" aria-hidden="true"></span><div class="nh"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M7 7h10M7 17h10"/></svg></span><span class="nn"></span></div><h4>where belli started</h4><p>Belli was a microeconomics assignment before it was ever a brand.</p></figure>
       <figure class="note n-butter"><span class="tape" aria-hidden="true"></span><div class="nh"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v8a6 6 0 0 0 12 0V4"/><path d="M6 8h2M16 8h2M6 4h3M15 4h3"/></svg></span><span class="nn"></span></div><h4>off the clock</h4><p>Happiest around horses and ranch life, about as far from a content calendar as it gets.</p></figure>
       <figure class="note n-paper"><span class="tape" aria-hidden="true"></span><div class="nh"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 7c0-1.5 1-2 1-3.5M13 7c0-1.5 1-2 1-3.5"/></svg></span><span class="nn"></span></div><h4>in the kitchen</h4><p>Hand me Greek yogurt and oats and I'll turn it into a high-protein recipe.</p></figure>
+    </div>
+    <div class="shelfwrap">
+      <div class="brands"><h3>On the shelf <span class="idx">[ what i'm reading ]</span></h3><p class="subnote">Tap a spine to pull it out.</p></div>
+      <div class="shelf"><div class="books"><button type="button" class="book" style="--bw:58px;--bh:96%;--bc:#7A2E2A;--bt:#F3D9A4" aria-label="Sunrise on the Reaping by Suzanne Collins"><span class="b3"><span class="bsp"><span class="bst">Sunrise on the Reaping</span><span class="bsa">Collins</span></span><span class="bcv"><span class="bcl">Sunrise on the Reaping</span><span class="bca">Suzanne Collins</span><span class="bco" aria-hidden="true"></span></span></span></button><button type="button" class="book" style="--bw:46px;--bh:90%;--bc:#2E4A55;--bt:#E9E2D3" aria-label="The Silent Patient by Alex Michaelides"><span class="b3"><span class="bsp"><span class="bst">The Silent Patient</span><span class="bsa">Michaelides</span></span><span class="bcv"><span class="bcl">The Silent Patient</span><span class="bca">Alex Michaelides</span><span class="bco" aria-hidden="true"></span></span></span></button><button type="button" class="book" style="--bw:34px;--bh:84%;--bc:#C9B27C;--bt:#2B2420" aria-label="The Metamorphosis by Franz Kafka"><span class="b3"><span class="bsp"><span class="bst">The Metamorphosis</span><span class="bsa">Kafka</span></span><span class="bcv"><span class="bcl">The Metamorphosis</span><span class="bca">Franz Kafka</span><span class="bco" aria-hidden="true"></span></span></span></button><button type="button" class="book" style="--bw:38px;--bh:88%;--bc:#D98E3F;--bt:#2B2420" aria-label="A Raisin in the Sun by Lorraine Hansberry"><span class="b3"><span class="bsp"><span class="bst">A Raisin in the Sun</span><span class="bsa">Hansberry</span></span><span class="bcv"><span class="bcl">A Raisin in the Sun</span><span class="bca">Lorraine Hansberry</span><span class="bco" aria-hidden="true"></span></span></span></button><button type="button" class="book" style="--bw:52px;--bh:100%;--bc:#3C3A33;--bt:#D7CFBF" aria-label="Frankenstein by Mary Shelley"><span class="b3"><span class="bsp"><span class="bst">Frankenstein</span><span class="bsa">Shelley</span></span><span class="bcv"><span class="bcl">Frankenstein</span><span class="bca">Mary Shelley</span><span class="bco" aria-hidden="true"></span></span></span></button></div><div class="plank" aria-hidden="true"></div></div>
     </div>
   </section>
 
@@ -1359,5 +1410,13 @@ if(scrn){
 <script>(function(){var tb=document.getElementById('thm');if(!tb)return;var R=document.documentElement;
 function sync(){var d=R.getAttribute('data-theme')==='dark';tb.setAttribute('aria-pressed',d?'true':'false');tb.setAttribute('aria-label',d?'Switch to day mode':'Switch to night mode');}
 tb.addEventListener('click',function(){var n=R.getAttribute('data-theme')==='dark'?'light':'dark';R.setAttribute('data-theme',n);try{localStorage.setItem('aw-theme',n)}catch(e){}sync();});sync();})();</script>
+<script src="lenis.min.js"></script>
+<script>(function(){
+document.querySelectorAll('.book').forEach(function(b){b.addEventListener('click',function(){var o=b.classList.contains('open');document.querySelectorAll('.book.open').forEach(function(x){x.classList.remove('open')});if(!o)b.classList.add('open');});});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||typeof Lenis==='undefined')return;
+var f=document.querySelector('.rv-feed .feed');document.querySelectorAll('.feed').forEach(function(x){x.setAttribute('data-lenis-prevent','')});
+var lenis=new Lenis({lerp:.09,smoothWheel:true,anchors:{offset:-70}});window.__lenis=lenis;
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+})();</script>
 </body>
 </html>
