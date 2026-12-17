@@ -160,6 +160,7 @@ a{color:inherit}
 .bx-ex img{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
 .bx-ex img:hover{transform:translateY(-4px) rotate(-1deg)}
 @media (prefers-reduced-motion:reduce){.bview .bscroll{animation:none}.rv{opacity:1;transform:none}.bx-mark img{clip-path:none}.bx-card img+img{animation:none}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
 </style>
 </head>
 <body>
@@ -259,5 +260,7 @@ function type(p){if(!p||p._t)return;p._t=1;var t=p.dataset.t,i=0;p.textContent='
 var card=document.querySelector('.bx-card');
 if(card){card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect();card.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));card.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3));});card.addEventListener('pointerleave',function(){card.style.setProperty('--px',0);card.style.setProperty('--py',0);});}
 })();</script>
+<script src="lenis.min.js"></script>
+<script>(function(){if(typeof Lenis==='undefined'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var l=new Lenis({lerp:.09,smoothWheel:true});window.__lenis=l;function r(t){l.raf(t);requestAnimationFrame(r)}requestAnimationFrame(r);})();</script>
 </body>
 </html>

@@ -578,6 +578,62 @@ footer .fcol{width:100%}
 :root[data-bk=label] .bsp{box-shadow:inset 2px 0 0 rgba(255,255,255,.12),inset -3px 0 6px rgba(0,0,0,.2),inset 0 3px 0 rgba(0,0,0,.12),inset 0 -3px 0 rgba(0,0,0,.14)}
 :root[data-bk=label] .bst,:root[data-bk=label] .bcl{position:relative;z-index:1;background-color:#F4EEDF!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),linear-gradient(170deg,rgba(255,255,255,.4),transparent 50%,rgba(120,95,60,.08))!important;box-shadow:0 1px 1px rgba(0,0,0,.25),0 0 0 .5px rgba(80,60,40,.2),inset 0 0 0 3px #F4EEDF,inset 0 0 0 3.6px rgba(80,60,40,.25)!important;color:#2B2420!important}
 :root[data-bk=label] .bsa,:root[data-bk=label] .bca,:root[data-bk=label] .bno{position:relative;z-index:1}
+
+/* reel: behind the edit */
+.np-why{margin:16px 0 18px;display:grid;gap:9px;max-width:34ch}
+.np-why div{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding-top:8px}
+.np-why dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-d)}
+.np-why dd{margin:0;font-size:14px;line-height:1.45;color:var(--ink);overflow:hidden}
+/* motto */
+.motto{order:0;text-align:center;margin:0 auto clamp(36px,5vw,60px);max-width:900px}
+.motto p{font-family:var(--display);font-size:clamp(34px,5vw,64px);line-height:1.02;margin:10px 0 0;letter-spacing:-.01em}
+.motto .scr{color:var(--blue-d);font-size:1.05em}
+/* ===== services: ticket stubs ===== */
+#services .services{counter-reset:svc}
+#services .svc{counter-increment:svc}
+:root[data-svc=ticket] #services .services{gap:16px!important;background-image:none!important;border-top:0}
+:root[data-svc=ticket] #services .svc{position:relative;padding:58px 22px 22px!important;border:0!important;background:#FFFDF6!important;border-radius:10px!important;box-shadow:0 1px 0 rgba(57,48,40,.08),0 18px 30px -24px rgba(57,48,40,.5);-webkit-mask:radial-gradient(circle 11px at 0 44px,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 44px,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 44px,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 44px,transparent 98%,#000) right/51% 100% no-repeat;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+:root[data-svc=ticket] #services .svc:hover{transform:translateY(-5px) rotate(-.6deg)}
+:root[data-svc=ticket] #services .svc::before{content:"No. 0" counter(svc);position:absolute;left:22px;top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--blue-d)}
+:root[data-svc=ticket] #services .svc::after{content:"";position:absolute;left:16px;right:16px;top:44px;border-top:1.5px dashed rgba(57,48,40,.25)}
+:root[data-svc=ticket] #services .svc .si{position:absolute;right:20px;top:10px;width:26px;height:26px}
+:root[data-theme=dark][data-svc=ticket] #services .svc{background:#2A241F!important}
+:root[data-theme=dark][data-svc=ticket] #services .svc::after{border-color:rgba(243,237,227,.2)}
+/* ===== services: editorial rows ===== */
+:root[data-svc=rows] #services .services{display:block!important;background-image:none!important;border-top:1px solid var(--ink)}
+:root[data-svc=rows] #services .svc{position:relative;display:grid!important;grid-template-columns:70px minmax(0,1fr) minmax(0,1.1fr) 40px;grid-template-rows:none;column-gap:clamp(16px,3vw,40px);align-items:start;padding:28px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;isolation:isolate;transition:padding .5s cubic-bezier(.2,.8,.2,1)}
+:root[data-svc=rows] #services .svc::before{content:"0" counter(svc);grid-column:1;grid-row:1 / span 3;font-family:var(--mono);font-size:13px;padding-top:12px;color:var(--blue-d)}
+:root[data-svc=rows] #services .svc::after{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--butter,#FAF0BF) 45%,transparent);transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+:root[data-svc=rows] #services .svc:hover::after{transform:scaleY(1)}
+:root[data-svc=rows] #services .svc:hover{padding-left:14px!important}
+:root[data-svc=rows] #services .svc .si{grid-column:4;grid-row:1;justify-self:end;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+:root[data-svc=rows] #services .svc:hover .si{transform:rotate(-12deg) scale(1.1)}
+:root[data-svc=rows] #services .svc h3{grid-column:2;font-size:clamp(30px,3.6vw,46px);margin:0}
+:root[data-svc=rows] #services .svc p{grid-column:2;margin-top:8px}
+:root[data-svc=rows] #services .svc ul{grid-column:3;grid-row:1 / span 2;margin:8px 0 0}
+:root[data-svc=rows] #services .svc .for{grid-column:3}
+@media(max-width:820px){:root[data-svc=rows] #services .svc{grid-template-columns:40px 1fr}:root[data-svc=rows] #services .svc>*{grid-column:2!important;grid-row:auto!important}:root[data-svc=rows] #services .svc .si{display:none}}
+/* ===== services: manila folders ===== */
+:root[data-svc=folder] #services .services{gap:clamp(14px,2vw,22px)!important;background-image:none!important;border-top:0;padding-top:24px}
+:root[data-svc=folder] #services .svc{position:relative;padding:26px 20px 20px!important;border:0!important;border-radius:0 10px 10px 10px!important;background:#E9D9B5!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")!important;color:#2B2420;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 18px 26px -20px rgba(57,48,40,.55);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+:root[data-svc=folder] #services .svc::before{content:"0" counter(svc) " / services";position:absolute;left:0;top:-24px;height:24px;padding:0 16px;display:flex;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:inherit;border-radius:8px 8px 0 0;clip-path:polygon(0 0,88% 0,100% 100%,0 100%);padding-right:28px}
+:root[data-svc=folder] #services .svc::after{content:"";position:absolute;left:10px;right:-6px;top:6px;bottom:-6px;z-index:-1;border-radius:10px;background:#F6F0E2;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+:root[data-svc=folder] #services .svc:hover{transform:translateY(-6px)}
+:root[data-svc=folder] #services .svc p,:root[data-svc=folder] #services .svc li,:root[data-svc=folder] #services .svc .for{color:#4A3F35!important}
+:root[data-theme=dark][data-svc=folder] #services .svc{filter:brightness(.82)}
+/* ===== shelf: Vasari-style interactions ===== */
+.shelf .books{perspective:1400px}
+.nb.open{transform:rotate(var(--lean,0deg)) translateY(var(--lift,0px)) rotateZ(var(--tz,0deg)) rotateX(var(--tx,0deg))!important;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+@media (pointer:fine){.shelves,.shelves *{cursor:none!important}}
+.rcur{position:fixed;left:0;top:0;z-index:150;width:46px;height:46px;margin:-23px 0 0 -23px;pointer-events:none;display:none}
+.rcur .ring{position:absolute;inset:0;border:1.5px solid var(--ink);border-radius:50%;transition:transform .5s cubic-bezier(.2,.8,.2,1),background-color .4s,border-color .4s}
+.rcur .dot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--ink);transition:transform .4s}
+.rcur .txt{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#FFFDF8;transform:scale(0);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.rcur.on{display:block}
+.rcur.spine .ring{transform:scale(.7)}
+.rcur.read .ring{transform:scale(1.6);background:var(--blue-d);border-color:var(--blue-d)}
+.rcur.read .dot{transform:scale(0)}.rcur.read .txt{transform:scale(1)}
+.reader{opacity:1!important;transition:none!important}
 </style>
 <title>Autumn Wolfe Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1177,9 +1233,10 @@ body{transition:background-color .5s ease, color .5s ease}
           <div class="feedwrap">
             <div class="devstage" data-feed="main"></div>
             <div class="nowp" aria-live="polite">
-              <span class="idx np-n">01 / 15</span>
+              <span class="idx np-n">01 / 14</span>
               <h3 class="np-t">YoungLA haul</h3>
               <span class="np-c">brand · ugc</span>
+              <dl class="np-why" aria-live="polite"><div><dt>idea</dt><dd class="w-i"></dd></div><div><dt>aim</dt><dd class="w-a"></dd></div><div><dt>execution</dt><dd class="w-e"></dd></div></dl>
               <div class="np-btn"><button type="button" class="np-prev" aria-label="Previous video">↑</button><button type="button" class="np-next" aria-label="Next video">↓</button><a class="np-watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener">watch the full post ↗</a></div>
             </div>
             <div class="npq"><span class="idx np-up">up next</span>
@@ -1222,6 +1279,7 @@ body{transition:background-color .5s ease, color .5s ease}
       <p>I started posting workouts and recipes, learned editing to make them better, and learned design to give them a home.</p>
     </div>
     <div class="aboutpic"><img class="media" src="media/hero.jpg" alt="Autumn Wolfe, golden hour in Austin"></div>
+    <div class="motto"><span class="idx">[ the rule every video has to pass ]</span><p>education that doubles as <span class="scr">entertainment</span></p></div>
     <div class="values">
       <div class="prin"><span class="pn">01</span><h3>real <span class="scr">over</span> staged</h3><p>Content should look like something a person would post, because that's what people watch.</p></div>
       <div class="prin"><span class="pn">02</span><h3>one brand, <span class="scr">everywhere</span></h3><p>The site, the reel and the email should feel like they came from the same place.</p></div>
@@ -1740,7 +1798,7 @@ body{transition:background-color .5s ease, color .5s ease}
 
 <script>
 (function(){
-var CLIPS=[{"c": "brand", "src": "media/youngla.mp4", "poster": "media/poster_youngla.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "YoungLA haul", "s": "brand · ugc"}, {"c": "food", "src": "media/reel_sf.mp4", "poster": "media/poster_reel_sf.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "San Francisco food diary", "s": "food · travel"}, {"c": "fitness", "src": "media/reel_crashout.mp4", "poster": "media/poster_reel_crashout.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391", "t": "This instead of crashing out", "s": "fitness"}, {"c": "brand", "src": "media/reel_gymgrwm.mp4", "poster": "media/poster_reel_gymgrwm.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "Gym GRWM, fall edition", "s": "brand · ugc"}, {"c": "life", "src": "media/reel_5am.mp4", "poster": "media/poster_reel_5am.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "8AM morning vlog", "s": "lifestyle"}, {"c": "fitness", "src": "media/upper.mp4", "poster": "media/poster_upper.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391", "t": "Upper body routine", "s": "fitness"}, {"c": "life", "src": "media/clip_eat.mp4", "poster": "media/poster_eat.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%A5%91%20what%20i%20eat%20in%20a%20day-7595389497211194143", "t": "7AM morning vlog", "s": "lifestyle"}, {"c": "brand", "src": "media/reel_makeup.mp4", "poster": "media/poster_reel_makeup.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "Early morning GRWM", "s": "brand · ugc"}, {"c": "food", "src": "media/reel_wfhaul.mp4", "poster": "media/poster_reel_wfhaul.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%A5%91%20what%20i%20eat%20in%20a%20day-7595389497211194143", "t": "Realistic grocery haul", "s": "food"}, {"c": "life", "src": "media/reel_routine.mp4", "poster": "media/poster_reel_routine.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "Slow morning routine", "s": "lifestyle"}, {"c": "fitness", "src": "media/glute.mp4", "poster": "media/poster_glute.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391", "t": "Training day", "s": "fitness"}, {"c": "brand", "src": "media/reel_haul.mp4", "poster": "media/poster_reel_haul.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "DFYNE try-on haul", "s": "brand · ugc"}, {"c": "fitness", "src": "media/reel_talk.mp4", "poster": "media/poster_reel_talk.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "Car chats: body recomp tips", "s": "fitness · advice"}, {"c": "food", "src": "media/reel_breakfast.mp4", "poster": "media/poster_reel_breakfast.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%A5%91%20what%20i%20eat%20in%20a%20day-7595389497211194143", "t": "Meal prep that got me through school", "s": "recipes · tips"}, {"c": "fitness", "src": "media/reel_vacation.mp4", "poster": "media/poster_reel_vacation.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391", "t": "Abs + cardio workout", "s": "fitness"}];
+var CLIPS=[{"c": "brand", "src": "media/youngla.mp4", "poster": "media/poster_youngla.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "YoungLA haul", "s": "brand · ugc", "i": "A Black Friday try-on for YoungLA.", "a": "Get people to the sale with the fit shown on a real body.", "e": "Outfit swaps on the beat, each piece named on screen."}, {"c": "food", "src": "media/reel_sf.mp4", "poster": "media/poster_reel_sf.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "San Francisco food diary", "s": "food · travel", "i": "One day, one city, every stop I ate at.", "a": "Travel content people save for their own trip.", "e": "Every stop opens on the food first, place name on screen."}, {"c": "fitness", "src": "media/reel_crashout.mp4", "poster": "media/poster_reel_crashout.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391", "t": "This instead of crashing out", "s": "fitness", "i": "Trade the spiral for a routine.", "a": "A hook that lands in the first second, then a workout and a meal.", "e": "Under ten seconds of fast cuts so it loops."}, {"c": "brand", "src": "media/reel_gymgrwm.mp4", "poster": "media/poster_reel_gymgrwm.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "Gym GRWM, fall edition", "s": "brand · ugc", "i": "Building a gym fit, layer by layer.", "a": "Show activewear the way someone actually wears it.", "e": "A transition on every layer, timed to the music."}, {"c": "life", "src": "media/reel_5am.mp4", "poster": "media/poster_reel_5am.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "8AM morning vlog", "s": "lifestyle", "i": "An ordinary morning, start to gym.", "a": "The kind of routine people come back to.", "e": "Times on screen, one soft palette held through every shot."}, {"c": "fitness", "src": "media/upper.mp4", "poster": "media/poster_upper.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391", "t": "Upper body routine", "s": "fitness", "i": "A full upper-body session.", "a": "Something you can save and follow at the gym.", "e": "Every move labeled, with sets and reps on screen."}, {"c": "brand", "src": "media/reel_makeup.mp4", "poster": "media/poster_reel_makeup.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "Early morning GRWM", "s": "brand · ugc", "i": "My early-morning makeup.", "a": "Let each product read like UGC a brand could run.", "e": "Close-ups of every product between face shots."}, {"c": "food", "src": "media/reel_wfhaul.mp4", "poster": "media/poster_reel_wfhaul.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%A5%91%20what%20i%20eat%20in%20a%20day-7595389497211194143", "t": "Realistic grocery haul", "s": "food", "i": "What I actually buy at Whole Foods.", "a": "A practical list people save, not a styled haul.", "e": "Talking to camera, each item held up and labeled."}, {"c": "life", "src": "media/reel_routine.mp4", "poster": "media/poster_reel_routine.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "Slow morning routine", "s": "lifestyle", "i": "A slow morning before the day starts.", "a": "Calm, rewatchable lifestyle content.", "e": "Quiet b-roll, coffee to cooking, short captions."}, {"c": "fitness", "src": "media/glute.mp4", "poster": "media/poster_glute.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391", "t": "Training day", "s": "fitness", "i": "A full glute session with a friend.", "a": "A workout that feels like hanging out.", "e": "Exercise names on screen, shot in one gym."}, {"c": "brand", "src": "media/reel_haul.mp4", "poster": "media/poster_reel_haul.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "DFYNE try-on haul", "s": "brand · ugc", "i": "A DFYNE try-on for the community.", "a": "Honest fit and sizing, so people buy the right thing.", "e": "Each piece tried on in one take, notes on screen."}, {"c": "fitness", "src": "media/reel_talk.mp4", "poster": "media/poster_reel_talk.jpg", "href": "https://www.tiktok.com/@autumn.wlf", "t": "Car chats: body recomp tips", "s": "fitness · advice", "i": "Body recomp, explained with my own progress.", "a": "Education that doubles as entertainment.", "e": "Talking in the car, cut with progress clips and b-roll."}, {"c": "food", "src": "media/reel_breakfast.mp4", "poster": "media/poster_reel_breakfast.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%A5%91%20what%20i%20eat%20in%20a%20day-7595389497211194143", "t": "Meal prep that got me through school", "s": "recipes · tips", "i": "The meal prep that got me through school.", "a": "Recommendations people can use this week.", "e": "Talking to camera, one tip per cut."}, {"c": "fitness", "src": "media/reel_vacation.mp4", "poster": "media/poster_reel_vacation.jpg", "href": "https://www.tiktok.com/@autumn.wlf/playlist/%F0%9F%8E%A7%20workouts-7595392121692015391", "t": "Abs + cardio workout", "s": "fitness", "i": "An abs and cardio session.", "a": "A quick routine you can follow anywhere.", "e": "Each move shown once, clean and labeled."}];
 var CATN={brand:'brand · ugc',fitness:'fitness',food:'food',life:'lifestyle'};
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var ICONS='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.4 1.1 4.2 2.4h2C13.8 6.1 15.2 5 17.2 5c3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.9 2 11.6c0 2.6 1.4 4.9 3.6 6.5L5 21.5l4-2.2c1 .3 2 .4 3 .4 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 4v4C7 9 4 13 3 19c2.5-3.5 6-5 11-5v4l7-7z"/></svg>';
@@ -1799,7 +1857,7 @@ Feed.prototype.sync=function(){
 var mainStage=document.querySelector('.devstage[data-feed=main]');
 if(mainStage){
   var nowN=document.querySelector('.np-n'),nowT=document.querySelector('.np-t'),nowC=document.querySelector('.np-c'),nowW=document.querySelector('.np-watch'),up=document.querySelector('.np-list');
-  var main=new Feed(mainStage,CLIPS,function(f){var c=f.list[f.cur],n=f.list.length;nowN.textContent=String(f.cur+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');nowT.textContent=c.t;nowC.textContent=CATN[c.c]||c.c;nowW.href=c.href;
+  var main=new Feed(mainStage,CLIPS,function(f){var c=f.list[f.cur],n=f.list.length;nowN.textContent=String(f.cur+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');nowT.textContent=c.t;nowC.textContent=CATN[c.c]||c.c;nowW.href=c.href;var WY=document.querySelector('.np-why');if(WY){WY.style.display=c.i?'':'none';['i','a','e'].forEach(function(k,n){var dd=WY.querySelector('.w-'+k);dd.textContent=c[k]||'';if(dd.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)dd.animate([{transform:'translateY(105%)',clipPath:'inset(0 0 100% 0)'},{transform:'none',clipPath:'inset(0 0 0 0)'}],{duration:650,delay:n*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'});});}
     var h='';for(var k=1;k<=Math.min(3,n-1);k++){var j=(f.cur+k)%n,x=f.list[j];h+='<li><button type="button" data-j="'+j+'"><img src="'+x.poster+'" alt=""><span><b>'+esc(x.t)+'</b><span>'+esc(CATN[x.c]||x.c)+'</span></span></button></li>';}up.innerHTML=h;});
   up.addEventListener('click',function(e){var b=e.target.closest('button');if(b)main.go(+b.dataset.j);});
   document.querySelector('.np-prev').addEventListener('click',function(){main.go(main.cur-1)});
@@ -1839,12 +1897,19 @@ var WR={"0": {"t": "always changing", "s": "on the moon", "b": "<p>My gaze fixes
 var rd=document.getElementById('reader'),cur=0,keys=Object.keys(WR),lastFocus=null;
 function fill(k){var w=WR[k];cur=+k;rd.querySelector('.rsub').textContent='[ '+w.s+' ]';rd.querySelector('.rtitle').textContent=w.t;rd.querySelector('.rbody').innerHTML=w.b;rd.scrollTop=0;
   rd.querySelector('.rprev').style.visibility=cur>0?'visible':'hidden';rd.querySelector('.rnext').style.visibility=cur<keys.length-1?'visible':'hidden';}
-function openW(k){if(!rd)return;lastFocus=document.activeElement;fill(k);rd.hidden=false;requestAnimationFrame(function(){rd.classList.add('on')});document.documentElement.style.overflow='hidden';if(window.__lenis)window.__lenis.stop();rd.querySelector('.rclose').focus();if(window.__hzStart)window.__hzStart(rd.querySelector('.hzc'));stars();}
-function closeW(){rd.classList.remove('on');setTimeout(function(){rd.hidden=true},450);document.documentElement.style.overflow='';if(window.__lenis)window.__lenis.start();if(lastFocus)lastFocus.focus();}
+var RM2=matchMedia('(prefers-reduced-motion: reduce)').matches,srcCv=null;
+function clipOf(r){return 'inset('+r.top+'px '+(innerWidth-r.right)+'px '+(innerHeight-r.bottom)+'px '+r.left+'px round 4px)';}
+function rise(){var els=[].slice.call(rd.querySelectorAll('.rsub,.rtitle,.rbody>p')).slice(0,7);els.forEach(function(el,i){el.animate([{transform:'translateY(40px)',clipPath:'inset(0 0 100% 0)'},{transform:'none',clipPath:'inset(0 0 0 0)'}],{duration:RM2?1:900,delay:RM2?0:560+i*80,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'});});}
+function openW(k,src){if(!rd)return;lastFocus=document.activeElement;fill(k);rd.hidden=false;rd.classList.add('on');
+  srcCv=src&&src.querySelector('.bcv');if(srcCv&&rd.animate){var r=srcCv.getBoundingClientRect();rd.style.transformOrigin=(r.left+r.width/2)+'px '+(r.top+r.height/2)+'px';
+    rd.animate([{clipPath:clipOf(r),transform:'rotate(-3deg)'},{clipPath:'inset(0px 0px 0px 0px round 0px)',transform:'rotate(0deg)'}],{duration:RM2?1:1050,easing:'cubic-bezier(.76,0,.18,1)',fill:'both'});}
+  rise();document.documentElement.style.overflow='hidden';if(window.__lenis)window.__lenis.stop();rd.querySelector('.rclose').focus();if(window.__hzStart)window.__hzStart(rd.querySelector('.hzc'));stars();}
+function closeW(){var done=function(){rd.classList.remove('on');rd.hidden=true;rd.getAnimations().forEach(function(a){a.cancel()});};
+  if(srcCv&&rd.animate&&!RM2){var r=srcCv.getBoundingClientRect();var a=rd.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)',transform:'rotate(0deg)'},{clipPath:clipOf(r),transform:'rotate(-3deg)'}],{duration:850,easing:'cubic-bezier(.76,0,.18,1)',fill:'both'});a.onfinish=done;}else done();document.documentElement.style.overflow='';if(window.__lenis)window.__lenis.start();if(lastFocus)lastFocus.focus();}
 if(rd){rd.querySelector('.rclose').addEventListener('click',closeW);rd.addEventListener('keydown',function(e){if(e.key==='Escape')closeW();});
-  rd.querySelector('.rprev').addEventListener('click',function(){if(cur>0)fill(cur-1)});rd.querySelector('.rnext').addEventListener('click',function(){if(cur<keys.length-1)fill(cur+1)});}
+  rd.querySelector('.rprev').addEventListener('click',function(){if(cur>0){fill(cur-1);rise();}});rd.querySelector('.rnext').addEventListener('click',function(){if(cur<keys.length-1){fill(cur+1);rise();}});}
 document.querySelectorAll('.book.nb').forEach(function(b){
-  function act(){if(b.classList.contains('open')){openW(b.dataset.w);return;}document.querySelectorAll('.book.open').forEach(function(x){x.classList.remove('open')});b.classList.add('open');}
+  function act(){if(b.classList.contains('open')){openW(b.dataset.w,b);return;}document.querySelectorAll('.book.open').forEach(function(x){x.classList.remove('open')});b.classList.add('open');}
   b.addEventListener('click',function(e){e.stopImmediatePropagation();act();},true);
   b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});
 });
@@ -1864,6 +1929,11 @@ var CR=[];for(var c=0;c<34;c++){CR.push([rnd(c+1)*6.283,(rnd(c+7)-.5)*.9,.045+Ma
 function craterA(lon,lat){var a=0;for(var k=0;k<CR.length;k++){var c=CR[k];var dl=Math.abs(((lon-c[0]+9.42)%6.283)-3.1416);var dx=dl*Math.cos(lat),dy=lat-c[1];var d=Math.sqrt(dx*dx+dy*dy)/c[2];
   if(d<1.3){if(d>.8){var sh=(dx*.6-dy*.8)>0?1.5:.8;a+=sh*(1-Math.abs(d-1.02)/.26);}else a-=.7*(1-d*.6);}}return a;}
 /* surface: world-space crater field */
+function surfLow(X,Z){var gx=Math.floor(X/1.5),gz=Math.floor(Z/1.5),a=0;
+  for(var i=-1;i<=1;i++)for(var j=-1;j<=1;j++){var cx=gx+i,cz=gz+j,h=rnd(cx*31.7+cz*17.3);if(h<.25)continue;
+    var px=(cx+rnd(cx*3.1+cz*9.7))*1.5,pz=(cz+rnd(cx*5.3+cz*2.9))*1.5,r=.25+Math.pow(rnd(cx+cz*11.1),2)*.9,dx=X-px,d=Math.hypot(dx,Z-pz)/r;
+    if(d<1.25){if(d>.82)a+=(dx<0?1.3:.15)*(1-Math.abs(d-1)/.25);else a+=(dx>0?.5:-.6)*(1-d);}}
+  return a;}
 function surfA(X,Z){var gx=Math.floor(X/1.5),gz=Math.floor(Z/1.5),a=0;
   for(var i=-1;i<=1;i++)for(var j=-1;j<=1;j++){var cx=gx+i,cz=gz+j,h=rnd(cx*31.7+cz*17.3);if(h<.25)continue;
     var px=(cx+rnd(cx*3.1+cz*9.7))*1.5,pz=(cz+rnd(cx*5.3+cz*2.9))*1.5,r=.25+Math.pow(rnd(cx+cz*11.1),2)*.9;var d=Math.hypot(X-px,(Z-pz))/r;
@@ -1917,16 +1987,19 @@ Hz.prototype.makePuffs=function(){var W=this.W,H=this.H,f=Math.max(.55,Math.min(
 Hz.prototype.cumulus=function(T){if(!this.puffs)this.makePuffs();var gw=this.gw,gh=this.gh,cs=this.cs,A=this.CA,P=this.puffs,span=this.span,mR=this.maxR,t=T*.001,dark=document.documentElement.getAttribute('data-theme')==='dark';
   var cols=[];for(var i=0;i<gw;i++)cols.push([[],[],[]]);
   for(var p=0;p<P.length;p++){var q=P[p],sh=t*(4+q[3]*5),xm=((q[0]-sh)%span+span)%span-mR*.9,r=q[2];var c0=Math.max(0,Math.floor((xm-r*1.15)/cs)),c1=Math.min(gw-1,Math.ceil((xm+r*1.15)/cs));for(var c=c0;c<=c1;c++)cols[c][q[3]].push(xm,q[1],r);}
-  var lx=-.5,ly=-.78,lz=.38,ll=Math.sqrt(lx*lx+ly*ly+lz*lz);lx/=ll;ly/=ll;lz/=ll;
+  var cst=document.documentElement.getAttribute('data-cloud')||'billow';var lx=.55,ly=-.72,lz=.42,ll=Math.sqrt(lx*lx+ly*ly+lz*lz);lx/=ll;ly/=ll;lz/=ll;
   for(var j=0;j<gh;j++){var y=j*cs;for(i=0;i<gw;i++){var x=i*cs,k=j*gw+i,er=(vn(x*.03+t*.05,y*.03)-.5)*.09+(vn(x*.09,y*.09+3)-.5)*.05,hit=0;
     for(var L=2;L>=0&&!hit;L--){var fd=1-(y-(this.bases[L]-mR*.25))/(mR*.45);if(fd<=0)continue;fd=Math.min(1,fd);var a=cols[i][L],bz=-1,bnx=0,bny=0,bnz=1;
       for(var m=0;m<a.length;m+=3){var dx=x-a[m],dy=y-a[m+1],re=a[m+2]*(1+er),d2=dx*dx+dy*dy;if(d2<re*re){var z=Math.sqrt(re*re-d2);if(z>bz){bz=z;bnx=dx/re;bny=dy/re;bnz=z/re;}}}
       if(bz>=0){hit=1;var lam=Math.max(0,bnx*lx+bny*ly+bnz*lz),edge=1-bnz,top=Math.max(0,-bny+.15);
         if(fd<1&&vn(x*.08,y*.08)>fd*1.2)continue;
-        A[k]=dark?Math.min(1,.015+Math.pow(lam,2.4)*1.05+Math.pow(edge,5)*top*.6)*(.5+.5*fd):Math.min(1,.025+Math.pow(1-lam,1.5)*.95+Math.pow(edge,4)*.75)*(.55+.45*fd);}}
+        var rimL=Math.pow(edge,9)*Math.max(0,bnx*.6-bny*.8);
+        if(cst==='rim'){var rl2=Math.pow(edge,3.2)*Math.max(0,bnx*.55-bny*.85);A[k]=Math.min(1,(dark?.02+Math.pow(lam,6)*.3+rl2*1.5:.02+Math.pow(1-lam,3)*.22+Math.pow(edge,4)*Math.max(.2,-bny)*1.1))*(.5+.5*fd);}
+        else if(cst==='layers')A[k]=Math.min(1,(dark?[.12,.22,.34][L]+rimL*1.1+Math.pow(lam,6)*.2:[.14,.26,.4][L]+Math.pow(edge,12)*.7))*(.6+.4*fd);
+        else A[k]=dark?Math.min(1,.01+Math.pow(lam,3.6)*1.1+rimL*.9)*(.5+.5*fd):Math.min(1,.02+Math.pow(1-lam,1.8)*.8+Math.pow(edge,7)*.8)*(.55+.45*fd);}}
     if(!hit)A[k]=-1;}}
-  this.cst='billow'+dark;};
-Hz.prototype.cloudGrid=function(T){var st=document.documentElement.getAttribute('data-cloud')||'billow';if(st==='billow'){this.cumulus(T);return;}var gw=this.gw,gh=this.gh,cs=this.cs,D=this.CD,A=this.CA,W=this.W,H=this.H,t=T*.001;
+  this.cst='billow'+dark;this.cv2=cst;};
+Hz.prototype.cloudGrid=function(T){var st=document.documentElement.getAttribute('data-cloud')||'billow';if(st==='billow'||st==='rim'||st==='layers'){this.cumulus(T);return;}var gw=this.gw,gh=this.gh,cs=this.cs,D=this.CD,A=this.CA,W=this.W,H=this.H,t=T*.001;
   for(var j=0;j<gh;j++)for(var i=0;i<gw;i++)D[j*gw+i]=cloudD(st,i*cs,j*cs,t,W,H);
   var up=st==='billow'?4:st==='wisp'?1:2;
   for(j=0;j<gh;j++)for(i=0;i<gw;i++){var k=j*gw+i,d=D[k];if(d<=0){A[k]=-1;continue;}var ab=D[Math.max(0,j-up)*gw+i],v=Math.min(1,d*1.6),rim=Math.max(0,Math.min(1,(d-ab)*4));
@@ -1938,12 +2011,15 @@ Hz.prototype.frame=function(t){var self=this,ctx=this.ctx,W=this.W,H=this.H,m=th
   if(this.S){for(var si2=0;si2<this.S.length;si2++){var st=this.S[si2],tw=.35+.65*Math.abs(Math.sin(T*.0009+st.ph));ctx.fillStyle='rgba('+ink+','+(tw*(dark?.45:.2))+')';ctx.fillRect(st.x,st.y,st.r*.8,st.r*.8);}
     ctx.lineWidth=.5;for(var cj=0;cj<this.C.length;cj++){var cc=this.C[cj];ctx.strokeStyle='rgba('+ink+','+(dark?.16:.12)+')';ctx.beginPath();for(var ck=0;ck<cc.length;ck++){var px2=cc[ck][0],py2=cc[ck][1]+Math.sin(T*.0004+ck)*1.2;ck?ctx.lineTo(px2,py2):ctx.moveTo(px2,py2);}ctx.stroke();
       for(var ck2=0;ck2<cc.length;ck2++){var sx=cc[ck2][0],sy=cc[ck2][1]+Math.sin(T*.0004+ck2)*1.2,hub=ck2===1;if(hub){var g2=.5+.5*Math.sin(T*.0016+cj*2);var rg=ctx.createRadialGradient(sx,sy,0,sx,sy,7);rg.addColorStop(0,'rgba('+gold+','+(.35*g2)+')');rg.addColorStop(1,'rgba('+gold+',0)');ctx.fillStyle=rg;ctx.fillRect(sx-7,sy-7,14,14);ctx.fillStyle='rgba(255,250,235,'+(dark?.9:.7)+')';ctx.fillRect(sx-.6,sy-.6,1.3,1.3);}else{ctx.fillStyle='rgba('+ink+','+(dark?.55:.35)+')';ctx.fillRect(sx-.5,sy-.5,1.1,1.1);}}}}var rot=T*.0000045;
-  if(m==='clouds'&&(this.fc++%3===0||this.cst!==((document.documentElement.getAttribute('data-cloud')||'billow')==='billow'?'billow'+(document.documentElement.getAttribute('data-theme')==='dark'):(document.documentElement.getAttribute('data-cloud')))))this.cloudGrid(T);
+  if(m==='clouds'&&(this.fc++%3===0||this.cst!=='billow'+(document.documentElement.getAttribute('data-theme')==='dark')||this.cv2!==(document.documentElement.getAttribute('data-cloud')||'billow')))this.cloudGrid(T);
   for(var k=0;k<this.G.length;k++){var p=this.G[k],a;
     if(m==='craters'){var ca=.95,ny2=p.ny*Math.cos(ca)+p.nz*Math.sin(ca),nz2=-p.ny*Math.sin(ca)+p.nz*Math.cos(ca);var lon=Math.atan2(p.nx,nz2)+rot*6.28+.5,lat=Math.asin(Math.max(-1,Math.min(1,-ny2)));var b=tex(lon/6.283+.5,.5-lat/3.1416);
       var u=lon/6.283+.5,v=.5-lat/3.1416,e=edg(u,v);a=(dark?(b*1.15-.32):(.92-b*1.0))+(e-.2)*(dark?.9:1.1);a=a*(.3+.7*p.nz)+(p.rim?.6:0);}
     else if(m==='disc'){var lonD=Math.atan2(p.nx,p.nz)+rot*6.28*2.2,latD=Math.asin(Math.max(-1,Math.min(1,-p.ny)));var bD=tex(lonD/6.283+.5,.5-latD/3.1416),eD=edg(lonD/6.283+.5,.5-latD/3.1416);var lit=Math.max(0,p.nx*.45-p.ny*.3+p.nz*.85);a=(dark?(bD*1.1-.3+lit*.25):(.95-bD*1.0-lit*.15))+(eD-.2)*(dark?.9:1.1);a=a*(.3+.7*p.nz)+(p.rim?.45:0);}
-    else if(m==='surface'){var Z=p.Z+T*.0009;a=.12+surfA(p.X,Z)*1.1;a*=(.35+.65*p.nz);if(p.Z>11)a*=.35;}
+    else if(m==='surface'){var Z=p.Z+T*.0009,ms=document.documentElement.getAttribute('data-moon')||'craters';
+      if(ms==='lowsun'){var e1=fbm(p.X*.35,Z*.35,3),e2=fbm(p.X*.35+.06,Z*.35,3),sl=(e2-e1)*14;a=.04+Math.max(0,sl)*.9+Math.max(0,surfLow(p.X,Z));a*=(.3+.7*p.nz);if(p.Z>11)a*=.3;}
+      else if(ms==='dunes'){var h1=fbm(p.X*.22,Z*.5,4),h2=fbm(p.X*.22+.05,Z*.5-.03,4),sl2=(h2-h1)*34;a=.06+Math.max(0,sl2)*.95+Math.pow(h1,2)*.35+surfA(p.X,Z)*.3;a*=(.35+.65*p.nz);if(p.Z>11)a*=.3;}
+      else{a=.12+surfA(p.X,Z)*1.1;a*=(.35+.65*p.nz);if(p.Z>11)a*=.35;}}
     else{a=this.CA[((p.y/this.cs+.5)|0)*this.gw+((p.x/this.cs+.5)|0)];if(a<0)continue;}
     if(p.r>a+(m==='craters'?-.02:.06))continue;
     var ddx=p.x+p.ox-this.mx,ddy=p.y+p.oy-this.my,dd=ddx*ddx+ddy*ddy;if(dd<6400){var f=(1-dd/6400)*.9,sq=Math.sqrt(dd+1);p.vx+=ddx/sq*f;p.vy+=ddy/sq*f;}
@@ -2064,6 +2140,16 @@ h.onDisc=function(rot,hz){var r=cv.getBoundingClientRect();
   STOPS.forEach(function(st,i){var a=st.lon-rot,cl=Math.cos(st.lat),nx=Math.sin(a)*cl,nz=Math.cos(a)*cl,ny=-Math.sin(st.lat);var b=btn[i];
     var vis=nz>.12;b.style.left=(hz.cx+nx*hz.R)+'px';b.style.top=(hz.cy+ny*hz.R)+'px';b.style.opacity=vis?Math.min(1,(nz-.12)*4):0;b.style.pointerEvents=vis?'auto':'none';b.tabIndex=vis?0:-1;});};
 setInterval(function(){var v=btn.filter(function(b){return +b.style.opacity>.5});if(!v.length)return;var b=v[Math.floor(Math.random()*v.length)];b.classList.remove('flare');void b.offsetWidth;b.classList.add('flare');},2600);
+})();</script>
+<script>(function(){var sh=document.querySelector('.shelves');if(!sh||!matchMedia('(pointer:fine)').matches)return;
+var c=document.createElement('div');c.className='rcur';c.innerHTML='<span class="ring"></span><span class="dot"></span><span class="txt">read</span>';document.body.appendChild(c);
+var mx=0,my=0,x=0,y=0,on=false,raf=0;
+function loop(){x+=(mx-x)*.25;y+=(my-y)*.25;c.style.transform='translate3d('+x+'px,'+y+'px,0)';if(on)raf=requestAnimationFrame(loop);}
+sh.addEventListener('pointerenter',function(e){on=true;x=mx=e.clientX;y=my=e.clientY;c.classList.add('on');cancelAnimationFrame(raf);loop();});
+sh.addEventListener('pointerleave',function(){on=false;c.classList.remove('on','read','spine');document.querySelectorAll('.nb.open').forEach(function(b){b.style.setProperty('--tx','0deg');b.style.setProperty('--tz','0deg')});});
+sh.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;var b=e.target.closest('.book');var open=b&&b.classList.contains('open')&&b.classList.contains('nb');
+  c.classList.toggle('read',!!open);c.classList.toggle('spine',!!b&&!open);
+  document.querySelectorAll('.nb.open').forEach(function(nb){if(nb===b){var r=nb.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;nb.style.setProperty('--tx',(-py*7).toFixed(2)+'deg');nb.style.setProperty('--tz',(px*3-1.5).toFixed(2)+'deg');}else{nb.style.setProperty('--tx','0deg');nb.style.setProperty('--tz','0deg');}});});
 })();</script>
 </body>
 </html>

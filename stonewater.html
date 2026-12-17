@@ -73,6 +73,7 @@ a{color:inherit}
   .meta{grid-template-columns:1fr}
   .wrow{grid-template-columns:1fr;gap:6px}
 }
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
 </style>
 </head>
 <body>
@@ -127,5 +128,7 @@ a{color:inherit}
   </footer>
 
 </div>
+<script src="lenis.min.js"></script>
+<script>(function(){if(typeof Lenis==='undefined'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var l=new Lenis({lerp:.09,smoothWheel:true});window.__lenis=l;function r(t){l.raf(t);requestAnimationFrame(r)}requestAnimationFrame(r);})();</script>
 </body>
 </html>
