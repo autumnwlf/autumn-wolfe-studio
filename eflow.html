@@ -115,6 +115,24 @@ a{color:inherit}
 .bx-sig p{font-size:14px;margin:0 0 6px;color:var(--ink)}
 .bx-sig img{width:62%;border-top:1px solid var(--line);padding-top:8px}
 @media(max-width:820px){.bx-explore{grid-template-columns:repeat(3,minmax(0,1fr))}.bx-final{grid-template-columns:1fr 1fr}.bx-mark{grid-column:span 2}.bx-pal{grid-template-columns:repeat(2,minmax(0,1fr))}.bx-apps{grid-template-columns:1fr}}
+
+/* --- identity layout pass --- */
+.bx-final{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(12px,1.6vw,20px);align-items:start}
+.bx-final figure{display:flex;flex-direction:column}
+.bx-final img{aspect-ratio:1/1;width:100%;object-fit:contain!important;border-radius:16px;box-shadow:0 1px 0 rgba(21,39,29,.06),0 24px 40px -28px rgba(21,39,29,.55)!important;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.bx-final figure:hover img{transform:translateY(-4px)}
+.bx-mark img{background:#fff;padding:16%;box-sizing:border-box;border:1px solid var(--line)}
+.bx-dark img{background:#1B2A20}.bx-light img{background:#EFF0F1}
+.bx-final figcaption{margin-top:10px!important}
+@media(max-width:820px){.bx-final{grid-template-columns:repeat(2,minmax(0,1fr))!important}.bx-mark{grid-column:span 2}.bx-mark img{aspect-ratio:2/1;padding:6% 24%}}
+.bx-pal{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))!important;gap:10px;background:#fff;border:1px solid var(--line);border-radius:20px!important;padding:12px;overflow:visible!important;box-shadow:0 30px 50px -36px rgba(21,39,29,.45)}
+.bx-pal span{border-radius:12px;min-height:150px;justify-content:flex-end;padding:16px 14px 14px!important;box-shadow:inset 0 0 0 1px rgba(21,39,29,.08);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.bx-pal span:hover{transform:translateY(-4px)}
+.bx-pal span:first-child{grid-column:span 2;min-height:150px}
+.bx-pal span[style*="F6F5F1"]{box-shadow:inset 0 0 0 1px rgba(21,39,29,.16)}
+.bx-card{background:linear-gradient(150deg,#303B33,#15271D)!important;min-height:300px;overflow:hidden}
+.bx-card img{border-radius:6px!important;box-shadow:0 24px 34px -14px rgba(0,0,0,.55)!important}
+.bx-card figcaption{color:rgba(246,245,241,.75)}.bx-card figcaption span{opacity:.6}
 </style>
 </head>
 <body>
@@ -181,7 +199,7 @@ a{color:inherit}
       <span style="--c:#F6F5F1;--t:#1D2A22"><b>paper</b><i>#F6F5F1</i></span>
     </div>
     <div class="bx-apps">
-      <figure class="bx-card"><img src="media/eflow/brand/card1.jpg" alt="E-FLOW business card front"><img src="media/eflow/brand/card2.jpg" alt="E-FLOW business card back"><figcaption>business cards</figcaption></figure>
+      <figure class="bx-card"><img src="media/eflow/brand/card1.jpg" alt="E-FLOW business card front"><img src="media/eflow/brand/card2.jpg" alt="E-FLOW business card back with placeholder contact details"><figcaption>business cards <span>· sample details</span></figcaption></figure>
       <figure class="bx-sig"><div class="mail"><span class="mbar"><i></i><i></i><i></i></span><p>Thanks, talk soon —</p><img src="media/eflow/brand/sig.jpg" alt="E-FLOW email signature lockup"></div><figcaption>email signature, so the brand follows every reply</figcaption></figure>
     </div>
   </section>
