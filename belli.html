@@ -143,6 +143,43 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .hero-v .flav span{box-shadow:0 0 0 2px rgba(255,255,237,.9)}
 @media(max-width:640px){.hero-v{aspect-ratio:4/5}}
 @media (prefers-reduced-motion:reduce){.hero-v .hv{display:none}.hero-v{background:url(media/belli/hero-poster.jpg) center/cover}}
+
+/* ===== Apple pass: 8pt rhythm, fewer type sizes, consistent labels + radii ===== */
+:root{--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--sec:clamp(64px,9vw,96px);--r:16px;--r-s:12px}
+body{font-size:17px;line-height:1.6}
+.cs-top{padding-block:var(--s3)}
+.hero{margin-top:0;border-radius:var(--r)}
+.meta{margin:var(--s4) 0 var(--sec);padding-block:var(--s3);gap:var(--s3);border-top:0}
+.meta div span,.idx,.sw .cap,.type .card .k,.stat span,.chartwrap .ct,.marginblock .mt,.posters figcaption,.chart-read,.maths{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:none}
+.meta div strong{font-size:22px;line-height:1.25}
+.lede{margin:0 0 var(--sec);gap:var(--s6)}
+.lede h2{font-size:clamp(34px,4.4vw,52px);line-height:1.05;margin-top:var(--s2)}
+.lede p{max-width:60ch;line-height:1.65;margin-bottom:var(--s2);font-size:17px}
+.sec-h{margin-bottom:var(--s3);padding-top:var(--s2)}
+.sec-h h3{font-size:clamp(28px,3vw,36px)}
+.econ,.pal,.type,.logos,.posters{margin-bottom:var(--sec)}
+.stats{gap:var(--s2);margin-bottom:var(--s3)}
+.stat{border-radius:var(--r);padding:var(--s3)}
+.stat b{font-size:clamp(32px,3.6vw,44px)}
+.stat span{margin-top:var(--s1);line-height:1.5;color:var(--muted)}
+.chartwrap{border-radius:var(--r);padding:var(--s4)}
+.chartwrap .ch{font-size:clamp(24px,2.6vw,30px);margin-bottom:var(--s3)}
+.chart-head{margin-bottom:var(--s2)}
+.maths{margin-top:var(--s3);padding-top:var(--s2)}
+.marginblock{margin-top:var(--s3)}
+.marginblock .mt{margin-bottom:var(--s1)}
+.marginbar{border-radius:var(--r-s)}
+.pal,.type,.logos,.posters{gap:var(--s2)}
+.sw,.type .card,.logos figure{border-radius:var(--r)}
+.sw .chip{height:128px}
+.sw .cap{padding:var(--s2)}
+.type .card{padding:var(--s4)}
+.type .card .k{margin-bottom:var(--s2)}
+.logos figure{padding:var(--s3)}
+.posters img{border-radius:var(--r-s)}
+.posters figcaption{margin-top:var(--s1)}
+.foot{padding-block:var(--s6)}
+@media(max-width:720px){.meta{grid-template-columns:1fr 1fr 1fr;gap:var(--s2)}.meta div strong{font-size:17px}.lede{gap:var(--s3)}.chartwrap{padding:var(--s3)}}
 </style>
 </head>
 <body>
@@ -158,6 +195,12 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <div class="flav" aria-hidden="true"><span style="background:#F28DC0"></span><span style="background:#9BB09A"></span><span style="background:#C98A96"></span><span style="background:#E8B088"></span></div>
   </section>
 
+  <div class="meta">
+    <div><span>Role</span><strong>Brand identity &amp; design</strong></div>
+    <div><span>Scope</span><strong>Naming · logo · palette · packaging</strong></div>
+    <div><span>Year</span><strong>2026</strong></div>
+  </div>
+
   <section class="lede">
     <div><span class="idx">[ the brief ]</span><h2>A drink that had to make <em>business sense</em> before it had a logo.</h2></div>
     <div>
@@ -167,11 +210,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </div>
   </section>
 
-  <div class="meta">
-    <div><span>Role</span><strong>Brand identity &amp; design</strong></div>
-    <div><span>Scope</span><strong>Naming · logo · palette · packaging</strong></div>
-    <div><span>Year</span><strong>2026</strong></div>
-  </div>
 
   <div class="sec-h"><h3>The economics</h3><span class="idx">[ the cost model ]</span></div>
   <section class="econ">
@@ -184,7 +222,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <div class="chartwrap">
       <div class="chart-head">
         <div>
-          <p class="ct">UNIT ECONOMICS · WHERE BELLI STARTS TO PROFIT</p>
+          <p class="ct">unit economics · where belli starts to profit</p>
           <h2 class="ch">Every can past 15,800 is profit.</h2>
         </div>
         <div class="chart-read" id="cread">drag across the chart to read any month &rarr;</div>
@@ -238,7 +276,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
       </svg>
       <p class="maths">Revenue = <b>$2.50</b> &times; cans. &nbsp; Total cost = <b>$30,000</b> fixed + <b>$0.60</b> &times; cans. &nbsp; They meet at <b>15,800</b> cans a month.</p>
       <div class="marginblock">
-        <p class="mt">WHERE EACH $2.50 CAN GOES</p>
+        <p class="mt">where each $2.50 can goes</p>
         <div class="marginbar" id="mbar">
           <span class="mb-cost">$0.60 cost</span><span class="mb-margin">$1.90 margin</span>
         </div>
@@ -256,8 +294,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
   <div class="sec-h"><h3>Typography</h3><span class="idx">[ voice ]</span></div>
   <div class="type">
-    <div class="card wmcard"><div class="k">THE WORDMARK — custom bubble script</div><img class="wordmark" src="media/belli/concept1.png" alt="Belli wordmark"></div>
-    <div class="card"><div class="k">SANS CAPS — supporting</div><div class="caps">Sparkling Tonic<small>· 2026 · best served cold ·</small></div></div>
+    <div class="card wmcard"><div class="k">the wordmark · custom bubble script</div><img class="wordmark" src="media/belli/concept1.png" alt="Belli wordmark"></div>
+    <div class="card"><div class="k">sans caps · supporting</div><div class="caps">Sparkling Tonic<small>· 2026 · best served cold ·</small></div></div>
   </div>
 
   <div class="sec-h"><h3>Logo exploration</h3><span class="idx">[ 6 routes ]</span></div>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-pal="daylight" data-rl="pill-trio" data-hi="find" data-ft="clouds" data-mtop="hero" data-cloud="billow" data-bk="label" data-wind="breeze" data-cta="corner" data-ab="combined" data-svc="ticket" data-about="none">
+<html lang="en" data-pal="daylight" data-rl="pill-trio" data-hi="find" data-ft="clouds" data-mtop="hero" data-wk="video" data-cloud="billow" data-bk="label" data-wind="breeze" data-cta="corner" data-ab="combined" data-svc="ticket" data-about="none">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -566,10 +566,10 @@ footer .fcol{width:100%}
 :root[data-cta=marker] .nb .c-mark{line-height:1.25;padding:1px 8px 3px;background-image:linear-gradient(100deg,rgba(250,240,191,0) 0,rgba(250,240,191,.95) 4px,rgba(250,240,191,.92) calc(100% - 6px),rgba(250,240,191,0))!important;color:#2B2420;border-radius:3px 6px 4px 7px}
 :root[data-bk=leather] .nb .bsp,:root[data-bk=leather] .nb .bcv{background-color:color-mix(in srgb,var(--bc) 45%,#2a1c12)!important}
 
-/* dog-ear: corner folded up — paper page shows beneath, cover lining lifts on the fold */
-.nb .c-ear{width:46px!important;height:46px!important;right:0!important;bottom:0!important;background:none!important;box-shadow:none!important;clip-path:none!important;transform:none!important;transition:none!important;filter:drop-shadow(-1px -1px 1.5px rgba(40,30,20,.28));pointer-events:none}
-.nb .c-ear::after{content:"";position:absolute;inset:0;clip-path:polygon(100% 0,100% 100%,0 100%);background:linear-gradient(315deg,transparent 42%,rgba(60,45,30,calc(.1 + var(--flap,0) * .22)) 50%),repeating-linear-gradient(180deg,transparent 0 7px,rgba(80,110,140,.16) 7px 8px),linear-gradient(315deg,#EFE8DA,#F7F2E8)}
-.nb .c-ear::before{content:"";position:absolute;inset:0;opacity:1!important;clip-path:polygon(0 0,100% 0,0 100%);transform-origin:50% 50%;transform:perspective(140px) rotate3d(1,-1,0,calc(var(--flap,0) * -62deg));background:linear-gradient(315deg,#FCF9F1 0%,#F3ECDF 45%,#E4DACA 100%);filter:brightness(calc(1.02 - var(--flap,0) * .14));z-index:1}
+/* dog-ear: curled svg corner (drawn per frame) */
+.nb .c-ear{width:52px!important;height:52px!important;right:0!important;bottom:0!important;border:0!important;border-width:0!important;background:none!important;box-shadow:none!important;clip-path:none!important;transform:none!important;transition:none!important;filter:none!important;pointer-events:none;overflow:visible}
+.nb .c-ear::before,.nb .c-ear::after{display:none!important}
+.nb .c-ear svg.ear{position:absolute;left:0;top:0;width:52px;height:52px;overflow:visible}
 .nb:not(.open) .c-ear{opacity:0}
 /* linen + label: more texture */
 :root[data-bk=label] .bsp,:root[data-bk=label] .bcv{background-blend-mode:multiply,normal,normal,normal}
@@ -689,10 +689,10 @@ footer .fcol{width:100%}
 
 /* reel: red-pen notes fold-out */
 .rpen{margin:-6px 0 18px;max-width:36ch}
-.rpen-b{display:inline-flex;align-items:center;gap:8px;padding:6px 2px;border:0;background:none;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#B4524A}
+.rpen-b{display:inline-flex;align-items:center;gap:8px;padding:6px 2px;border:0;background:none;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-d)}
 .rpen-b svg{width:15px;height:15px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .rpen-b i{font-style:normal;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.rpen-b:hover svg{transform:rotate(-14deg) translateY(-1px)}
+.rpen-b:hover svg{transform:translateY(-1px) scale(1.08)}
 .rpen.open .rpen-b i{transform:rotate(180deg)}
 .rpen-c{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}
 .rpen.open .rpen-c{grid-template-rows:1fr}
@@ -701,15 +701,34 @@ footer .fcol{width:100%}
   background-image:linear-gradient(90deg,transparent 14px,rgba(198,90,80,.35) 14px 15px,transparent 15px),repeating-linear-gradient(180deg,transparent 0 21px,rgba(80,110,140,.13) 21px 22px);box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 22px -16px rgba(57,48,40,.45)}
 .rpen.open .rpen-card{transform:none;opacity:1}
 .rp-l{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8A7F74}
-.rp-l2{margin-top:10px;color:#B4524A}
-.rp-gap{margin:3px 0 0;font-size:14px;line-height:22px;color:#6B6157;display:inline;background:linear-gradient(transparent 52%,rgba(196,64,56,.8) 52% 60%,transparent 60%) no-repeat 0 0/0% 100%;transition:background-size .8s cubic-bezier(.65,0,.35,1) .35s}
-.rpen.drawn .rp-gap{background-size:100% 100%}
+.rp-l2{margin-top:12px;color:var(--blue-d)}
+.rp-gap{margin:3px 0 0;font-size:14.5px;line-height:22px;color:#4A3F35}
 .rp-fix{margin:3px 0 0;font-family:var(--display);font-size:19px;line-height:1.2;color:var(--blue-d);font-style:italic}
-:root[data-theme=dark] .rpen-b{color:#E0897F}
+:root[data-theme=dark] .rpen-b{color:#A9BAC4}
 
 /* journals: VHS-style lean toward the cursor (separate rotate/scale props, eased in JS) */
 .shelf .books{perspective:1600px}
 .book.nb{will-change:rotate,scale}
+
+/* ===== Belli work card: cover options ===== */
+.t-belli{position:relative;overflow:hidden}
+.t-belli .bvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+:root:not([data-wk=logo]) .t-belli{background:#7A1046;padding:0}
+:root:not([data-wk=logo]) .t-belli .bvid{display:block}
+:root:not([data-wk=logo]) .t-belli .belli-mark{display:none}
+.bstrip{display:none}
+/* cover: Eileen-style — title row, big cinematic cover, supporting strip */
+@media(min-width:900px){:root[data-wk=cover] .concepts.solo .feat{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto;row-gap:16px}
+ :root[data-wk=cover] .concepts.solo .feat>*{grid-column:auto;grid-row:auto}
+ :root[data-wk=cover] .concepts.solo .feat .top{grid-column:1;grid-row:1}
+ :root[data-wk=cover] .concepts.solo .feat .go{grid-column:2;grid-row:1;align-self:center}
+ :root[data-wk=cover] .concepts.solo .feat .th{grid-column:1 / -1;grid-row:2;min-height:0;aspect-ratio:16/8}
+ :root[data-wk=cover] .concepts.solo .feat>p{grid-column:1;grid-row:3;max-width:62ch}
+ :root[data-wk=cover] .concepts.solo .feat .chips{grid-column:2;grid-row:3;align-self:start;justify-content:flex-end}
+ :root[data-wk=cover] .concepts.solo .feat .bstrip{display:grid;grid-column:1 / -1;grid-row:4;grid-template-columns:repeat(4,1fr);gap:12px}}
+:root[data-wk=cover] .bstrip img{width:100%;border-radius:10px;aspect-ratio:3/4;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+:root[data-wk=cover] .feat:hover .bstrip img:nth-child(odd){transform:translateY(-4px)}
+:root[data-wk=cover] .feat:hover .bstrip img:nth-child(even){transform:translateY(-8px)}
 </style>
 <title>Autumn Wolfe Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1250,6 +1269,7 @@ body{transition:background-color .5s ease, color .5s ease}
     <div class="concepts solo">
       <a class="cc feat" href="/belli.html">
         <div class="th t-belli">
+          <video class="bvid" muted loop playsinline preload="none" poster="media/belli/hero-poster.jpg" data-src="media/belli/card.mp4" aria-label="Belli sparkling tonic poured over ice"></video>
           <div class="belli-mark">
             <img class="blogo" src="media/belli/concept1.png" alt="Belli — sparkling tonic">
             <div class="flav" aria-hidden="true"><span style="background:#F28DC0"></span><span style="background:#9BB09A"></span><span style="background:#C98A96"></span><span style="background:#E8B088"></span></div>
@@ -1259,6 +1279,7 @@ body{transition:background-color .5s ease, color .5s ease}
         <p>A sparkling tonic brand. It started as my microeconomics cost model, then grew into a full identity — name, logo, palette and packaging direction.</p>
         <div class="chips"><span class="chip">naming</span><span class="chip">identity</span><span class="chip">palette</span><span class="chip">packaging</span></div>
         <span class="go">view case study ↗</span>
+        <div class="bstrip" aria-hidden="true"><img src="media/belli/poster-lemonade.png" alt="" loading="lazy"><img src="media/belli/poster-matcha.png" alt="" loading="lazy"><img src="media/belli/poster-cherry.png" alt="" loading="lazy"><img src="media/belli/poster-orange.png" alt="" loading="lazy"></div>
       </a>
     </div>
   </section>
@@ -1313,8 +1334,8 @@ body{transition:background-color .5s ease, color .5s ease}
               <h3 class="np-t">YoungLA haul</h3>
               <span class="np-c">brand · ugc</span>
               <dl class="np-why" aria-live="polite"><div><dt>idea</dt><dd class="w-i"></dd></div><div><dt>aim</dt><dd class="w-a"></dd></div></dl>
-              <div class="rpen"><button type="button" class="rpen-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17l1-4 9-9 3 3-9 9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 5l3 3" stroke="currentColor" stroke-width="1.4"/></svg><span>red-pen notes</span><i aria-hidden="true">↓</i></button>
-                <div class="rpen-c"><div class="rpen-in"><div class="rpen-card"><span class="rp-l">the gap</span><p class="rp-gap w-g"></p><span class="rp-l rp-l2">‸ my fix</span><p class="rp-fix w-so"></p></div></div></div></div>
+              <div class="rpen"><button type="button" class="rpen-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a5 5 0 0 0-3 9c.6.5 1 1.2 1 2V14h4v-.5c0-.8.4-1.5 1-2a5 5 0 0 0-3-9z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 16.5h4M8.7 18.3h2.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>why it works</span><i aria-hidden="true">↓</i></button>
+                <div class="rpen-c"><div class="rpen-in"><div class="rpen-card"><span class="rp-l">what usually goes wrong</span><p class="rp-gap w-g"></p><span class="rp-l rp-l2">what I did instead</span><p class="rp-fix w-so"></p></div></div></div></div>
               <div class="np-btn"><button type="button" class="np-prev" aria-label="Previous video">↑</button><button type="button" class="np-next" aria-label="Next video">↓</button><a class="np-watch" href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener">watch the full post ↗</a></div>
             </div>
             <div class="npq"><span class="idx np-up">up next</span>
@@ -2216,7 +2237,7 @@ var st=new Map(),raf=0,last=0,px=0,py=0,over=null;
 function S(b){var o=st.get(b);if(!o){o={x:0,y:0,z:0,s:1,tx:0,ty:0,tz:0,ts:1};st.set(b,o);}return o;}
 function tick(t){var dt=Math.min(.05,(t-(last||t))/1000);last=t;var k=1-Math.exp(-7*dt),busy=false;
   document.querySelectorAll('.book.nb').forEach(function(b){var o=S(b),open=b.classList.contains('open');
-    if(open&&b===over){o.ty=px*7;o.tx=-py*6;o.tz=-1.6;o.ts=1.035;}else if(open){o.ty=0;o.tx=0;o.tz=-1.2;o.ts=1;}else{o.tx=o.ty=o.tz=0;o.ts=1;}
+    if(open&&b===over){o.ty=px*9;o.tx=-py*7;o.tz=-2.5;o.ts=1.045;}else{o.tx=o.ty=o.tz=0;o.ts=1;}
     o.x+=(o.tx-o.x)*k;o.y+=(o.ty-o.y)*k;o.z+=(o.tz-o.z)*k;o.s+=(o.ts-o.s)*k;
     if(Math.abs(o.tx-o.x)+Math.abs(o.ty-o.y)+Math.abs(o.tz-o.z)+Math.abs(o.ts-o.s)*40>.01)busy=true;
     var a=Math.hypot(o.x,o.y,o.z);b.style.rotate=a<.001?'0deg':(o.x/a).toFixed(4)+' '+(o.y/a).toFixed(4)+' '+(o.z/a).toFixed(4)+' '+a.toFixed(3)+'deg';b.style.scale=o.s.toFixed(4);});
@@ -2226,5 +2247,35 @@ sh.addEventListener('pointermove',function(e){var b=e.target.closest('.book.nb.o
 sh.addEventListener('pointerleave',function(){over=null;kick();});
 sh.addEventListener('click',function(){setTimeout(kick,30);});kick();
 })();</script>
+<script>(function(){var NS='http://www.w3.org/2000/svg',S=52,id=0,ears=[];
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+document.querySelectorAll('.book.nb .c-ear').forEach(function(host){var b=host.closest('.book'),u='ear'+(id++);
+  var sv=el('svg',{class:'ear',viewBox:'0 0 '+S+' '+S,'aria-hidden':'true'}),df=el('defs',{});
+  df.innerHTML='<pattern id="'+u+'l" width="'+S+'" height="7" patternUnits="userSpaceOnUse"><rect width="'+S+'" height="7" fill="#F6F0E4"/><rect y="6" width="'+S+'" height=".8" fill="rgba(80,110,140,.22)"/></pattern>'+
+   '<filter id="'+u+'n" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="'+(id*7)+'"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>'+
+   '<filter id="'+u+'b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>'+
+   '<linearGradient id="'+u+'g" gradientUnits="userSpaceOnUse"><stop offset="0" class="s0"/><stop offset=".55" class="s1"/><stop offset="1" class="s2"/></linearGradient>'+
+   '<linearGradient id="'+u+'p" gradientUnits="userSpaceOnUse" x1="'+S/2+'" y1="'+S/2+'" x2="'+S+'" y2="'+S+'"><stop offset="0" stop-color="#3a2c20" stop-opacity=".35"/><stop offset=".5" stop-color="#3a2c20" stop-opacity="0"/></linearGradient>';
+  sv.appendChild(df);
+  var page=el('path',{d:'M'+S+',0 L'+S+','+S+' L0,'+S+'Z',fill:'url(#'+u+'l)'}),pshade=el('path',{d:'M'+S+',0 L'+S+','+S+' L0,'+S+'Z',fill:'url(#'+u+'p)'}),
+      shadow=el('path',{fill:'#2a1f16',filter:'url(#'+u+'b)'}),flap=el('path',{fill:'url(#'+u+'g)'}),grain=el('path',{fill:'#fff',filter:'url(#'+u+'n)',opacity:'.55'}),edge=el('path',{fill:'none',stroke:'rgba(255,253,246,.75)','stroke-width':'1'});
+  [page,pshade,shadow,flap,grain,edge].forEach(function(n){sv.appendChild(n)});host.appendChild(sv);
+  var bc=getComputedStyle(b).getPropertyValue('--bc').trim()||'#8a94a0',st=df.querySelectorAll('stop');
+  st[0].setAttribute('style','stop-color:color-mix(in srgb,'+bc+' 22%,#FBF7EE)');st[1].setAttribute('style','stop-color:color-mix(in srgb,'+bc+' 38%,#EDE5D6)');st[2].setAttribute('style','stop-color:color-mix(in srgb,'+bc+' 58%,#CFC4B2)');
+  ears.push({b:b,flap:flap,grain:grain,edge:edge,shadow:shadow,pshade:pshade,g:df.querySelector('#'+u+'g'),ph:Math.random()*6.28});});
+if(!ears.length)return;
+var vis=true,io=new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)go();});var sw=document.querySelector('.shelves');if(sw)io.observe(sw);
+var raf=0;function go(){if(!raf)raf=requestAnimationFrame(tick);}
+function tick(t){raf=0;ears.forEach(function(E){if(!E.b.classList.contains('open'))return;var l=parseFloat(E.b.style.getPropertyValue('--flap'))||0;l=Math.max(0,Math.min(1.25,l));
+  var w1=Math.sin(t*.0042+E.ph)*(.6+l*1.6),w2=Math.sin(t*.0031+E.ph*1.7)*(.6+l*1.6),f=.14+l*.48,tx=S/2*f+w1*.4,ty=S/2*f+w2*.4,k=2.5+l*6,bow=l*3.2;
+  var d='M'+S+',0 Q'+((S+tx)/2+w1)+','+(ty/2-k)+' '+tx+','+ty+' Q'+(tx/2-k)+','+((S+ty)/2+w2)+' 0,'+S+' Q'+(S/2+bow)+','+(S/2+bow)+' '+S+',0Z';
+  E.flap.setAttribute('d',d);E.grain.setAttribute('d',d);E.shadow.setAttribute('d',d);
+  E.shadow.setAttribute('transform','translate('+(-1.5-l*3)+','+(-1.5-l*3)+')');E.shadow.setAttribute('opacity',(.18+l*.2).toFixed(3));
+  E.edge.setAttribute('d','M0,'+S+' Q'+(S/2+bow)+','+(S/2+bow)+' '+S+',0');E.pshade.setAttribute('opacity',(.4+l*.6).toFixed(3));
+  E.g.setAttribute('x1',S/2+bow/2);E.g.setAttribute('y1',S/2+bow/2);E.g.setAttribute('x2',tx);E.g.setAttribute('y2',ty);});
+  if(vis&&!matchMedia('(prefers-reduced-motion: reduce)').matches)go();}
+go();})();</script>
+<script>(function(){var v=document.querySelector('.t-belli .bvid');if(!v)return;var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+new IntersectionObserver(function(e){var on=e[0].isIntersecting&&document.documentElement.dataset.wk!=='logo';if(on&&!RM){if(!v.src)v.src=v.dataset.src;v.play().catch(function(){});}else v.pause();},{threshold:.25}).observe(v);})();</script>
 </body>
 </html>
