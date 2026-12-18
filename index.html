@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-pal="daylight" data-rl="pill-trio" data-hi="find" data-ft="clouds" data-cloud="billow" data-bk="label" data-wind="breeze" data-cta="marker" data-ab="combined" data-svc="cols" data-about="none">
+<html lang="en" data-pal="daylight" data-rl="pill-trio" data-hi="find" data-ft="clouds" data-cloud="billow" data-bk="label" data-wind="breeze" data-cta="marker" data-ab="combined" data-svc="ticket" data-about="none" data-cur="moon" data-motto="center">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -218,7 +218,7 @@
 .bst{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);font-size:clamp(15px,1.3vw,18px);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:78%}
 .bsa{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:lowercase;opacity:.8;writing-mode:vertical-rl;transform:rotate(180deg)}
 .bcv{left:var(--bw);width:var(--cw);background:var(--bc);color:var(--bt);transform-origin:0 50%;transform:rotateY(90deg);display:flex;flex-direction:column;justify-content:space-between;padding:18px 16px;box-shadow:inset 6px 0 10px -4px rgba(0,0,0,.35)}
-.bcl{font-family:var(--display);font-size:clamp(22px,2vw,27px);line-height:1.02}
+.bcl{font-family:var(--display);font-size:clamp(22px,2vw,27px);line-height:1.16;padding-bottom:.12em;overflow:visible}
 .bca{font-family:var(--mono);font-size:11px;letter-spacing:.04em;opacity:.85}
 .bco{position:absolute;left:16px;right:16px;top:50%;height:1px;background:currentColor;opacity:.35}
 .book.open{width:var(--cw);transform:translateY(-12px)}
@@ -624,16 +624,80 @@ footer .fcol{width:100%}
 /* ===== shelf: Vasari-style interactions ===== */
 .shelf .books{perspective:1400px}
 .nb.open{transform:rotate(var(--lean,0deg)) translateY(var(--lift,0px)) rotateZ(var(--tz,0deg)) rotateX(var(--tx,0deg))!important;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-@media (pointer:fine){.shelves,.shelves *{cursor:none!important}}
-.rcur{position:fixed;left:0;top:0;z-index:150;width:46px;height:46px;margin:-23px 0 0 -23px;pointer-events:none;display:none}
-.rcur .ring{position:absolute;inset:0;border:1.5px solid var(--ink);border-radius:50%;transition:transform .5s cubic-bezier(.2,.8,.2,1),background-color .4s,border-color .4s}
-.rcur .dot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--ink);transition:transform .4s}
-.rcur .txt{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#FFFDF8;transform:scale(0);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.rcur.on{display:block}
-.rcur.spine .ring{transform:scale(.7)}
-.rcur.read .ring{transform:scale(1.6);background:var(--blue-d);border-color:var(--blue-d)}
-.rcur.read .dot{transform:scale(0)}.rcur.read .txt{transform:scale(1)}
 .reader{opacity:1!important;transition:none!important}
+
+/* ===== sitewide moon cursor ===== */
+@media (pointer:fine){:root[data-cur=moon],:root[data-cur=moon] *{cursor:none!important}:root[data-cur=moon] :is(input,textarea,select,[contenteditable]){cursor:text!important}}
+.mcur{position:fixed;left:0;top:0;z-index:300;pointer-events:none;display:none}
+:root[data-cur=moon] .mcur.on{display:block}
+.mcur .mring{position:absolute;left:-19px;top:-19px;width:38px;height:38px;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.mcur .mring svg{display:block;width:100%;height:100%;overflow:visible}
+.mcur .mring .o{fill:none;stroke:var(--ink);stroke-width:1;opacity:.55}
+.mcur .mring .l{fill:var(--ink);opacity:.16;transition:opacity .4s}
+.mcur .mdot{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.mcur .mdisc{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:var(--blue-d);color:#FFFDF8;display:grid;place-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;transform:scale(0);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.mcur.link .mring{transform:scale(.62)}.mcur.link .mring .l{opacity:.9}.mcur.link .mdot{transform:scale(0)}
+.mcur.spine .mring{transform:scale(.75)}
+.mcur.disc .mring{transform:scale(1.3);opacity:0}.mcur.disc .mdot{transform:scale(0)}.mcur.disc .mdisc{transform:scale(1)}
+.mcur.text .mring,.mcur.text .mdot{opacity:0;transform:scale(.3)}
+.mcur.down .mring{transform:scale(.85)}
+/* ===== services: ticket stubs (refined) ===== */
+:root[data-svc=ticket] #services .svc{padding-bottom:20px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(170deg,rgba(255,255,255,.6),transparent 40%,rgba(120,95,60,.05))!important}
+:root[data-svc=ticket] #services .svc:nth-child(1){rotate:-1.1deg}:root[data-svc=ticket] #services .svc:nth-child(2){rotate:.7deg;translate:0 6px}:root[data-svc=ticket] #services .svc:nth-child(3){rotate:-.4deg}:root[data-svc=ticket] #services .svc:nth-child(4){rotate:1deg;translate:0 4px}
+:root[data-svc=ticket] #services .svc:hover{rotate:0deg;transform:translateY(-6px)}
+:root[data-svc=ticket] #services .svc::before{text-shadow:.8px .4px 0 rgba(198,90,80,.35)}
+:root[data-svc=ticket] #services .svc .for{position:relative;margin-top:14px;padding-top:14px;padding-right:70px;border-top:1.5px dashed rgba(57,48,40,.22)}
+:root[data-svc=ticket] #services .svc .for::after{content:"";position:absolute;right:0;top:14px;width:58px;height:28px;background:repeating-linear-gradient(90deg,#2B2420 0 1px,transparent 1px 3px,#2B2420 3px 5px,transparent 5px 6px,#2B2420 6px 7px,transparent 7px 10px);opacity:.55}
+:root[data-svc=ticket] #services .svc ul{position:relative}
+:root[data-svc=ticket] #services .svc ul::after{content:"AW · 2026";position:absolute;right:-6px;bottom:-6px;width:64px;height:64px;border-radius:50%;border:2px solid currentColor;box-shadow:inset 0 0 0 4px #FFFDF6,inset 0 0 0 5px currentColor;display:grid;place-items:center;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:rgba(198,90,80,.55);rotate:-16deg;mix-blend-mode:multiply;opacity:.75;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-svc=ticket] #services .svc:not(:nth-child(2)) ul::after{display:none}
+:root[data-theme=dark][data-svc=ticket] #services .svc .for::after{background:repeating-linear-gradient(90deg,#F3EDE3 0 1px,transparent 1px 3px,#F3EDE3 3px 5px,transparent 5px 6px,#F3EDE3 6px 7px,transparent 7px 10px)}
+:root[data-theme=dark][data-svc=ticket] #services .svc ul::after{box-shadow:inset 0 0 0 4px #2A241F,inset 0 0 0 5px currentColor}
+/* ===== services: manila folders (refined) ===== */
+:root[data-svc=folder] #services .svc{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 24px rgba(120,85,40,.16),0 18px 26px -20px rgba(57,48,40,.55)!important}
+:root[data-svc=folder] #services .svc:nth-child(1){rotate:-.8deg}:root[data-svc=folder] #services .svc:nth-child(2){rotate:.6deg}:root[data-svc=folder] #services .svc:nth-child(3){rotate:-.3deg}:root[data-svc=folder] #services .svc:nth-child(4){rotate:.9deg}
+:root[data-svc=folder] #services .svc:hover{rotate:0deg}
+:root[data-svc=folder] #services .svc::after{background:linear-gradient(90deg,transparent 18px,rgba(198,90,80,.35) 18px 19px,transparent 19px),repeating-linear-gradient(180deg,transparent 0 17px,rgba(80,110,140,.16) 17px 18px),#F7F2E7!important;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+:root[data-svc=folder] #services .svc:hover::after{transform:translate(4px,-10px) rotate(1.2deg)}
+:root[data-svc=folder] #services .svc .si{position:absolute;top:-12px;right:22px;width:16px;height:44px;border:2px solid #9AA0A6;border-radius:9px 9px 9px 9px;border-bottom-color:transparent;background:none;z-index:2;rotate:8deg}
+:root[data-svc=folder] #services .svc .si>*{display:none}
+:root[data-svc=folder] #services .svc .si::after{content:"";position:absolute;left:3px;right:3px;top:8px;height:26px;border:2px solid #9AA0A6;border-top:0;border-radius:0 0 6px 6px}
+:root[data-svc=folder] #services .svc:nth-child(2) .si,:root[data-svc=folder] #services .svc:nth-child(4) .si{width:22px;height:4px;border:0;border-radius:1px;background:linear-gradient(#B9BEC3,#8E949A);top:14px;right:18px;rotate:-6deg;box-shadow:0 1px 1px rgba(0,0,0,.25)}
+:root[data-svc=folder] #services .svc:nth-child(2) .si::after,:root[data-svc=folder] #services .svc:nth-child(4) .si::after{display:none}
+:root[data-svc=folder] #services .svc:nth-child(3){background-image:radial-gradient(circle at 78% 82%,transparent 34px,rgba(120,80,40,.16) 35px,rgba(120,80,40,.05) 39px,transparent 41px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")!important}
+:root[data-svc=folder] #services .svc::before{font-family:var(--script);font-size:19px;letter-spacing:0;padding-top:3px}
+:root[data-svc=folder] #services .svc h3{text-decoration:underline;text-decoration-color:rgba(43,36,32,.25);text-underline-offset:6px;text-decoration-thickness:1px}
+/* ===== services: editorial rows (refined) ===== */
+:root[data-svc=rows] #services .services{background:linear-gradient(90deg,transparent 52px,rgba(198,90,80,.28) 52px 53px,transparent 53px)!important}
+:root[data-svc=rows] #services .svc::before{font-family:var(--script);font-size:26px;padding-top:4px;color:var(--blue-d)}
+:root[data-svc=rows] #services .svc h3{position:relative;width:fit-content}
+:root[data-svc=rows] #services .svc h3::after{content:"";position:absolute;left:-2%;right:-4%;bottom:-8px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C60 3 110 10 170 6 S260 4 298 7' fill='none' stroke='%23C65A50' stroke-width='2.2' stroke-linecap='round' pathLength='1' stroke-dasharray='1' stroke-dashoffset='1'/%3E%3C/svg%3E") center/100% 100% no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.65,0,.35,1)}
+:root[data-svc=rows] #services .svc:hover h3::after{clip-path:inset(0 0 0 0)}
+.svthumb{position:fixed;left:0;top:0;z-index:120;width:210px;pointer-events:none;background:#FFFDF8;padding:7px 7px 26px;box-shadow:0 22px 40px -18px rgba(40,30,20,.55);transform:translate(-50%,-50%) scale(0) rotate(-6deg);transition:transform .45s cubic-bezier(.2,.8,.2,1);font-family:var(--mono);font-size:10px;color:#6b6157}
+.svthumb.on{transform:translate(-50%,-50%) scale(1) rotate(var(--r,-4deg))}
+.svthumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.svthumb span{position:absolute;left:9px;bottom:7px}
+/* ===== motto variants ===== */
+:root[data-ab=combined] #about{position:relative}
+:root[data-motto=note] .motto{position:absolute;right:0;top:34px;max-width:300px;text-align:left;background:#FFFBEA;padding:22px 22px 18px;rotate:2deg;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 26px -20px rgba(57,48,40,.5);z-index:3;margin:0}
+:root[data-motto=note] .motto::before{content:"";position:absolute;top:-10px;left:40%;width:80px;height:20px;background:rgba(250,240,191,.85);rotate:-4deg}
+:root[data-motto=note] .motto p{font-size:30px}
+:root[data-motto=note] .motto .idx{font-size:10px}
+:root[data-theme=dark][data-motto=note] .motto{background:#F3EDE3;color:#2B2420}
+:root[data-motto=stamp] .motto{position:absolute;right:2%;top:30px;width:170px;height:170px;margin:0;z-index:3}
+:root[data-motto=stamp] .motto .idx,:root[data-motto=stamp] .motto p{display:none}
+:root[data-motto=stamp] .motto .msvg{display:block;width:100%;height:100%;animation:mspin 40s linear infinite}
+:root[data-motto=stamp] .motto .mmoon{display:block}
+@keyframes mspin{to{transform:rotate(360deg)}}
+.motto .msvg,.motto .mmoon{display:none}
+.motto .mmoon{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#FFF8E6,#E9DFCB 60%,#CFC2A8);box-shadow:0 0 30px rgba(233,214,170,.6)}
+:root[data-motto=strip] .motto{max-width:none;margin:0 calc(50% - 50vw) clamp(36px,5vw,60px);overflow:hidden;background:var(--butter,#FAF0BF);rotate:-1.2deg;padding:12px 0;text-align:left}
+:root[data-motto=strip] .motto .idx{display:none}
+:root[data-motto=strip] .motto p{display:flex;width:max-content;white-space:nowrap;margin:0;font-size:clamp(24px,3vw,36px);color:#2B2420;animation:mstrip 30s linear infinite}
+:root[data-motto=strip] .motto p .scr{color:#2B2420}
+@keyframes mstrip{to{transform:translateX(-50%)}}
+@media(max-width:820px){:root[data-motto=note] .motto,:root[data-motto=stamp] .motto{position:relative;right:auto;top:auto;margin:0 auto 32px}}
+.motto .mdup{display:none}:root[data-motto=strip] .motto .mdup{display:inline}
 </style>
 <title>Autumn Wolfe Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1279,7 +1343,7 @@ body{transition:background-color .5s ease, color .5s ease}
       <p>I started posting workouts and recipes, learned editing to make them better, and learned design to give them a home.</p>
     </div>
     <div class="aboutpic"><img class="media" src="media/hero.jpg" alt="Autumn Wolfe, golden hour in Austin"></div>
-    <div class="motto"><span class="idx">[ the rule every video has to pass ]</span><p>education that doubles as <span class="scr">entertainment</span></p></div>
+    <div class="motto"><span class="idx">[ the rule every video has to pass ]</span><p>education that doubles as <span class="scr">&nbsp;entertainment</span><span class="mdup" aria-hidden="true">&nbsp;&nbsp;✦&nbsp;&nbsp;education that doubles as <span class="scr">&nbsp;entertainment</span>&nbsp;&nbsp;✦&nbsp;&nbsp;education that doubles as <span class="scr">&nbsp;entertainment</span>&nbsp;&nbsp;✦&nbsp;&nbsp;education that doubles as <span class="scr">&nbsp;entertainment</span>&nbsp;&nbsp;✦&nbsp;&nbsp;</span></p><svg class="msvg" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="mcirc" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text style="font-family:var(--mono);font-size:12.2px;letter-spacing:2.2px;fill:currentColor"><textPath href="#mcirc">EDUCATION THAT DOUBLES AS ENTERTAINMENT · EDUCATION THAT DOUBLES AS ENTERTAINMENT ·</textPath></text></svg><span class="mmoon" aria-hidden="true"></span></div>
     <div class="values">
       <div class="prin"><span class="pn">01</span><h3>real <span class="scr">over</span> staged</h3><p>Content should look like something a person would post, because that's what people watch.</p></div>
       <div class="prin"><span class="pn">02</span><h3>one brand, <span class="scr">everywhere</span></h3><p>The site, the reel and the email should feel like they came from the same place.</p></div>
@@ -1980,7 +2044,8 @@ Hz.prototype.makePuffs=function(){var W=this.W,H=this.H,f=Math.max(.55,Math.min(
   this.span=W+700*f;this.bases=[H*.62,H*.8,H*1.02];
   for(var L=0;L<3;L++){var sc=(.7+L*.35)*f,x=0;while(x<this.span){var Rr=(80+R()*50)*sc,cx=x,cy=this.bases[L]-Rr*.3;P.push([cx,cy,Rr,L]);
       var k=3+((R()*3)|0);for(var q=0;q<k;q++){var th=-Math.PI*(.15+R()*.7),dd=Rr*(.45+R()*.3),r2=Rr*(.45+R()*.25),sx=cx+Math.cos(th)*dd,sy=cy+Math.sin(th)*dd;P.push([sx,sy,r2,L]);
-        if(R()<.4){var t2=-Math.PI*(.3+R()*.4);P.push([sx+Math.cos(t2)*r2*.7,sy+Math.sin(t2)*r2*.7,r2*(.42+R()*.15),L]);}}
+        if(R()<.4){var t2=-Math.PI*(.3+R()*.4);P.push([sx+Math.cos(t2)*r2*.7,sy+Math.sin(t2)*r2*.7,r2*(.42+R()*.15),L]);}
+        var nb=3+((R()*4)|0);for(var bq=0;bq<nb;bq++){var t3=-Math.PI*(.08+R()*.84);P.push([sx+Math.cos(t3)*r2*.92,sy+Math.sin(t3)*r2*.92,r2*(.16+R()*.14),L]);}}
       P.push([cx-Rr*.95,cy+Rr*.22,Rr*.62,L]);P.push([cx+Rr*.95,cy+Rr*.25,Rr*.58,L]);
       x+=Rr*(2.6+R()*1.6);}}
   this.puffs=P;this.maxR=0;for(var i=0;i<P.length;i++)this.maxR=Math.max(this.maxR,P[i][2]);};
@@ -1990,7 +2055,7 @@ Hz.prototype.cumulus=function(T){if(!this.puffs)this.makePuffs();var gw=this.gw,
   var cst=document.documentElement.getAttribute('data-cloud')||'billow';var lx=.55,ly=-.72,lz=.42,ll=Math.sqrt(lx*lx+ly*ly+lz*lz);lx/=ll;ly/=ll;lz/=ll;
   for(var j=0;j<gh;j++){var y=j*cs;for(i=0;i<gw;i++){var x=i*cs,k=j*gw+i,er=(vn(x*.03+t*.05,y*.03)-.5)*.09+(vn(x*.09,y*.09+3)-.5)*.05,hit=0;
     for(var L=2;L>=0&&!hit;L--){var fd=1-(y-(this.bases[L]-mR*.25))/(mR*.45);if(fd<=0)continue;fd=Math.min(1,fd);var a=cols[i][L],bz=-1,bnx=0,bny=0,bnz=1;
-      for(var m=0;m<a.length;m+=3){var dx=x-a[m],dy=y-a[m+1],re=a[m+2]*(1+er),d2=dx*dx+dy*dy;if(d2<re*re){var z=Math.sqrt(re*re-d2);if(z>bz){bz=z;bnx=dx/re;bny=dy/re;bnz=z/re;}}}
+      for(var m=0;m<a.length;m+=3){var dx=(x-a[m])*(a[m+2]>40?.8:1),dy=y-a[m+1],re=a[m+2]*(1+er*(cst==='rim'?2.2:1)),d2=dx*dx+dy*dy;if(d2<re*re){var z=Math.sqrt(re*re-d2);if(z>bz){bz=z;bnx=dx/re;bny=dy/re;bnz=z/re;}}}
       if(bz>=0){hit=1;var lam=Math.max(0,bnx*lx+bny*ly+bnz*lz),edge=1-bnz,top=Math.max(0,-bny+.15);
         if(fd<1&&vn(x*.08,y*.08)>fd*1.2)continue;
         var rimL=Math.pow(edge,9)*Math.max(0,bnx*.6-bny*.8);
@@ -2141,15 +2206,28 @@ h.onDisc=function(rot,hz){var r=cv.getBoundingClientRect();
     var vis=nz>.12;b.style.left=(hz.cx+nx*hz.R)+'px';b.style.top=(hz.cy+ny*hz.R)+'px';b.style.opacity=vis?Math.min(1,(nz-.12)*4):0;b.style.pointerEvents=vis?'auto':'none';b.tabIndex=vis?0:-1;});};
 setInterval(function(){var v=btn.filter(function(b){return +b.style.opacity>.5});if(!v.length)return;var b=v[Math.floor(Math.random()*v.length)];b.classList.remove('flare');void b.offsetWidth;b.classList.add('flare');},2600);
 })();</script>
-<script>(function(){var sh=document.querySelector('.shelves');if(!sh||!matchMedia('(pointer:fine)').matches)return;
-var c=document.createElement('div');c.className='rcur';c.innerHTML='<span class="ring"></span><span class="dot"></span><span class="txt">read</span>';document.body.appendChild(c);
-var mx=0,my=0,x=0,y=0,on=false,raf=0;
-function loop(){x+=(mx-x)*.25;y+=(my-y)*.25;c.style.transform='translate3d('+x+'px,'+y+'px,0)';if(on)raf=requestAnimationFrame(loop);}
-sh.addEventListener('pointerenter',function(e){on=true;x=mx=e.clientX;y=my=e.clientY;c.classList.add('on');cancelAnimationFrame(raf);loop();});
-sh.addEventListener('pointerleave',function(){on=false;c.classList.remove('on','read','spine');document.querySelectorAll('.nb.open').forEach(function(b){b.style.setProperty('--tx','0deg');b.style.setProperty('--tz','0deg')});});
-sh.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;var b=e.target.closest('.book');var open=b&&b.classList.contains('open')&&b.classList.contains('nb');
-  c.classList.toggle('read',!!open);c.classList.toggle('spine',!!b&&!open);
-  document.querySelectorAll('.nb.open').forEach(function(nb){if(nb===b){var r=nb.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;nb.style.setProperty('--tx',(-py*7).toFixed(2)+'deg');nb.style.setProperty('--tz',(px*3-1.5).toFixed(2)+'deg');}else{nb.style.setProperty('--tx','0deg');nb.style.setProperty('--tz','0deg');}});});
-})();</script>
+<script>(function(){if(!matchMedia('(pointer:fine)').matches)return;
+var c=document.createElement('div');c.className='mcur';c.setAttribute('aria-hidden','true');
+c.innerHTML='<div class="mring"><svg viewBox="-20 -20 40 40"><path class="l"/><circle class="o" r="18"/></svg></div><div class="mdot"></div><div class="mdisc">read</div>';document.body.appendChild(c);
+var ring=c.querySelector('.mring'),lit=c.querySelector('.l'),disc=c.querySelector('.mdisc'),mx=-100,my=-100,rx=-100,ry=-100,lastP=-1;
+function phase(p){var r=18,k=Math.cos(Math.PI*2*p),wax=p<.5,ex=Math.abs(r*k);if(p<.01||p>.99)return '';
+  return wax?'M0,-18 A18,18 0 0 1 0,18 A'+ex+',18 0 0 '+(k>0?0:1)+' 0,-18Z':'M0,-18 A18,18 0 0 0 0,18 A'+ex+',18 0 0 '+(k>0?1:0)+' 0,-18Z';}
+function upd(){var h=document.documentElement.scrollHeight-innerHeight,p=h>0?Math.min(.5,scrollY/h*.5):0;p=Math.max(.04,p);if(Math.abs(p-lastP)>.002){lit.setAttribute('d',phase(p));lastP=p;}}
+addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;c.classList.add('on');
+  var t=e.target;c.classList.remove('link','spine','disc','text');
+  if(t.closest('input,textarea,select,[contenteditable]'))c.classList.add('text');
+  else if(t.closest('.nb.open')){c.classList.add('disc');disc.textContent='read';}
+  else if(t.closest('.rv-feed .feed,.feed')){c.classList.add('disc');disc.textContent='scroll';}
+  else if(t.closest('.book'))c.classList.add('spine');
+  else if(t.closest('a,button,[role=button],label,.chip,summary'))c.classList.add('link');},{passive:true});
+document.addEventListener('pointerleave',function(){c.classList.remove('on')});
+addEventListener('pointerdown',function(){c.classList.add('down')});addEventListener('pointerup',function(){c.classList.remove('down')});
+(function loop(){rx+=(mx-rx)*.22;ry+=(my-ry)*.22;ring.style.transform=ring.style.transform;ring.parentNode.style.transform='translate3d('+rx+'px,'+ry+'px,0)';upd();requestAnimationFrame(loop);})();
+})();
+(function(){var th=document.createElement('div');th.className='svthumb';th.innerHTML='<img alt=""><span></span>';document.body.appendChild(th);var im=th.querySelector('img'),lb=th.querySelector('span');
+var D=[['media/poster_reel_makeup.jpg','from the reel'],['media/belli/poster-cherry.png','belli'],['media/eflow/thumb.jpg','e-flow'],['media/poster_stonewater.jpg','stone & water']];
+document.querySelectorAll('#services .svc').forEach(function(sv,i){if(!D[i])return;sv.addEventListener('pointerenter',function(){if(document.documentElement.dataset.svc!=='rows'||!matchMedia('(pointer:fine)').matches)return;im.src=D[i][0];lb.textContent=D[i][1];th.style.setProperty('--r',(i%2?3:-4)+'deg');th.classList.add('on');});
+  sv.addEventListener('pointermove',function(e){th.style.left=(e.clientX+130)+'px';th.style.top=e.clientY+'px';});sv.addEventListener('pointerleave',function(){th.classList.remove('on')});});})();
+</script>
 </body>
 </html>
