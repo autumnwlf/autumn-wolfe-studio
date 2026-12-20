@@ -293,6 +293,12 @@ body{font-size:17px;line-height:1.6}
   .t-sans .glyphs{font-size:13px}
   .hero-c{padding-top:36px}
 }
+.t-flav{grid-column:auto;display:flex;flex-direction:column}
+.t-flav .labs{grid-template-columns:1fr 1fr;gap:var(--s2);flex:1;align-content:center}
+.t-flav .labs img{aspect-ratio:16/9;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(57,48,40,.06)}
+.type2{grid-template-columns:1fr 1fr;align-items:stretch}
+.t-wm>img{width:min(82%,380px)}
+@media(max-width:720px){.t-flav .labs{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -359,10 +365,10 @@ body{font-size:17px;line-height:1.6}
 
   <div class="sec-h"><h3>Palette</h3><span class="idx">[ brand kit ]</span></div>
   <div class="pal">
-    <div class="sw"><div class="chip" style="background:#E52687"></div><div class="cap"><b>Primary</b><span>#E52687</span><small>wordmark &middot; headlines</small></div></div>
-    <div class="sw"><div class="chip" style="background:#F28DC0"></div><div class="cap"><b>Soft</b><span>#F28DC0</span><small>wordmark fill &middot; stripes</small></div></div>
-    <div class="sw"><div class="chip" style="background:#FFFFED;box-shadow:inset 0 -1px 0 var(--line)"></div><div class="cap"><b>Cream</b><span>#FFFFED</span><small>backgrounds</small></div></div>
-    <div class="sw"><div class="chip" style="background:#7A1046"></div><div class="cap"><b>Deep</b><span>#7A1046</span><small>small type &middot; contrast</small></div></div>
+    <div class="sw"><div class="chip" style="background:#E52687"></div><div class="cap"><b>Rich rose</b><span>#E52687</span><small>wordmark &middot; headlines</small></div></div>
+    <div class="sw"><div class="chip" style="background:#F28DC0"></div><div class="cap"><b>Soft blush</b><span>#F28DC0</span><small>wordmark fill &middot; stripes</small></div></div>
+    <div class="sw"><div class="chip" style="background:#FFFFED;box-shadow:inset 0 -1px 0 var(--line)"></div><div class="cap"><b>Vanilla cream</b><span>#FFFFED</span><small>backgrounds</small></div></div>
+    <div class="sw"><div class="chip" style="background:#7A1046"></div><div class="cap"><b>Deep burgundy</b><span>#7A1046</span><small>small type &middot; contrast</small></div></div>
   </div>
   <p class="subk">flavor accents &middot; each can pairs pink with one stripe and one script color</p>
   <div class="flavs"><div class="fl"><div class="fl-s" style="--a:#FEF3DF;--t:#F28CC0"><span>pink lemonade</span></div><div class="fl-c"><i style="background:#F28CC0"></i>#F28CC0<em>stripe #FEF3DF</em></div></div><div class="fl"><div class="fl-s" style="--a:#CCD2CC;--t:#3F5D4B"><span>strawberry matcha</span></div><div class="fl-c"><i style="background:#3F5D4B"></i>#3F5D4B<em>stripe #CCD2CC</em></div></div><div class="fl"><div class="fl-s" style="--a:#E4C0C3;--t:#981C23"><span>cherry cola</span></div><div class="fl-c"><i style="background:#981C23"></i>#981C23<em>stripe #E4C0C3</em></div></div><div class="fl"><div class="fl-s" style="--a:#FEE2CD;--t:#FFA24D"><span>orange cream</span></div><div class="fl-c"><i style="background:#FFA24D"></i>#FFA24D<em>stripe #FEE2CD</em></div></div></div>
@@ -370,7 +376,6 @@ body{font-size:17px;line-height:1.6}
   <div class="sec-h"><h3>Typography</h3><span class="idx">[ voice ]</span></div>
   <div class="type2">
     <div class="tcard t-wm"><div class="k">display &middot; custom bubble script</div><img src="media/belli/kit/wm-outline.png" alt="belli wordmark, outlined"><div class="t-vars"><img src="media/belli/kit/wm-solid.png" alt="belli wordmark, solid"><span>solid, for small sizes</span></div></div>
-    <div class="tcard t-sans"><div class="k">sans &middot; Poppins</div><div class="aa">Aa</div><div class="glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp; ! ? $ %</div><div class="wts"><span><b class="w7">Bold</b> caps &amp; labels</span><span><b class="w4">Regular</b> body copy</span></div></div>
     <div class="tcard t-flav"><div class="k">flavor script &middot; one color per flavor</div><div class="labs"><img src="media/belli/kit/lab-lemonade.jpg" alt="pink lemonade label"><img src="media/belli/kit/lab-matcha.jpg" alt="strawberry matcha label"><img src="media/belli/kit/lab-cherry.jpg" alt="cherry cola label"><img src="media/belli/kit/lab-orange.jpg" alt="orange cream label"></div></div>
     <div class="tcard t-scale"><div class="k">hierarchy &middot; from the packaging</div>
       <div class="ts"><span class="tl">tagline</span><p class="s-tag">SPARKLING TONIC &middot; 2026</p><span class="tm">bold caps &middot; +350 tracking</span></div>
