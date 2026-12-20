@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-pal="daylight" data-rl="pill-trio" data-hi="find" data-ft="clouds" data-mtop="hero" data-wk="video" data-cloud="billow" data-bk="label" data-wind="breeze" data-cta="corner" data-wy="thread" data-ab="combined" data-svc="ticket" data-about="none">
+<html lang="en" data-pal="daylight" data-rl="pill-trio" data-hi="find" data-ft="clouds" data-mtop="hero" data-wk="pair" data-cloud="billow" data-bk="label" data-wind="breeze" data-cta="corner" data-wy="thread" data-ab="combined" data-svc="ticket" data-about="none">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -821,6 +821,113 @@ footer .fcol{width:100%}
   .jy-txt{font-size:16px}
 }
 @media(max-width:460px){.jy-card.has-pics{grid-template-columns:1fr}.jy-card.has-pics .jy-pics{width:62%;margin:4px auto 16px}}
+
+/* ===== Belli homepage preview options: pair / cuts / trio / film ===== */
+.bp-label,.bp-scene,.bp-cuts,.bp-trio,.bp-film{display:none}
+.bp-scene{position:relative;background:#FFFFED;overflow:hidden;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:7%;isolation:isolate}
+.bp-scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:32%;z-index:-1;background:repeating-linear-gradient(90deg,#FADEEC 0 12px,#FFFFED 12px 24px);border-top:2px solid #F28DC0}
+.bps-wm{width:clamp(110px,30%,240px);height:auto}
+.bps-tag{font:700 10px/1 "Poppins",var(--body);letter-spacing:.32em;text-transform:uppercase;color:#E52687;margin:10px 0 0;padding-left:.32em}
+.bps-cans{display:flex;justify-content:center;align-items:flex-end;margin-top:auto;width:100%;padding:0 6%}
+.bps-cans img{width:23%;height:auto;margin:0 -1.2%;filter:drop-shadow(0 14px 14px rgba(122,16,70,.16));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bps-cans img:nth-child(2),.bps-cans img:nth-child(3){transform:translateY(-8%)}
+.feat:hover .bps-cans img:nth-child(odd){transform:translateY(-6%)}
+.feat:hover .bps-cans img:nth-child(even){transform:translateY(-12%)}
+.t-belli>*{border-radius:inherit}
+/* label row (pair + film) */
+.bp-label{justify-content:space-between;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.bp-label span:last-child{color:var(--muted)}
+/* --- pair: scene + video, side by side --- */
+:root[data-wk=pair] .bp-label,:root[data-wk=film] .bp-label{display:flex}
+:root[data-wk=pair] .t-belli{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(10px,1.2vw,16px);background:none!important;padding:0;overflow:visible;box-shadow:none}
+:root[data-wk=pair] .t-belli .bvid,:root[data-wk=pair] .t-belli .bp-scene{display:flex;position:relative;inset:auto;width:100%;height:100%;min-height:clamp(240px,30vw,440px);border-radius:16px;overflow:hidden;object-fit:cover;box-shadow:0 1px 2px rgba(57,48,40,.06),0 24px 40px -30px rgba(57,48,40,.45)}
+:root[data-wk=pair] .t-belli .bp-scene{order:-1}
+:root[data-wk=pair] .t-belli .belli-mark{display:none}
+@media(min-width:900px){
+ :root[data-wk=pair] .concepts.solo .feat,:root[data-wk=film] .concepts.solo .feat{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto;column-gap:clamp(24px,4vw,64px);row-gap:12px}
+ :root[data-wk=pair] .concepts.solo .feat>*,:root[data-wk=film] .concepts.solo .feat>*{grid-column:auto;grid-row:auto}
+ :root[data-wk=pair] .concepts.solo .feat .bp-label,:root[data-wk=film] .concepts.solo .feat .bp-label{grid-column:1/-1;grid-row:1;margin-bottom:4px}
+ :root[data-wk=pair] .concepts.solo .feat .th,:root[data-wk=film] .concepts.solo .feat .th{grid-column:1/-1;grid-row:2;min-height:0;margin-bottom:clamp(14px,2vw,24px)}
+ :root[data-wk=pair] .concepts.solo .feat .top,:root[data-wk=film] .concepts.solo .feat .top{grid-column:1;grid-row:3}
+ :root[data-wk=pair] .concepts.solo .feat>p,:root[data-wk=film] .concepts.solo .feat>p{grid-column:1;grid-row:4;max-width:58ch;margin:0}
+ :root[data-wk=pair] .concepts.solo .feat .chips,:root[data-wk=film] .concepts.solo .feat .chips{grid-column:2;grid-row:3;justify-content:flex-end;align-self:end}
+ :root[data-wk=pair] .concepts.solo .feat .go,:root[data-wk=film] .concepts.solo .feat .go{grid-column:2;grid-row:4;justify-self:end;align-self:start}
+ :root[data-wk=pair] .concepts.solo .feat .top,:root[data-wk=film] .concepts.solo .feat .top{justify-content:flex-start;gap:14px}
+}
+@media(max-width:899px){:root[data-wk=pair] .t-belli{grid-template-columns:1fr}:root[data-wk=pair] .t-belli .bvid,:root[data-wk=pair] .t-belli .bp-scene{min-height:0;aspect-ratio:16/10}:root[data-wk=pair] .bp-label,:root[data-wk=film] .bp-label{margin-bottom:10px}}
+/* --- cuts: quick-cut identity reel in the current split layout --- */
+:root[data-wk=cuts] .t-belli{background:#FFFFED!important;padding:0}
+:root[data-wk=cuts] .t-belli .bvid,:root[data-wk=cuts] .t-belli .belli-mark{display:none!important}
+:root[data-wk=cuts] .bp-cuts{display:block;position:absolute;inset:0}
+.bpc{position:absolute;inset:0;margin:0;opacity:0}
+.bpc.on{opacity:1}
+.bpc>img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.bpc.on>img{transform:scale(1)}
+.bpc .bp-scene.in-cut{display:flex;position:absolute;inset:0}
+.bpc-labs{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10%;background:#FFFFED;align-content:center}
+.bpc-labs img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.bpc figcaption{position:absolute;left:16px;bottom:14px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#7A1046;background:rgba(255,255,237,.88);padding:4px 10px;border-radius:999px}
+.bpc-bars{position:absolute;left:16px;right:16px;top:14px;display:flex;gap:4px;z-index:5}
+.bpc-bars i{flex:1;height:2px;border-radius:2px;background:rgba(122,16,70,.18);overflow:hidden}
+.bpc-bars b{display:block;height:100%;width:100%;background:#E52687;transform-origin:left;transform:scaleX(var(--p,0))}
+/* --- trio: three tiles side by side, text on the left --- */
+:root[data-wk=trio] .t-belli{background:none!important;padding:0;overflow:visible;box-shadow:none}
+:root[data-wk=trio] .t-belli .bvid,:root[data-wk=trio] .t-belli .belli-mark{display:none!important}
+:root[data-wk=trio] .bp-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,16px);align-items:center;height:100%}
+.bp-trio figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 1px 2px rgba(57,48,40,.06),0 22px 36px -26px rgba(57,48,40,.5);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bp-trio figure:nth-child(1){transform:translateY(18px)}
+.bp-trio figure:nth-child(3){transform:translateY(-18px)}
+.feat:hover .bp-trio figure:nth-child(1){transform:translateY(8px) rotate(-1.5deg)}
+.feat:hover .bp-trio figure:nth-child(3){transform:translateY(-8px) rotate(1.5deg)}
+.bp-trio img,.bp-trio video{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:900px){
+ :root[data-wk=trio] .concepts.solo .feat{grid-template-columns:1fr 1.45fr}
+ :root[data-wk=trio] .concepts.solo .feat .th{grid-column:2;min-height:0;padding:28px 0}
+ :root[data-wk=trio] .concepts.solo .feat>:not(.th){grid-column:1}
+}
+/* --- film: slow horizontal ribbon of the identity --- */
+:root[data-wk=film] .t-belli{background:none!important;padding:0;overflow:hidden;box-shadow:none;border-radius:0;height:clamp(220px,24vw,320px);-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+:root[data-wk=film] .t-belli .bvid,:root[data-wk=film] .t-belli .belli-mark{display:none!important}
+:root[data-wk=film] .bp-film{display:block;height:100%}
+.bpf-track{display:flex;gap:14px;height:100%;width:max-content;animation:bpfilm 48s linear infinite}
+.feat:hover .bpf-track{animation-play-state:paused}
+.bpf-track figure{margin:0;height:100%;aspect-ratio:4/5;border-radius:12px;overflow:hidden;flex:none;background:#FFFFED}
+.bpf-track figure.bfs-scene{aspect-ratio:16/10;position:relative}
+.bpf-track img{width:100%;height:100%;object-fit:cover;display:block}
+.bfs-scene .bp-scene.in-cut{display:flex;position:absolute;inset:0}
+.bfs-scene .bps-cans img{width:22%}
+@keyframes bpfilm{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.bpf-track{animation:none}.bpc,.bpc>img{transition:none}}
+@media(min-width:900px){:root[data-wk=pair] .concepts.solo .feat .th{height:clamp(300px,32vw,440px)}}
+:root[data-wk=pair] .t-belli .bvid,:root[data-wk=pair] .t-belli .bp-scene{min-height:0!important}
+@media(min-width:900px){:root[data-wk=pair] .t-belli{grid-template-rows:100%}}
+.t-belli .bps-tag{font:700 clamp(8px,.85vw,11px)/1 "Poppins",var(--body)!important;letter-spacing:.32em!important;color:#E52687!important;white-space:nowrap;margin:10px 0 0!important;max-width:none!important}
+:root[data-wk=pair] .t-belli,:root[data-wk=film] .t-belli,:root[data-wk=trio] .t-belli,:root[data-wk=cuts] .t-belli{aspect-ratio:auto!important;width:100%}
+@media(min-width:900px){:root[data-wk=cuts] .concepts.solo .feat .th{aspect-ratio:auto!important}}
+.nb.open:hover{--lift:-12px}
+:root[data-cta=corner] .nb .c-eart{right:62px!important;bottom:14px!important}
+
+/* journey: Apple pass (8pt rhythm, one type scale, clear controls, room to breathe) */
+@media(min-width:821px){
+ .mjourney{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(48px,6vw,96px);min-height:clamp(520px,48vw,640px);margin:clamp(64px,8vw,112px) 0}
+ .jy-moon{left:46%}
+}
+.jy-t h3{font-size:clamp(40px,4.4vw,56px);line-height:1.02;margin:0 0 16px}
+.jy-sub{font-size:17px;line-height:1.5;margin:0 0 40px;max-width:36ch}
+.jy-card{max-width:560px;min-height:clamp(280px,24vw,320px);gap:32px;align-items:center}
+.jy-card.has-pics .jy-pics{width:clamp(184px,17vw,232px);margin-top:8px}
+.jy-place{font-size:clamp(30px,2.6vw,36px);line-height:1.1;margin-bottom:8px}
+.jy-txt{font-size:17px;line-height:1.55;max-width:32ch}
+.jy-nav{display:flex;align-items:center;gap:8px;margin-top:32px}
+.jy-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.jy-nav button:hover{background:var(--ink);color:var(--base);border-color:var(--ink)}
+.jy-nav button:active{transform:scale(.94)}
+.jy-nav button:focus-visible{outline:2px solid var(--blue-d);outline-offset:2px}
+.jy-n{font-family:var(--mono);font-size:13px;letter-spacing:.04em;min-width:64px;text-align:center;color:var(--ink)}
+.jy-hint{font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:8px}
+.jy-draft{margin-top:24px}
+@media(max-width:820px){.jy-sub{margin-bottom:24px}.jy-hint{display:none}.jy-moon{margin-top:32px!important}.jy-txt{max-width:none}}
+@media(hover:none){.jy-hint::before{content:"";}}
 </style>
 <title>Autumn Wolfe Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1360,8 +1467,13 @@ body{transition:background-color .5s ease, color .5s ease}
     </div>
     <div class="concepts solo">
       <a class="cc feat" href="/belli.html">
+        <div class="bp-label" aria-hidden="true"><span>01&nbsp;&nbsp;belli</span><span>brand identity &middot; 2026</span></div>
         <div class="th t-belli">
           <video class="bvid" muted loop playsinline preload="none" poster="media/belli/hero-poster.jpg" data-src="media/belli/card.mp4" aria-label="Belli sparkling tonic poured over ice"></video>
+          <div class="bp-scene" aria-hidden="true"><img class="bps-wm" src="media/belli/kit/wm-outline.png" alt="" loading="lazy"><p class="bps-tag">sparkling tonic · 2026</p><div class="bps-cans"><img src="media/belli/kit/can-lemonade.png" alt="" loading="lazy"><img src="media/belli/kit/can-matcha.png" alt="" loading="lazy"><img src="media/belli/kit/can-cherry.png" alt="" loading="lazy"><img src="media/belli/kit/can-orange.png" alt="" loading="lazy"></div></div>
+          <div class="bp-cuts" aria-hidden="true"><div class="bpc-bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><figure class="bpc on" data-k="scene"><div class="bp-scene in-cut" aria-hidden="true"><img class="bps-wm" src="media/belli/kit/wm-outline.png" alt="" loading="lazy"><p class="bps-tag">sparkling tonic · 2026</p><div class="bps-cans"><img src="media/belli/kit/can-lemonade.png" alt="" loading="lazy"><img src="media/belli/kit/can-matcha.png" alt="" loading="lazy"><img src="media/belli/kit/can-cherry.png" alt="" loading="lazy"><img src="media/belli/kit/can-orange.png" alt="" loading="lazy"></div></div><figcaption>scene</figcaption></figure><figure class="bpc" data-k="wordmark"><img src="media/belli/kit/wm-stripe.jpg" alt="" loading="lazy"><figcaption>wordmark</figcaption></figure><figure class="bpc" data-k="packaging"><img src="media/belli/poster-cherry.png" alt="" loading="lazy"><figcaption>packaging</figcaption></figure><figure class="bpc" data-k="flavor script"><div class="bpc-labs"><img src="media/belli/kit/lab-lemonade.jpg" alt="" loading="lazy"><img src="media/belli/kit/lab-matcha.jpg" alt="" loading="lazy"><img src="media/belli/kit/lab-cherry.jpg" alt="" loading="lazy"><img src="media/belli/kit/lab-orange.jpg" alt="" loading="lazy"></div><figcaption>flavor script</figcaption></figure><figure class="bpc" data-k="monogram"><img src="media/belli/kit/mono-stripe.jpg" alt="" loading="lazy"><figcaption>monogram</figcaption></figure><figure class="bpc" data-k="packaging"><img src="media/belli/poster-matcha.png" alt="" loading="lazy"><figcaption>packaging</figcaption></figure></div>
+          <div class="bp-trio" aria-hidden="true"><figure><img src="media/belli/poster-matcha.png" alt="" loading="lazy"></figure><figure class="bpt-v"><video muted loop playsinline preload="none" data-src="media/belli/card.mp4" poster="media/belli/hero-poster.jpg"></video></figure><figure><img src="media/belli/kit/mono-stripe.jpg" alt="" loading="lazy"></figure></div>
+          <div class="bp-film" aria-hidden="true"><div class="bpf-track"><figure><img src="media/belli/kit/wm-stripe.jpg" alt=""></figure><figure><img src="media/belli/poster-lemonade.png" alt=""></figure><figure><img src="media/belli/kit/mono-stripe.jpg" alt=""></figure><figure><img src="media/belli/poster-matcha.png" alt=""></figure><figure class="bfs-scene"><div class="bp-scene in-cut" aria-hidden="true"><img class="bps-wm" src="media/belli/kit/wm-outline.png" alt=""><p class="bps-tag">sparkling tonic · 2026</p><div class="bps-cans"><img src="media/belli/kit/can-lemonade.png" alt=""><img src="media/belli/kit/can-matcha.png" alt=""><img src="media/belli/kit/can-cherry.png" alt=""><img src="media/belli/kit/can-orange.png" alt=""></div></div></figure><figure><img src="media/belli/poster-cherry.png" alt="" loading="lazy"></figure><figure><img src="media/belli/kit/lab-orange.jpg" alt="" loading="lazy"></figure><figure><img src="media/belli/poster-orange.png" alt="" loading="lazy"></figure><figure><img src="media/belli/kit/wm-stripe.jpg" alt="" loading="lazy"></figure><figure><img src="media/belli/poster-lemonade.png" alt="" loading="lazy"></figure><figure><img src="media/belli/kit/mono-stripe.jpg" alt="" loading="lazy"></figure><figure><img src="media/belli/poster-matcha.png" alt="" loading="lazy"></figure><figure class="bfs-scene"><div class="bp-scene in-cut" aria-hidden="true"><img class="bps-wm" src="media/belli/kit/wm-outline.png" alt="" loading="lazy"><p class="bps-tag">sparkling tonic · 2026</p><div class="bps-cans"><img src="media/belli/kit/can-lemonade.png" alt="" loading="lazy"><img src="media/belli/kit/can-matcha.png" alt="" loading="lazy"><img src="media/belli/kit/can-cherry.png" alt="" loading="lazy"><img src="media/belli/kit/can-orange.png" alt="" loading="lazy"></div></div></figure><figure><img src="media/belli/poster-cherry.png" alt="" loading="lazy"></figure><figure><img src="media/belli/kit/lab-orange.jpg" alt="" loading="lazy"></figure><figure><img src="media/belli/poster-orange.png" alt="" loading="lazy"></figure></div></div>
           <div class="belli-mark">
             <img class="blogo" src="media/belli/concept1.png" alt="Belli — sparkling tonic">
             <div class="flav" aria-hidden="true"><span style="background:#F28DC0"></span><span style="background:#9BB09A"></span><span style="background:#C98A96"></span><span style="background:#E8B088"></span></div>
@@ -1498,6 +1610,7 @@ body{transition:background-color .5s ease, color .5s ease}
         <h3>where the moon <span class="scr">has been</span></h3>
         <p class="jy-sub">Austin, born and raised — and a few things off the feed.</p>
         <figure class="jy-card" aria-live="polite"><div class="jy-pics" aria-hidden="true"></div><figcaption><b class="jy-place">tennessee</b><span class="jy-txt">My grandpa still calls me moonbaby. “Moon” was one of my first words — I’d point up at it on visits to his house in Tennessee, and I never really stopped looking.</span></figcaption></figure>
+        <div class="jy-nav"><button type="button" class="jy-prev" aria-label="Previous fun fact"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="jy-n" aria-live="polite">01 / 08</span><button type="button" class="jy-next" aria-label="Next fun fact"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="jy-hint">or hover a star on the moon</span></div>
         <p class="draftnote jy-draft">Draft: these are your fun facts, rewritten — edit freely, and send photos if you want one per star.</p>
       </div>
       <div class="jy-moon"><canvas class="hzc jyc" data-mode="disc"></canvas>
@@ -2133,7 +2246,7 @@ Hz.prototype.build=function(){var cv=this.cv,d=Math.min(2,devicePixelRatio||1);t
   var W=this.W,H=this.H,m=this.mode();this.m=m;var G=[];
   var dens=m==='clouds'?6:m==='surface'?12:m==='disc'?8:7;var n=Math.round(W*H/dens);
   if(m==='craters'){this.R=Math.max(W*.95,760);this.cx=W*.5;this.cy=H*.3+this.R;}
-  if(m==='disc'){this.R=Math.min(H*.45,W*.46);this.cx=Math.min(W*.66,W-this.R-10);this.cy=H*.5;}
+  if(m==='disc'){this.R=Math.min(H*.42,W*.42);this.cx=Math.min(W*.6,W-this.R-12);this.cy=H*.5;}
   var S=[];for(var si=0;si<Math.round(W/16);si++)S.push({x:Math.random()*W,y:Math.random()*H*.55,r:Math.random()<.1?1.5:.9,ph:Math.random()*6.28});this.S=S;
   var C=[];var nC=W>900?2:1;for(var ci=0;ci<nC;ci++){var bx=W*(nC===1?.78:(.16+ci*.66)),by=H*(.08+Math.random()*.1),pts=[];for(var pi=0;pi<4;pi++)pts.push([bx+(Math.random()-.5)*W*.1,by+(Math.random()-.4)*H*.14]);pts.sort(function(a,b){return a[0]-b[0]});C.push(pts);}this.C=C;
   for(var k=0;k<n;k++){var x=Math.random()*W,y=Math.random()*H,g={x:x,y:y,r:Math.random(),ox:0,oy:0,vx:0,vy:0,ph:Math.random()*6.28,g:Math.random()<.045};
@@ -2314,7 +2427,9 @@ L.querySelector('.lt-copy').addEventListener('click',function(){var c=this;try{n
 <script>(function(){var cv=document.querySelector('.jyc');if(!cv||!window.__hzAttach)return;var h=window.__hzAttach(cv);
 var STOPS=[{"lon": -0.4, "lat": 0.35, "place": "tennessee", "txt": "My grandpa still calls me moonbaby. “Moon” was one of my first words — I’d point up at it on visits to his house in Tennessee, and I never really stopped looking.", "pics": ["media/journey/moon.jpg"]}, {"lon": 0.5, "lat": -0.25, "place": "my mom’s garden", "txt": "The first thing I ever pointed a camera at. Every video since has been some version of that — noticing something small and not wanting to let it go."}, {"lon": 1.4, "lat": 0.2, "place": "san francisco", "txt": "(Your story goes here.)", "pics": ["media/journey/sf-bridge.jpg"]}, {"lon": 2.3, "lat": -0.3, "place": "home, austin", "txt": "When Austin’s shelters overflowed, our house filled up with foster dogs. I shot each one’s photos and wrote its adoption profile — my first real copywriting."}, {"lon": 3.2, "lat": 0.3, "place": "econ class", "txt": "Belli was a spreadsheet before it was ever a brand — a microeconomics assignment I couldn’t leave alone."}, {"lon": 4.1, "lat": -0.15, "place": "the ranch", "txt": "Off the clock, I’m happiest around horses and ranch life — no ring light required."}, {"lon": 5.1, "lat": 0.15, "place": "the kitchen", "txt": "Hand me Greek yogurt and oats and I’ll hand you back a high-protein recipe.", "pics": ["media/journey/market.jpg"]}, {"place": "the coffee shop", "lon": 5.9, "lat": -0.3, "txt": "Fun fact: I’m a coffee lover at heart. I wish I liked matcha, but I’m still working on acquiring a taste for it.", "pics": ["media/journey/coffee.jpg"]}];
 var mm=cv.parentNode;STOPS.forEach(function(st,i){var b=document.createElement('button');b.type='button';b.className='jy-star';b.setAttribute('aria-label',st.place);mm.appendChild(b);});var btn=[].slice.call(document.querySelectorAll('.jy-star')),card=document.querySelector('.jy-card'),pl=card.querySelector('.jy-place'),tx=card.querySelector('.jy-txt'),cur=0;
-function show(i){if(i===cur)return;cur=i;card.classList.add('swap');setTimeout(function(){pl.textContent=STOPS[i].place;tx.textContent=STOPS[i].txt;pics(i);card.classList.remove('swap');},250);btn.forEach(function(b,k){b.classList.toggle('on',k===i)});}
+function show(i){if(i===cur)return;cur=i;card.classList.add('swap');setTimeout(function(){pl.textContent=STOPS[i].place;tx.textContent=STOPS[i].txt;pics(i);card.classList.remove('swap');},250);btn.forEach(function(b,k){b.classList.toggle('on',k===i)});ctr();}
+var NN=document.querySelector('.jy-n');function pad(n){return (n<10?'0':'')+n}function ctr(){if(NN)NN.textContent=pad(cur+1)+' / '+pad(STOPS.length);}ctr();
+var pv=document.querySelector('.jy-prev'),nx=document.querySelector('.jy-next');if(pv)pv.addEventListener('click',function(){show((cur-1+STOPS.length)%STOPS.length)});if(nx)nx.addEventListener('click',function(){show((cur+1)%STOPS.length)});
 btn.forEach(function(b,i){b.addEventListener('mouseenter',function(){show(i)});b.addEventListener('focus',function(){show(i)});b.addEventListener('click',function(){show(i)});});
 btn[0].classList.add('on');
 function pics(i){var w=card.querySelector('.jy-pics'),P=STOPS[i].pics||[];w.innerHTML='';card.classList.toggle('has-pics',!!P.length);P.forEach(function(src,n){var f=document.createElement('span');f.className='jp';f.style.setProperty('--n',n);f.style.setProperty('--r',[-5,4,-2,6][n%4]+'deg');f.innerHTML='<img src="'+src+'" alt="" loading="lazy">';w.appendChild(f);});}pics(0);
@@ -2332,13 +2447,14 @@ function O(b){var o=st.get(b);if(!o){o={x:0,y:0,z:0,l:0};st.set(b,o);}return o;}
 function box(b){var p=b.offsetParent||b.parentNode,r=p.getBoundingClientRect();return{l:r.left+b.offsetLeft,t:r.top+b.offsetTop,w:b.offsetWidth,h:b.offsetHeight};}
 function tick(t){var dt=Math.min(.05,(t-(last||t))/1000)||.016;last=t;var k=1-Math.exp(-7*dt),busy=false;
   st.forEach(function(o,b){var on=b===over&&b.classList.contains('open'),tx=0,ty=0,tz=0,tl=0;
+    if(!b.classList.contains('open')){['transform','transition','transform-origin','--lv'].forEach(function(k){b.style.removeProperty(k)});st.delete(b);return;}
     if(on){var r=box(b),px=Math.max(-.5,Math.min(.5,(mx-r.l)/r.w-.5)),py=Math.max(-.5,Math.min(.5,(my-r.t)/r.h-.5));ty=px*18;tx=-py*12;tz=2.5;tl=1;}
     o.x+=(tx-o.x)*k;o.y+=(ty-o.y)*k;o.z+=(tz-o.z)*k;o.l+=(tl-o.l)*k;
     var rest=Math.abs(o.x)+Math.abs(o.y)+Math.abs(o.z)+Math.abs(o.l)<.004&&!on;
     if(rest){b.style.removeProperty('transform');b.style.removeProperty('transition');b.style.removeProperty('transform-origin');b.style.removeProperty('--lv');st.delete(b);return;}
     busy=true;
     b.style.transition='width .6s cubic-bezier(.2,.8,.2,1)';b.style.transformOrigin='100% 100%';
-    b.style.transform='translate3d(0,'+(-5*o.l).toFixed(2)+'px,'+(14*o.l).toFixed(2)+'px) rotateZ('+o.z.toFixed(3)+'deg) rotateX('+o.x.toFixed(3)+'deg) rotateY('+o.y.toFixed(3)+'deg)';
+    b.style.transform='rotate(var(--lean,0deg)) translate3d(0,'+(-12-5*o.l).toFixed(2)+'px,'+(14*o.l).toFixed(2)+'px) rotateZ('+o.z.toFixed(3)+'deg) rotateX('+o.x.toFixed(3)+'deg) rotateY('+o.y.toFixed(3)+'deg)';
     b.style.setProperty('--lv',o.l.toFixed(3));b.style.setProperty('--gx',(50+o.y/18*100).toFixed(1)+'%');b.style.setProperty('--gy',(50-o.x/12*100).toFixed(1)+'%');});
   raf=busy?requestAnimationFrame(tick):0;if(!busy)last=0;}
 function kick(){if(!raf)raf=requestAnimationFrame(tick);}
@@ -2376,5 +2492,16 @@ function tick(t){raf=0;ears.forEach(function(E){if(!E.b.classList.contains('open
 go();})();</script>
 <script>(function(){var v=document.querySelector('.t-belli .bvid');if(!v)return;var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 new IntersectionObserver(function(e){var on=e[0].isIntersecting&&document.documentElement.dataset.wk!=='logo';if(on&&!RM){if(!v.src)v.src=v.dataset.src;v.play().catch(function(){});}else v.pause();},{threshold:.25}).observe(v);})();</script>
+<script>(function(){var R=document.documentElement,c=document.querySelector('.bp-cuts'),feat=c&&c.closest('.feat');if(!c)return;
+var F=[].slice.call(c.querySelectorAll('.bpc')),B=[].slice.call(c.querySelectorAll('.bpc-bars b')),i=0,t0=0,D=1100,vis=false,raf=0,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(n){F.forEach(function(f,k){f.classList.toggle('on',k===n)});B.forEach(function(b,k){b.style.setProperty('--p',k<n?1:0)});}
+function tick(t){raf=0;if(!vis||R.getAttribute('data-wk')!=='cuts')return;if(!t0)t0=t;var p=(t-t0)/D;if(p>=1){i=(i+1)%F.length;t0=t;p=0;show(i);}B[i]&&B[i].style.setProperty('--p',p.toFixed(3));raf=requestAnimationFrame(tick);}
+function go(){if(!raf&&!RM)raf=requestAnimationFrame(tick);}
+new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)go();},{threshold:.2}).observe(c);
+new MutationObserver(function(){t0=0;go();}).observe(R,{attributes:true,attributeFilter:['data-wk']});
+if(feat)feat.addEventListener('pointerenter',function(){D=1700;});if(feat)feat.addEventListener('pointerleave',function(){D=1100;});
+show(0);
+var tv=document.querySelector('.bpt-v video');if(tv)new IntersectionObserver(function(e){if(e[0].isIntersecting&&R.getAttribute('data-wk')==='trio'){if(!tv.src)tv.src=tv.dataset.src;tv.play().catch(function(){});}else tv.pause();},{threshold:.2}).observe(tv);
+})();</script>
 </body>
 </html>
