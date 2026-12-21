@@ -1668,6 +1668,10 @@ html,body{overflow-x:clip}
  .hi-find a span{white-space:nowrap;font-size:13.5px}
  :root[data-jph^=left] .jy-card .jy-pics,:root[data-jph^=left] .jy-card.has-pics .jy-pics{margin:4px 0 0 6px!important;width:calc(100% - 6px)!important}
 }
+
+/* touch screens: no sticky hover lift on the moon-fact polaroid */
+@media (hover:none){.jy-card:hover .jp,.jy-card .jp{translate:calc(var(--n) * 6px) calc(var(--n) * -6px)!important;rotate:var(--r)!important}}
+@media (max-width:600px){:root[data-jph^=left] .jy-card,:root[data-jph^=left] .jy-card.has-pics{column-gap:26px!important}}
 </style>
 </head>
 <body>
