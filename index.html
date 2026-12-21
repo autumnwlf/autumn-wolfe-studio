@@ -1415,6 +1415,27 @@ body{transition:background-color .5s ease, color .5s ease}
 .jy-nav button:hover{background:#393028;color:#FAF8F4;border-color:#393028}
 :root[data-theme=dark] .jy-nav button{border-color:#F3EDE4;color:#F3EDE4}
 :root[data-theme=dark] .jy-nav button:hover{background:#F3EDE4;color:#211D1A}
+
+/* journey: layout pass 3 (gutter, measure, alignment, 8pt rhythm) */
+@media(min-width:821px){
+ .mjourney{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(40px,5vw,72px);min-height:0;margin:clamp(72px,8vw,112px) 0 clamp(48px,6vw,80px)}
+ .jy-moon{left:60%}
+ .jy-t{padding-bottom:8px}
+}
+.jy-t h3{margin:0 0 16px}
+.jy-sub{margin:0 0 48px}
+.jy-card{max-width:680px;min-height:clamp(300px,24vw,340px);grid-template-columns:clamp(176px,15vw,208px) minmax(0,1fr);column-gap:clamp(40px,4.5vw,64px);align-items:start}
+.jy-card.has-pics .jy-pics{width:100%;margin:8px 0 0}
+.jy-card figcaption{padding-top:8px}
+.jy-place{font-size:clamp(28px,2.4vw,34px);line-height:1.1;margin:0 0 16px;display:block}
+.jy-txt{font-size:17px;line-height:1.6;max-width:46ch;display:block}
+.jy-nav{margin-top:40px}
+@media(max-width:820px){
+ .jy-card,.jy-card.has-pics{grid-template-columns:1fr;row-gap:32px}
+ .jy-card.has-pics .jy-pics{width:min(220px,60%);margin:8px 0 0 8px}
+ .jy-sub{margin-bottom:32px}
+ .jy-place{font-size:28px}
+}
 </style>
 </head>
 <body>
