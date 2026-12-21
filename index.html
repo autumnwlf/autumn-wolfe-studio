@@ -37,7 +37,7 @@
 .card .cc{display:inline-block;margin-top:5px;font-family:var(--mono);font-size:.82em;opacity:.75}
 .card .rail{position:absolute;right:6%;bottom:30%;display:grid;gap:12px;z-index:2;color:#fff;opacity:.9}
 .card .rail svg{width:calc(var(--w)*.075);height:auto;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
-.bars{position:absolute;left:8%;right:8%;top:5.8%;display:flex;gap:3px;z-index:7}
+.bars{position:absolute;left:8%;right:8%;top:7.4%;display:flex;gap:3px;z-index:7}
 .bars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.32);overflow:hidden;position:relative}
 .bars i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(var(--p,0))}
 .paused-ico{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);z-index:7;width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.4);display:grid;place-items:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
@@ -426,8 +426,8 @@ footer .fcol{width:100%}
 .hb-copy{font:inherit;font-size:15px;background:transparent;border:0;border-bottom:1px solid currentColor;color:var(--ink);cursor:pointer;padding:4px 0}
 .hi-find{display:none}
 :root[data-hi=find] .hi-find{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.hi-find a{display:flex;flex-direction:column;gap:2px;padding:20px 20px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:background .25s}
-.hi-find a:hover{background:color-mix(in srgb,var(--butter) 40%,transparent)}
+.hi-find a{display:flex;flex-direction:column;gap:2px;padding:20px 20px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:background-color .25s ease}
+.hi-find a:hover{background-color:color-mix(in srgb,var(--butter) 45%,rgba(255,253,248,.55))}
 .hi-find b{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.4vw,46px);line-height:1}
 .hi-find span{font-size:15px;color:var(--muted)}
 .hi-find i{font-style:normal;font-family:var(--mono);font-size:12px;margin-top:10px;color:var(--blue-d)}
@@ -1455,6 +1455,7 @@ body{transition:background-color .5s ease, color .5s ease}
 @media(max-width:899px){:root[data-wk=pair] .t-belli .bp-scene{aspect-ratio:4/3!important;padding-top:6%}:root[data-wk=pair] .bps-cans img{width:21%}}
 .bps-wm.bps-sub{width:clamp(34px,8%,64px);height:auto}
 .prin h3 .scr{font-size:1.2em;line-height:.9;letter-spacing:.005em}
+:root[data-theme=dark] .hi-find a:hover{background-color:color-mix(in srgb,var(--butter) 16%,rgba(255,255,255,.03))}
 </style>
 </head>
 <body>
@@ -1481,7 +1482,7 @@ body{transition:background-color .5s ease, color .5s ease}
       <span class="hi">hi, i'm</span>
       <h1>Autumn<br><i>wolfe</i></h1>
       <p class="roleline"><span class="rc" id="rc">content creator</span></p>
-      <p class="lede">I change like the moon, but I always come back to creating. Creator first, then <mark>designer and editor</mark>.</p>
+      <p class="lede">I change like the moon, but I always come back to creating. Content first, then <mark>design and editing</mark>.</p>
       <div class="row">
         <a class="btn solid" href="#concepts">see my work →</a>
         <a class="btn" href="#contact">get in touch</a>
@@ -1656,7 +1657,7 @@ body{transition:background-color .5s ease, color .5s ease}
       <div><span class="idx">[05] about</span><h2>how i <span class="scr">work</span></h2></div>
       <p>I started posting workouts and recipes, learned editing to make them better, and learned design to give them a home.</p>
     </div>
-    <div class="aboutpic"><img class="media" src="media/hero.jpg" alt="Autumn Wolfe, golden hour in Austin"></div>
+    
     <div class="values">
       <div class="prin"><span class="pn">01</span><h3>real <span class="scr">over</span> staged</h3><p>Content should look like something a person would post, because that's what people watch.</p></div>
       <div class="prin"><span class="pn">02</span><h3>one brand, <span class="scr">everywhere</span></h3><p>The site, the reel and the email should feel like they came from the same place.</p></div>
@@ -2392,7 +2393,8 @@ Hz.prototype.frame=function(t){var self=this,ctx=this.ctx,W=this.W,H=this.H,m=th
     var X=p.x+p.ox+(RM?0:Math.sin(T*.0006+p.ph)*.5),Y=p.y+p.oy;
     if(p.g)GB.push(X,Y);else B[Math.min(4,Math.max(0,(a*5)|0))].push(X,Y);}
   var sz=dark?1.3:1.5;
-  for(var q=0;q<5;q++){var Ls=B[q];if(!Ls.length)continue;ctx.fillStyle='rgba('+ink+','+((dark?.18:.28)+q*(dark?.16:.17))+')';ctx.beginPath();for(var i2=0;i2<Ls.length;i2+=2)ctx.rect(Ls[i2],Ls[i2+1],sz,sz);ctx.fill();}
+  var WM=(m==='craters'&&!dark)?['196,160,98','178,138,80','156,114,66','132,94,56','108,76,46']:null;
+  for(var q=0;q<5;q++){var Ls=B[q];if(!Ls.length)continue;ctx.fillStyle='rgba('+(WM?WM[q]:ink)+','+((dark?.18:.28)+q*(dark?.16:.17))+')';ctx.beginPath();for(var i2=0;i2<Ls.length;i2+=2)ctx.rect(Ls[i2],Ls[i2+1],sz,sz);ctx.fill();}
   if(m==='craters'&&mt==='hero'&&this.NW){var ca2=.95,cs2=Math.cos(ca2),sn2=Math.sin(ca2),SP=[],R5=this.R,cx5=this.cx,cy5=this.cy,off=rot*6.28+.5;
     for(var n5=0;n5<this.NW.length;n5++){var nd=this.NW[n5],aa=nd[0]-off,cl=Math.cos(nd[1]),nx5=cl*Math.sin(aa),nz25=cl*Math.cos(aa),ny25=-Math.sin(nd[1]),ny5=ny25*cs2-nz25*sn2,nz5=ny25*sn2+nz25*cs2;SP.push(nz5>.05?[cx5+nx5*R5,cy5+ny5*R5,nz5]:null);}
     ctx.lineWidth=.6;ctx.strokeStyle='rgba('+ink+','+(dark?.2:.16)+')';ctx.beginPath();
