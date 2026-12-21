@@ -1436,6 +1436,15 @@ body{transition:background-color .5s ease, color .5s ease}
  .jy-sub{margin-bottom:32px}
  .jy-place{font-size:28px}
 }
+
+/* journey: layout pass 4 (balanced 1:1, even-length facts, fixed card height so nothing jumps) */
+@media(min-width:821px){
+ .mjourney{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,5vw,72px);margin:clamp(72px,8vw,112px) 0 clamp(56px,6vw,88px)}
+ .jy-moon{left:50%}
+ .jy-card{min-height:clamp(250px,20vw,270px)}
+}
+.jy-card{max-width:560px;grid-template-columns:clamp(168px,14vw,196px) minmax(0,1fr);column-gap:clamp(36px,3.6vw,48px)}
+.jy-txt{max-width:34ch}
 </style>
 </head>
 <body>
@@ -1665,7 +1674,7 @@ body{transition:background-color .5s ease, color .5s ease}
       <div class="jy-t">
         <h3>where the moon <span class="scr">has been</span></h3>
         <p class="jy-sub">Austin born and raised, plus a few things you won’t see on my feed.</p>
-        <figure class="jy-card" aria-live="polite"><div class="jy-pics" aria-hidden="true"></div><figcaption><b class="jy-place">tennessee</b><span class="jy-txt">My grandpa still calls me moonbaby. “Moon” was one of my first words. I’d point up at it on visits to his house in Tennessee, and I never really stopped looking.</span></figcaption></figure>
+        <figure class="jy-card" aria-live="polite"><div class="jy-pics" aria-hidden="true"></div><figcaption><b class="jy-place">tennessee</b><span class="jy-txt">My grandpa still calls me moonbaby. “Moon” was one of my first words, and I’d point up at it on visits to his house in Tennessee. I never really stopped looking.</span></figcaption></figure>
         <div class="jy-nav"><button type="button" class="jy-prev" aria-label="Previous fun fact"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="jy-n" aria-live="polite">01 / 05</span><button type="button" class="jy-next" aria-label="Next fun fact"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="jy-hint">or hover a star on the moon</span></div>
       </div>
       <div class="jy-moon"><canvas class="hzc jyc" data-mode="disc"></canvas>
@@ -1686,7 +1695,7 @@ body{transition:background-color .5s ease, color .5s ease}
   <footer id="contact">
     <div class="fcol">
       <span class="idx">[ say hi ]</span>
-      <p class="fnote">Not sure what you need yet? That’s my favorite place to start.</p>
+      <p class="fnote">Overthinking whether to email me? Consider this your sign.</p>
       <div class="email"><code id="em">wolfeautumn735@gmail.com</code><button class="btn" type="button" id="copyBtn">copy</button></div>
       <div class="socials"><a href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener">tiktok</a><a href="https://www.instagram.com/autumn.wlf" target="_blank" rel="noopener">instagram</a><a href="https://www.pinterest.com/autumnwlf" target="_blank" rel="noopener">pinterest</a><a href="https://linktr.ee/autumn.wolfe" target="_blank" rel="noopener">linktree</a></div>
       <div class="hi-side hi-brief" aria-label="Start an email">
@@ -2480,7 +2489,7 @@ L.addEventListener('input',upd);L.addEventListener('change',upd);upd();
 L.querySelector('.lt-copy').addEventListener('click',function(){var c=this;try{navigator.clipboard.writeText(txt()).then(function(){c.textContent='copied ✓';setTimeout(function(){c.textContent='copy note'},1500)})}catch(e){}});
 })();</script>
 <script>(function(){var cv=document.querySelector('.jyc');if(!cv||!window.__hzAttach)return;var h=window.__hzAttach(cv);
-var STOPS=[{"lon": -0.4, "lat": 0.35, "place": "tennessee", "txt": "My grandpa still calls me moonbaby. “Moon” was one of my first words. I’d point up at it on visits to his house in Tennessee, and I never really stopped looking.", "pics": ["media/journey/moon.jpg"]}, {"lon": 2.3, "lat": -0.3, "place": "home, austin", "txt": "In a city this big, I feel lucky to call Austin my birthplace. It’ll always hold a special place in my heart, and one of the most special things about it is how many people move here from all over the world, with different cultures, backgrounds and histories. It’s a web of connections, and the older I get, the more I love it for that.", "pics": ["media/journey/austin.jpg"], "alts": ["Downtown Austin skyline at dusk"]}, {"lon": 4.1, "lat": -0.15, "place": "the ranch", "txt": "Horses helped me through a time when I was struggling with anxiety. I’ll always have a soft spot for them.", "pics": ["media/journey/ranch.jpg"], "alts": ["Rider on a bay horse in a covered arena"]}, {"lon": 5.0, "lat": 0.2, "place": "the redwoods", "txt": "Standing next to something this old puts every deadline in perspective. I had to hug one.", "pics": ["media/journey/redwoods.jpg"], "alts": ["Autumn with her arms spread against the trunk of a giant redwood"]}, {"place": "the coffee shop", "lon": 5.9, "lat": -0.3, "txt": "Fun fact: I’m a coffee lover at heart. I wish I liked matcha, but I’m still working on acquiring a taste for it.", "pics": ["media/journey/coffee.jpg"]}];
+var STOPS=[{"lon": -0.4, "lat": 0.35, "place": "tennessee", "txt": "My grandpa still calls me moonbaby. “Moon” was one of my first words, and I’d point up at it on visits to his house in Tennessee. I never really stopped looking.", "pics": ["media/journey/moon.jpg"]}, {"lon": 2.3, "lat": -0.3, "place": "home, austin", "txt": "I feel lucky to call Austin my birthplace. People move here from all over the world, and that web of cultures and connections is what I love most about it.", "pics": ["media/journey/austin.jpg"], "alts": ["Downtown Austin skyline at dusk"]}, {"lon": 4.1, "lat": -0.15, "place": "the ranch", "txt": "Horses helped me through a time when I was struggling with anxiety. Being around them taught me to slow down, and I’ll always have a soft spot for them.", "pics": ["media/journey/ranch.jpg"], "alts": ["Rider on a bay horse in a covered arena"]}, {"lon": 5.0, "lat": 0.2, "place": "the redwoods", "txt": "Standing next to something that’s been growing for centuries puts every deadline in perspective. They made me feel tiny in the best way, so I had to hug one.", "pics": ["media/journey/redwoods.jpg"], "alts": ["Autumn with her arms spread against the trunk of a giant redwood"]}, {"place": "the coffee shop", "lon": 5.9, "lat": -0.3, "txt": "Fun fact: I’m a coffee lover at heart. I wish I liked matcha, but I’m still working on acquiring a taste for it. For now, coffee wins every time.", "pics": ["media/journey/coffee.jpg"]}];
 var mm=cv.parentNode;STOPS.forEach(function(st,i){var b=document.createElement('button');b.type='button';b.className='jy-star';b.setAttribute('aria-label',st.place);mm.appendChild(b);});var btn=[].slice.call(document.querySelectorAll('.jy-star')),card=document.querySelector('.jy-card'),pl=card.querySelector('.jy-place'),tx=card.querySelector('.jy-txt'),cur=0;
 function show(i){if(i===cur)return;cur=i;card.classList.add('swap');setTimeout(function(){pl.textContent=STOPS[i].place;tx.textContent=STOPS[i].txt;pics(i);card.classList.remove('swap');},250);btn.forEach(function(b,k){b.classList.toggle('on',k===i)});ctr();}
 var NN=document.querySelector('.jy-n');function pad(n){return (n<10?'0':'')+n}function ctr(){if(NN)NN.textContent=pad(cur+1)+' / '+pad(STOPS.length);}ctr();
