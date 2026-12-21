@@ -1520,15 +1520,6 @@ body{transition:background-color .5s ease, color .5s ease}
 /* handle back in script, rest of the caption mono */
 :root[data-capf] .card .who{font-family:var(--script);font-weight:400;font-size:max(15px,1.18em);letter-spacing:0;line-height:1.1}
 :root[data-capf] .card .who .av{font-family:var(--display);font-size:.8em}
-/* phone: photo tucked against the moon, place + story beside/below it */
-@media (max-width:600px){
- .jy-moon{height:min(78vw,330px)!important;margin:10px -16px 0!important}
- .jy-card,.jy-card.has-pics{position:relative;z-index:4;grid-template-columns:112px minmax(0,1fr)!important;column-gap:20px;row-gap:16px;margin-top:-64px;align-items:end}
- .jy-card.has-pics .jy-pics{transform:rotate(-4deg);transform-origin:50% 100%;margin-left:10px!important;width:calc(100% - 6px)!important}
- .jy-card:not(.has-pics){margin-top:8px}
- .jy-place{padding-bottom:6px;font-size:28px!important}
- .jy-nav{margin-top:20px}
-}
 
 .fnote .fhi{font-style:italic;color:var(--blue-d)}
 
@@ -1563,6 +1554,32 @@ body{transition:background-color .5s ease, color .5s ease}
 /* quieter subtitle */
 .jy-sub{font-size:14px!important;letter-spacing:.01em;line-height:1.5}
 .jy-tap{opacity:.55}
+
+/* phone: one left edge for everything; the moon is the only centered element */
+@media (max-width:600px){
+ .mjourney h3,.jy-sub{text-align:left}
+ .jy-moon{height:min(80vw,330px)!important;margin:20px -16px 8px!important}
+ .jy-card,.jy-card.has-pics{margin-top:12px;grid-template-columns:88px minmax(0,1fr)!important;column-gap:16px;row-gap:14px;align-items:center}
+ .jy-card.has-pics .jy-pics{transform:none;margin:0!important;width:100%!important}
+ .jy-place{align-self:center;margin:0!important;padding:0!important;font-size:26px!important;line-height:1.1}
+ .jy-nav{justify-content:flex-start;margin-top:22px}
+}
+/* reel filters on phone: fit without scrolling, arrows only as a fallback, outside the pill */
+@media (max-width:430px){
+ .rv-feed .ftabs2 .cnt{display:none}
+ .rv-feed .ftabs2 .ftab{padding-left:11px!important;padding-right:11px!important;font-size:12px}
+}
+.ftwrap .ftabs2,.ftwrap.can-l .ftabs2,.ftwrap.can-r .ftabs2,.ftwrap.can-l.can-r .ftabs2{-webkit-mask-image:none!important;mask-image:none!important}
+.ftwrap{display:flex;align-items:center;gap:6px}
+.ftar{position:static;translate:none;flex:none;box-shadow:none;width:28px;height:28px;display:grid;visibility:hidden}
+.ftwrap.can-l .ftar.l,.ftwrap.can-r .ftar.r{visibility:visible}
+.ftwrap:not(.can-l):not(.can-r) .ftar{display:none}
+.ftar.l{order:-1}
+
+.ftwrap{width:100%;justify-content:center;justify-self:stretch!important}
+.ftwrap .ftabs2{min-width:0;flex:0 1 auto;margin-bottom:0!important}
+.rv-feed .ftwrap{margin-bottom:18px}
+@media (max-width:430px){.rv-feed .ftabs2{padding:4px!important;gap:0!important}.rv-feed .ftabs2 .ftab{padding-left:8px!important;padding-right:8px!important;font-size:11px!important;letter-spacing:-.01em}}
 </style>
 </head>
 <body>
