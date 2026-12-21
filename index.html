@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-pal="daylight" data-rl="pill-trio" data-hi="find" data-ft="craters" data-mtop="photo" data-wk="pair" data-cloud="billow" data-bk="label" data-wind="breeze" data-cta="corner" data-wy="note" data-capf="mono" data-jst="beacon" data-ab="combined" data-svc="ticket" data-about="none">
+<html lang="en" data-pal="daylight" data-rl="pill-trio" data-hi="find" data-ft="craters" data-mtop="photo" data-wk="pair" data-cloud="billow" data-bk="label" data-wind="breeze" data-cta="corner" data-wy="note" data-capf="mono" data-jst="beacon" data-jph="card" data-ab="combined" data-svc="ticket" data-about="none">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1606,6 +1606,37 @@ body{transition:background-color .5s ease, color .5s ease}
 }
 
 @media (max-width:600px){.jy-card.swap{opacity:1}.jy-card .jy-pics,.jy-card .jy-place,.jy-card .jy-txt{transition:opacity .3s}.jy-card.swap .jy-pics,.jy-card.swap .jy-place,.jy-card.swap .jy-txt{opacity:0}}
+
+/* ===== phone layout options for the moon facts (draft panel: data-jph) ===== */
+@media (max-width:600px){
+ /* sheet: the card rides up over the bottom of the moon, frosted */
+ :root[data-jph=sheet] .jy-card{margin-top:-84px!important;background:color-mix(in srgb,var(--base) 92%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);position:relative;z-index:5;box-shadow:0 18px 40px -24px rgba(57,48,40,.45);border-color:color-mix(in srgb,var(--line) 70%,transparent)!important}
+ :root[data-jph=sheet] .jy-moon{margin-bottom:0!important}
+ /* centered: one centered column, polaroid as the hero */
+ :root[data-jph=center] .mjourney h3,:root[data-jph=center] .jy-sub{text-align:center}
+ :root[data-jph=center] .jy-card,:root[data-jph=center] .jy-card.has-pics{display:grid;grid-template-columns:1fr!important;grid-template-rows:none;background:none!important;border:0!important;padding:0!important;justify-items:center;text-align:center;row-gap:14px}
+ :root[data-jph=center] .jy-card .jy-pics,:root[data-jph=center] .jy-card.has-pics .jy-pics{grid-row:auto;grid-column:1;width:min(50vw,196px)!important;margin:4px 0 8px!important}
+ :root[data-jph=center] .jy-place{grid-row:auto;grid-column:1;padding:0!important;font-size:28px!important}
+ :root[data-jph=center] .jy-txt{grid-row:auto;grid-column:1;max-width:32ch}
+ :root[data-jph=center] .jy-card .jy-nav{grid-row:auto;grid-column:1;justify-content:center!important;align-self:center;margin-top:6px!important;order:9}
+ /* swipe: all five facts as cards you swipe through */
+ :root[data-jph=swipe] .jy-card{display:none!important}
+}
+.jy-swipe{display:none}
+@media (max-width:600px){
+ :root[data-jph=swipe] .jy-swipe{display:block;order:4;margin:14px -16px 0}
+ .jsw-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:4px 16px 8px;scrollbar-width:none}
+ .jsw-track::-webkit-scrollbar{display:none}
+ .jsw-s{flex:0 0 84%;scroll-snap-align:start;margin:0;padding:14px;border-radius:20px;background:var(--surf);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+ .jsw-ph{background:#FBF7EE;padding:8px 8px 26px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 24px -18px rgba(57,48,40,.5);rotate:-1.5deg;align-self:flex-start;width:78%}
+ .jsw-s:nth-child(even) .jsw-ph{rotate:1.5deg}
+ .jsw-ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:sepia(.12) saturate(.9)}
+ .jsw-s b{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.1}
+ .jsw-s span{font-size:15px;line-height:1.5;color:var(--ink)}
+ .jsw-dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+ .jsw-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .3s,width .3s}
+ .jsw-dots i.on{background:var(--ink);width:16px;border-radius:3px}
+}
 </style>
 </head>
 <body>
@@ -2665,7 +2696,7 @@ function show(i){if(i===cur)return;cur=i;card.classList.add('swap');setTimeout(f
 var NN=document.querySelector('.jy-n');function pad(n){return (n<10?'0':'')+n}function ctr(){if(NN)NN.textContent=pad(cur+1)+' / '+pad(STOPS.length);}ctr();
 var pv=document.querySelector('.jy-prev'),nx=document.querySelector('.jy-next');if(pv)pv.addEventListener('click',function(){show((cur-1+STOPS.length)%STOPS.length)});if(nx)nx.addEventListener('click',function(){show((cur+1)%STOPS.length)});
 btn.forEach(function(b,i){b.addEventListener('mouseenter',function(){show(i)});b.addEventListener('focus',function(){show(i)});b.addEventListener('click',function(){show(i)});});
-btn[0].classList.add('on');
+btn[0].classList.add('on');window.__JY={S:STOPS,btn:btn};
 function pics(i){var w=card.querySelector('.jy-pics'),P=STOPS[i].pics||[];w.innerHTML='';card.classList.toggle('has-pics',!!P.length);w.classList.toggle('multi',P.length>1);w.onclick=P.length>1?function(){var k=w.children;[].forEach.call(k,function(f){f.style.setProperty('--n',(+f.style.getPropertyValue('--n')+1)%k.length)})}:null;P.forEach(function(src,n){var f=document.createElement('span');f.className='jp';f.style.setProperty('--n',n);f.style.setProperty('--r',[-5,4,-2,6][n%4]+'deg');f.innerHTML='<img src="'+src+'" alt="'+((STOPS[i].alts||[])[n]||'')+'" loading="lazy">';w.appendChild(f);});}pics(0);
 h.onDisc=function(rot,hz){var r=cv.getBoundingClientRect();
   STOPS.forEach(function(st,i){var a=st.lon-rot,cl=Math.cos(st.lat),nx=Math.sin(a)*cl,nz=Math.cos(a)*cl,ny=-Math.sin(st.lat);var b=btn[i];
@@ -2747,5 +2778,16 @@ t.addEventListener('click',function(e){var b=e.target.closest('.ftab');if(b&&b.s
 <script>(function(){var nav=document.querySelector('.jy-nav'),card=document.querySelector('.jy-card');if(!nav||!card)return;var home=nav.parentNode,next=nav.nextSibling,cap=card.querySelector('figcaption'),mq=matchMedia('(max-width:600px)');
 function place(){if(mq.matches){if(nav.parentNode!==cap)cap.appendChild(nav);}else if(nav.parentNode!==home)home.insertBefore(nav,next);}
 place();mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);})();</script>
+<script>(function(){var J=window.__JY,mj=document.querySelector('.mjourney');if(!J||!mj)return;var root=document.documentElement,wrap=null,tr,dots,cur=0,lock=0;
+function build(){if(wrap)return;wrap=document.createElement('div');wrap.className='jy-swipe';tr=document.createElement('div');tr.className='jsw-track';dots=document.createElement('div');dots.className='jsw-dots';
+ J.S.forEach(function(st,i){var f=document.createElement('figure');f.className='jsw-s';var p=(st.pics||[])[0];f.innerHTML=(p?'<div class="jsw-ph"><img src="'+p+'" alt="'+((st.alts||[])[0]||'')+'" loading="lazy"></div>':'')+'<b>'+st.place+'</b><span>'+st.txt+'</span>';tr.appendChild(f);dots.appendChild(document.createElement('i'));});
+ wrap.appendChild(tr);wrap.appendChild(dots);mj.appendChild(wrap);
+ tr.addEventListener('scroll',function(){if(lock)return;var w=tr.children[0].offsetWidth+12,i=Math.round(tr.scrollLeft/w);i=Math.max(0,Math.min(J.S.length-1,i));if(i!==cur){cur=i;mark();J.btn[i].click();}},{passive:true});
+ mark();}
+function mark(){[].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===cur)});}
+function go(i){if(!wrap||i===cur)return;cur=i;mark();lock=1;tr.scrollTo({left:tr.children[i].offsetLeft-16,behavior:'smooth'});setTimeout(function(){lock=0},600);}
+new MutationObserver(function(){var i=J.btn.findIndex(function(b){return b.classList.contains('on')});if(i>=0)go(i);}).observe(mj,{subtree:true,attributes:true,attributeFilter:['class']});
+function chk(){if(root.getAttribute('data-jph')==='swipe')build();}
+chk();new MutationObserver(chk).observe(root,{attributes:true,attributeFilter:['data-jph']});})();</script>
 </body>
 </html>
