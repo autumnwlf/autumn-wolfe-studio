@@ -1555,6 +1555,14 @@ body{transition:background-color .5s ease, color .5s ease}
 .ftwrap.can-r .ftabs2{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent calc(100% - 14px));mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent calc(100% - 14px))}
 .ftwrap.can-l .ftabs2{-webkit-mask-image:linear-gradient(90deg,transparent 14px,#000 56px);mask-image:linear-gradient(90deg,transparent 14px,#000 56px)}
 .ftwrap.can-l.can-r .ftabs2{-webkit-mask-image:linear-gradient(90deg,transparent 14px,#000 56px,#000 calc(100% - 56px),transparent calc(100% - 14px));mask-image:linear-gradient(90deg,transparent 14px,#000 56px,#000 calc(100% - 56px),transparent calc(100% - 14px))}
+
+/* stars: dark keeps the original glow, only the soft ring pulse stays */
+:root[data-theme=dark][data-jst=beacon] .jy-star::before{inset:11px;background:#FFF6DA;box-shadow:0 0 0 2px rgba(214,185,129,.35),0 0 14px 4px rgba(214,185,129,.55);animation:none}
+:root[data-theme=dark][data-jst=beacon] .jy-star.on::before{background:#fff;box-shadow:0 0 0 3px rgba(214,185,129,.55),0 0 22px 8px rgba(214,185,129,.7)}
+:root[data-theme=dark][data-jst=beacon] .jy-star::after{border-color:rgba(214,185,129,.5)}
+/* quieter subtitle */
+.jy-sub{font-size:14px!important;letter-spacing:.01em;line-height:1.5}
+.jy-tap{opacity:.55}
 </style>
 </head>
 <body>

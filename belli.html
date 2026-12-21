@@ -317,6 +317,9 @@ body{font-size:17px;line-height:1.6}
 }
 
 @media (max-width:600px){.sec-h{flex-wrap:wrap;gap:6px 14px}.sec-h .idx{white-space:nowrap;margin-left:auto}}
+
+.fl-s{padding:0 8px}
+.fl-s span,.range figcaption{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -526,5 +529,9 @@ body{font-size:17px;line-height:1.6}
 </script>
 <script src="lenis.min.js"></script>
 <script>(function(){if(typeof Lenis==='undefined'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var l=new Lenis({lerp:.09,smoothWheel:true});window.__lenis=l;function r(t){l.raf(t);requestAnimationFrame(r)}requestAnimationFrame(r);})();</script>
+<script>(function(){var S=[].slice.call(document.querySelectorAll('.fl-s span,.range figcaption'));
+function fit(){S.forEach(function(sp){sp.style.letterSpacing='';sp.style.fontSize='';var box=sp.parentNode.clientWidth-16,cs=getComputedStyle(sp),fs=parseFloat(cs.fontSize),ls=parseFloat(cs.letterSpacing)||0,n=0;
+ while(sp.offsetWidth>box&&n++<40){if(ls>fs*.1){ls-=fs*.01;sp.style.letterSpacing=ls+'px';}else{fs-=.25;sp.style.fontSize=fs+'px';}}});}
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);})();</script>
 </body>
 </html>
