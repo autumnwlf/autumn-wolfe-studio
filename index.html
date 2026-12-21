@@ -1529,6 +1529,8 @@ body{transition:background-color .5s ease, color .5s ease}
  .jy-place{padding-bottom:6px;font-size:28px!important}
  .jy-nav{margin-top:20px}
 }
+
+.fnote .fhi{font-style:italic;color:var(--blue-d)}
 </style>
 </head>
 <body>
@@ -1779,7 +1781,7 @@ body{transition:background-color .5s ease, color .5s ease}
   <footer id="contact">
     <div class="fcol">
       <span class="idx">[06] contact</span>
-      <p class="fnote">If you’ve scrolled this far, you might as well say hi.</p>
+      <p class="fnote">If you’ve scrolled this far, you might as well <em class="fhi">say hi.</em></p>
       <div class="email"><code id="em">wolfeautumn735@gmail.com</code><button class="btn" type="button" id="copyBtn">copy</button></div>
       <div class="socials"><a href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener">tiktok</a><a href="https://www.instagram.com/autumn.wlf" target="_blank" rel="noopener">instagram</a><a href="https://www.pinterest.com/autumnwlf" target="_blank" rel="noopener">pinterest</a><a href="https://linktr.ee/autumn.wolfe" target="_blank" rel="noopener">linktree</a></div>
       <div class="hi-side hi-brief" aria-label="Start an email">
@@ -2360,10 +2362,6 @@ function rnd(n){var x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);}
 var CR=[];for(var c=0;c<34;c++){CR.push([rnd(c+1)*6.283,(rnd(c+7)-.5)*.9,.045+Math.pow(rnd(c+13),1.8)*.15]);}
 function craterA(lon,lat){var a=0;for(var k=0;k<CR.length;k++){var c=CR[k];var dl=Math.abs(((lon-c[0]+9.42)%6.283)-3.1416);var dx=dl*Math.cos(lat),dy=lat-c[1];var d=Math.sqrt(dx*dx+dy*dy)/c[2];
   if(d<1.3){if(d>.8){var sh=(dx*.6-dy*.8)>0?1.5:.8;a+=sh*(1-Math.abs(d-1.02)/.26);}else a-=.7*(1-d*.6);}}return a;}
-/* crater lookup for the disc moons: rims dense, floors left open */
-var CRD=CR.concat([[0.6,.35,.32],[2.2,-.25,.26],[3.4,.15,.36],[4.6,-.4,.22],[5.5,.3,.28],[1.4,-.05,.2],[4.0,.5,.18]]),CMW=360,CMH=180,CM=null;
-function craterD(u,v){if(!CM){CM=new Float32Array(CMW*CMH);for(var y=0;y<CMH;y++)for(var x=0;x<CMW;x++){var lon=x/CMW*6.283,lat=(.5-y/CMH)*3.1416,a=0;for(var k=0;k<CRD.length;k++){var c=CRD[k];var dl=Math.abs(((lon-c[0]+9.42)%6.283)-3.1416),dx=dl*Math.cos(lat),dy=lat-c[1],d=Math.sqrt(dx*dx+dy*dy)/c[2];if(d<1.25){if(d>.82){var sh=(dx*.6-dy*.8)>0?1.3:.75;a+=sh*(1-Math.abs(d-1.0)/.25);}else a-=.85*(1-d*.5);}}CM[y*CMW+x]=a;}}
-  u=((u%1)+1)%1;v=Math.min(.999,Math.max(0,v));return CM[(v*CMH|0)*CMW+(u*CMW|0)];}
 /* surface: world-space crater field */
 function surfLow(X,Z){var gx=Math.floor(X/1.5),gz=Math.floor(Z/1.5),a=0;
   for(var i=-1;i<=1;i++)for(var j=-1;j<=1;j++){var cx=gx+i,cz=gz+j,h=rnd(cx*31.7+cz*17.3);if(h<.25)continue;
@@ -2398,7 +2396,7 @@ function Hz(cv){this.cv=cv;this.ctx=cv.getContext('2d');this.run=false;this.mx=-
 Hz.prototype.mode=function(){return this.cv.dataset.mode||document.documentElement.getAttribute('data-ft')||'craters';};
 Hz.prototype.build=function(){var cv=this.cv,d=Math.min(2,devicePixelRatio||1);this.d=d;this.W=cv.clientWidth;this.H=cv.clientHeight;cv.width=this.W*d;cv.height=this.H*d;
   var W=this.W,H=this.H,m=this.mode();this.m=m;var G=[];
-  var dens=m==='clouds'?6:m==='surface'?12:m==='disc'?8:7;var n=Math.round(W*H/dens);
+  var dens=m==='clouds'?6:m==='surface'?12:m==='disc'?4.5:7;var n=Math.round(W*H/dens);
   if(m==='craters'){this.R=Math.max(W*.95,760);this.cx=W*.5;this.cy=H*.3+this.R;}
   if(m==='disc'){this.R=Math.min(H*.42,W*.42);this.cx=W<600?W*.5:Math.min(W*.6,W-this.R-12);this.cy=H*.5;}
   if(m==='disc'||m==='craters'){var hp=cv.parentNode,gl=hp.querySelector(':scope>.hzg');if(!gl){gl=document.createElement('div');gl.className='mglow hzg'+(m==='disc'?' hzg-d':' hzg-c');gl.setAttribute('aria-hidden','true');gl.innerHTML='<div class="spin"><i></i><i></i><i></i><i></i></div>';hp.insertBefore(gl,cv);}var rr=this.R*(m==='disc'?1.5:1.04);gl.style.left=(cv.offsetLeft+this.cx-rr)+'px';gl.style.top=(cv.offsetTop+this.cy-rr)+'px';gl.style.width=gl.style.height=(2*rr)+'px';}
@@ -2446,7 +2444,7 @@ Hz.prototype.cloudGrid=function(T){var st=document.documentElement.getAttribute(
   for(j=0;j<gh;j++)for(i=0;i<gw;i++){var k=j*gw+i,d=D[k];if(d<=0){A[k]=-1;continue;}var ab=D[Math.max(0,j-up)*gw+i],v=Math.min(1,d*1.6),rim=Math.max(0,Math.min(1,(d-ab)*4));
     A[k]=st==='fog'?Math.pow(Math.min(1,d*1.2),1.4)*.85:st==='wisp'?Math.pow(v,.8)*.95:Math.min(1,rim*1.05+Math.max(0,.3-v*.25)*v*1.2+(v>.55?.12:0));}
   this.cst=st;};
-Hz.prototype.frame=function(t){var self=this,ctx=this.ctx,W=this.W,H=this.H,m=this.m,dt=Math.min(50,t-(this.last||t)||16);this.last=t;this.t+=RM?0:dt;
+Hz.prototype.frame=function(t){var self=this,ctx=this.ctx,W=this.W,H=this.H,m=this.m,dt=Math.min(50,t-(this.last||t)||16);this.last=t;this.t+=RM?0:dt;var rD=-.31+.11*Math.sin(this.t*.00011),tD=.04*Math.sin(this.t*.00008+1.3);
   var T=this.t,dark=document.documentElement.getAttribute('data-theme')==='dark';var ink=dark?'243,237,227':'57,48,40',gold=dark?'212,185,129':'176,140,80';
   ctx.setTransform(this.d,0,0,this.d,0,0);ctx.clearRect(0,0,W,H);var B=[[],[],[],[],[]],GB=[];this.br*=.96;
   if(this.S){for(var si2=0;si2<this.S.length;si2++){var st=this.S[si2],tw=.35+.65*Math.abs(Math.sin(T*.0009+st.ph));ctx.fillStyle='rgba('+ink+','+(tw*(dark?.45:.2))+')';ctx.fillRect(st.x,st.y,st.r*.8,st.r*.8);}
@@ -2460,7 +2458,7 @@ Hz.prototype.frame=function(t){var self=this,ctx=this.ctx,W=this.W,H=this.H,m=th
       if(mt==='photo'){var lit=Math.max(0,p.nx*.42-p.ny*.55+p.nz*.72);a=dark?(Math.pow(b,1.15)*1.35*(.25+.75*lit)-.05)+(e-.22)*.55:(.95-b*.95)*.8+(1-lit)*.35+(e-.22)*.75;if(!dark&&a<.32)a*=.6;a=a*(.35+.65*p.nz)+(p.rim?.5:0);}
       else if(mt==='hero'){a=(dark?(b*.9-.32):(.8-b*.9))+(e-.25)*(dark?.7:.8);a=a*(.25+.75*p.nz)+(p.rim?.45:0);}
       else{a=(dark?(b*1.15-.32):(.92-b*1.0))+(e-.2)*(dark?.9:1.1);a=a*(.3+.7*p.nz)+(p.rim?.6:0);}}
-    else if(m==='disc'){var lonD=Math.atan2(p.nx,p.nz)+rot*6.28*2.2,latD=Math.asin(Math.max(-1,Math.min(1,-p.ny)));var bD=tex(lonD/6.283+.5,.5-latD/3.1416),eD=edg(lonD/6.283+.5,.5-latD/3.1416);var lit=Math.max(0,p.nx*.42-p.ny*.55+p.nz*.72);a=dark?(Math.pow(bD,1.15)*1.35*(.25+.75*lit)-.05)+(eD-.22)*.8:(.95-bD*.95)*.8+(1-lit)*.3+(eD-.22)*1.2;var cD=craterD(lonD/6.283+.5,.5-latD/3.1416);a+=Math.max(-1,Math.min(1,cD))*(dark?.38:.5);if(!dark){a=.45+(a-.45)*1.6;if(a<.28)a*=.35;}else a=.3+(a-.3)*1.4;a=a*(.35+.65*p.nz)+(p.rim?.5:0);}
+    else if(m==='disc'){var lonD=Math.atan2(p.nx,p.nz)+rD,latD=Math.asin(Math.max(-1,Math.min(1,-p.ny)))+tD;var uD=lonD/6.283+.5,vD=.5-latD/3.1416,bD=tex(uD,vD),eD=edg(uD,vD);var lit=Math.max(0,p.nx*.42-p.ny*.55+p.nz*.72);var sm=Math.min(1,Math.max(0,(bD-.2)/.42));sm=sm*sm*(3-2*sm);a=dark?(sm*.95+.05)*(.3+.7*lit)+(eD-.12)*.75:(1-sm)*.9+.04+(eD-.12)*.85+(1-lit)*.1;a=a*(.35+.65*p.nz)+(p.rim?.5:0);}
     else if(m==='surface'){var Z=p.Z+T*.0009,ms=document.documentElement.getAttribute('data-moon')||'craters';
       if(ms==='lowsun'){var e1=fbm(p.X*.35,Z*.35,3),e2=fbm(p.X*.35+.06,Z*.35,3),sl=(e2-e1)*14;a=.04+Math.max(0,sl)*.9+Math.max(0,surfLow(p.X,Z));a*=(.3+.7*p.nz);if(p.Z>11)a*=.3;}
       else if(ms==='dunes'){var h1=fbm(p.X*.22,Z*.5,4),h2=fbm(p.X*.22+.05,Z*.5-.03,4),sl2=(h2-h1)*34;a=.06+Math.max(0,sl2)*.95+Math.pow(h1,2)*.35+surfA(p.X,Z)*.3;a*=(.35+.65*p.nz);if(p.Z>11)a*=.3;}
@@ -2474,7 +2472,7 @@ Hz.prototype.frame=function(t){var self=this,ctx=this.ctx,W=this.W,H=this.H,m=th
     var X=p.x+p.ox+(RM?0:Math.sin(T*.0006+p.ph)*.5),Y=p.y+p.oy;
     if(p.g)GB.push(X,Y);else B[Math.min(4,Math.max(0,(a*5)|0))].push(X,Y);}
   var sz=dark?1.3:1.5;
-  var WM=((m==='craters'||m==='disc')&&!dark)?['170,134,78','146,108,62','120,86,52','96,68,42','74,52,34']:null;
+  var WM=((m==='craters'||m==='disc')&&!dark)?['150,159,167','124,134,144','102,112,124','84,94,106','66,75,88']:null;
   for(var q=0;q<5;q++){var Ls=B[q];if(!Ls.length)continue;ctx.fillStyle='rgba('+(WM?WM[q]:ink)+','+((dark?.18:.28)+q*(dark?.16:.17))+')';ctx.beginPath();for(var i2=0;i2<Ls.length;i2+=2)ctx.rect(Ls[i2],Ls[i2+1],sz,sz);ctx.fill();}
   if(m==='craters'&&mt==='hero'&&this.NW){var ca2=.95,cs2=Math.cos(ca2),sn2=Math.sin(ca2),SP=[],R5=this.R,cx5=this.cx,cy5=this.cy,off=rot*6.28+.5;
     for(var n5=0;n5<this.NW.length;n5++){var nd=this.NW[n5],aa=nd[0]-off,cl=Math.cos(nd[1]),nx5=cl*Math.sin(aa),nz25=cl*Math.cos(aa),ny25=-Math.sin(nd[1]),ny5=ny25*cs2-nz25*sn2,nz5=ny25*sn2+nz25*cs2;SP.push(nz5>.05?[cx5+nx5*R5,cy5+ny5*R5,nz5]:null);}
@@ -2482,12 +2480,12 @@ Hz.prototype.frame=function(t){var self=this,ctx=this.ctx,W=this.W,H=this.H,m=th
     for(var l5=0;l5<this.LK.length;l5++){var A5=SP[this.LK[l5][0]],B5=SP[this.LK[l5][1]];if(!A5||!B5)continue;ctx.moveTo(A5[0],A5[1]);ctx.lineTo(B5[0],B5[1]);}ctx.stroke();
     for(n5=0;n5<SP.length;n5++){var s5=SP[n5];if(!s5)continue;if(this.NW[n5][2]){var g5=ctx.createRadialGradient(s5[0],s5[1],0,s5[0],s5[1],7);g5.addColorStop(0,'rgba('+gold+','+(.55*s5[2])+')');g5.addColorStop(1,'rgba('+gold+',0)');ctx.fillStyle=g5;ctx.fillRect(s5[0]-7,s5[1]-7,14,14);}ctx.fillStyle='rgba('+ink+','+((dark?.75:.55)*s5[2])+')';ctx.fillRect(s5[0]-.8,s5[1]-.8,1.6,1.6);}
     var hg=ctx.createRadialGradient(cx5,cy5,R5*.94,cx5,cy5,R5*1.08);hg.addColorStop(0,'rgba('+gold+',0)');hg.addColorStop(.42,'rgba('+gold+','+(dark?.14:.1)+')');hg.addColorStop(1,'rgba('+gold+',0)');ctx.fillStyle=hg;ctx.fillRect(0,0,this.W,this.H);}
-  if((m==='craters'||m==='disc')&&this.NW){var caS=m==='craters'?.95:0,csS=Math.cos(caS),snS=Math.sin(caS),RS=this.R,cxS=this.cx,cyS=this.cy,offS=m==='craters'?rot*6.28+.5:rot*6.28*2.2,br=.5+.5*Math.sin(T*.0007);
+  if((m==='craters'||m==='disc')&&this.NW){var caS=m==='craters'?.95:0,csS=Math.cos(caS),snS=Math.sin(caS),RS=this.R,cxS=this.cx,cyS=this.cy,offS=m==='craters'?rot*6.28+.5:rD,br=.5+.5*Math.sin(T*.0007);
     for(var nS=0;nS<this.NW.length;nS++){var ndS=this.NW[nS];if(!ndS[2])continue;var aS=ndS[0]-offS,clS=Math.cos(ndS[1]),nxS=clS*Math.sin(aS),nzS0=clS*Math.cos(aS),nyS0=-Math.sin(ndS[1]),nyS=nyS0*csS-nzS0*snS,nzS=nyS0*snS+nzS0*csS;if(nzS<.1)continue;
       var xS=cxS+nxS*RS,yS=cyS+nyS*RS;if(xS<-10||xS>W+10||yS<-10||yS>H+10)continue;var tw=.55+.45*Math.sin(T*.0012+nS);var gS=ctx.createRadialGradient(xS,yS,0,xS,yS,6);gS.addColorStop(0,'rgba('+gold+','+(.42*nzS*tw)+')');gS.addColorStop(1,'rgba('+gold+',0)');ctx.fillStyle=gS;ctx.fillRect(xS-6,yS-6,12,12);}
     var hS=ctx.createRadialGradient(cxS,cyS,RS*.96,cxS,cyS,RS*(1.07+.015*br));hS.addColorStop(0,'rgba('+gold+',0)');hS.addColorStop(.4,'rgba('+gold+','+((dark?.1:.075)*(.8+.2*br))+')');hS.addColorStop(1,'rgba('+gold+',0)');ctx.fillStyle=hS;ctx.fillRect(0,0,W,H);}
   ctx.fillStyle='rgba('+gold+',.9)';ctx.beginPath();for(var i3=0;i3<GB.length;i3+=2)ctx.rect(GB[i3],GB[i3+1],1.6,1.6);ctx.fill();
-  if(m==='disc'&&this.onDisc)this.onDisc(rot*6.28*2.2,this);
+  if(m==='disc'&&this.onDisc)this.onDisc(rD,this);
   if(this.run&&!RM)requestAnimationFrame(this.frame.bind(this));};
 Hz.prototype.start=function(){if(this.run)return;this.run=true;this.last=0;requestAnimationFrame(this.frame.bind(this));if(RM){this.run=false;}};
 var all=[];
@@ -2586,7 +2584,7 @@ L.addEventListener('input',upd);L.addEventListener('change',upd);upd();
 L.querySelector('.lt-copy').addEventListener('click',function(){var c=this;try{navigator.clipboard.writeText(txt()).then(function(){c.textContent='copied ✓';setTimeout(function(){c.textContent='copy note'},1500)})}catch(e){}});
 })();</script>
 <script>(function(){var cv=document.querySelector('.jyc');if(!cv||!window.__hzAttach)return;var h=window.__hzAttach(cv);
-var STOPS=[{"lon": -0.4, "lat": 0.35, "place": "tennessee", "txt": "My grandpa still calls me moonbaby. “Moon” was one of my first words, and I’d point up at it on visits to his house in Tennessee. I never really stopped looking.", "pics": ["media/journey/moon.jpg"]}, {"lon": 2.3, "lat": -0.3, "place": "home, austin", "txt": "I feel lucky to call Austin my birthplace. People move here from all over the world, and that web of cultures and connections is what I love most about it.", "pics": ["media/journey/austin.jpg"], "alts": ["Downtown Austin skyline at dusk"]}, {"lon": 4.1, "lat": -0.15, "place": "the ranch", "txt": "Horses helped me through a time when I was struggling with anxiety. Being around them taught me to slow down, and I’ll always have a soft spot for them.", "pics": ["media/journey/ranch.jpg"], "alts": ["Rider on a bay horse in a covered arena"]}, {"lon": 5.0, "lat": 0.2, "place": "the redwoods", "txt": "Standing next to something that’s been growing for centuries puts every deadline in perspective. I hugged one, obviously.", "pics": ["media/journey/redwoods.jpg"], "alts": ["Autumn with her arms spread against the trunk of a giant redwood"]}, {"place": "the coffee shop", "lon": 5.9, "lat": -0.3, "txt": "Fun fact: I’m a coffee lover at heart. I wish I liked matcha, but I’m still working on acquiring a taste for it. For now, coffee wins every time.", "pics": ["media/journey/coffee.jpg"]}];
+var STOPS=[{"lon": -0.78, "lat": 0.42, "place": "tennessee", "txt": "My grandpa still calls me moonbaby. “Moon” was one of my first words, and I’d point up at it on visits to his house in Tennessee. I never really stopped looking.", "pics": ["media/journey/moon.jpg"]}, {"lon": 0.12, "lat": -0.36, "place": "home, austin", "txt": "I feel lucky to call Austin my birthplace. People move here from all over the world, and that web of cultures and connections is what I love most about it.", "pics": ["media/journey/austin.jpg"], "alts": ["Downtown Austin skyline at dusk"]}, {"lon": -0.62, "lat": -0.5, "place": "the ranch", "txt": "Horses helped me through a time when I was struggling with anxiety. Being around them taught me to slow down, and I’ll always have a soft spot for them.", "pics": ["media/journey/ranch.jpg"], "alts": ["Rider on a bay horse in a covered arena"]}, {"lon": -1.02, "lat": -0.02, "place": "the redwoods", "txt": "Standing next to something that’s been growing for centuries puts every deadline in perspective. I hugged one, obviously.", "pics": ["media/journey/redwoods.jpg"], "alts": ["Autumn with her arms spread against the trunk of a giant redwood"]}, {"place": "the coffee shop", "lon": 0.3, "lat": 0.34, "txt": "Fun fact: I’m a coffee lover at heart. I wish I liked matcha, but I’m still working on acquiring a taste for it. For now, coffee wins every time.", "pics": ["media/journey/coffee.jpg"]}];
 var mm=cv.parentNode;STOPS.forEach(function(st,i){var b=document.createElement('button');b.type='button';b.className='jy-star';b.setAttribute('aria-label',st.place);mm.appendChild(b);});var btn=[].slice.call(document.querySelectorAll('.jy-star')),card=document.querySelector('.jy-card'),pl=card.querySelector('.jy-place'),tx=card.querySelector('.jy-txt'),cur=0;
 function show(i){if(i===cur)return;cur=i;card.classList.add('swap');setTimeout(function(){pl.textContent=STOPS[i].place;tx.textContent=STOPS[i].txt;pics(i);card.classList.remove('swap');},250);btn.forEach(function(b,k){b.classList.toggle('on',k===i)});ctr();}
 var NN=document.querySelector('.jy-n');function pad(n){return (n<10?'0':'')+n}function ctr(){if(NN)NN.textContent=pad(cur+1)+' / '+pad(STOPS.length);}ctr();
