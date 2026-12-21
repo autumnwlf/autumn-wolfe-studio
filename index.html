@@ -1445,6 +1445,14 @@ body{transition:background-color .5s ease, color .5s ease}
 }
 .jy-card{max-width:560px;grid-template-columns:clamp(168px,14vw,196px) minmax(0,1fr);column-gap:clamp(36px,3.6vw,48px)}
 .jy-txt{max-width:34ch}
+
+/* Belli pair: never crop the 16:9 film (type stays at its designed size) */
+:root[data-wk=pair] .t-belli{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:stretch}
+@media(min-width:900px){:root[data-wk=pair] .concepts.solo .feat .th{height:auto!important}}
+:root[data-wk=pair] .t-belli .bvid{aspect-ratio:16/9!important;height:auto!important;object-fit:cover}
+:root[data-wk=pair] .t-belli .bp-scene{height:auto!important;aspect-ratio:auto}
+@media(max-width:899px){:root[data-wk=pair] .t-belli{grid-template-columns:1fr!important}:root[data-wk=pair] .t-belli .bp-scene{aspect-ratio:16/9!important}}
+@media(max-width:899px){:root[data-wk=pair] .t-belli .bp-scene{aspect-ratio:4/3!important;padding-top:6%}:root[data-wk=pair] .bps-cans img{width:21%}}
 </style>
 </head>
 <body>
@@ -1695,7 +1703,7 @@ body{transition:background-color .5s ease, color .5s ease}
   <footer id="contact">
     <div class="fcol">
       <span class="idx">[ say hi ]</span>
-      <p class="fnote">Overthinking whether to email me? Consider this your sign.</p>
+      <p class="fnote">If you’ve scrolled this far, you might as well say hi.</p>
       <div class="email"><code id="em">wolfeautumn735@gmail.com</code><button class="btn" type="button" id="copyBtn">copy</button></div>
       <div class="socials"><a href="https://www.tiktok.com/@autumn.wlf" target="_blank" rel="noopener">tiktok</a><a href="https://www.instagram.com/autumn.wlf" target="_blank" rel="noopener">instagram</a><a href="https://www.pinterest.com/autumnwlf" target="_blank" rel="noopener">pinterest</a><a href="https://linktr.ee/autumn.wolfe" target="_blank" rel="noopener">linktree</a></div>
       <div class="hi-side hi-brief" aria-label="Start an email">
