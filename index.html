@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-pal="daylight" data-rl="pill-trio" data-hi="find" data-ft="craters" data-mtop="photo" data-wk="pair" data-cloud="billow" data-bk="label" data-wind="breeze" data-cta="corner" data-wy="note" data-capf="mono" data-jst="beacon" data-jph="center" data-ab="combined" data-svc="ticket" data-about="none">
+<html lang="en" data-pal="daylight" data-rl="pill-trio" data-hi="find" data-ft="craters" data-mtop="photo" data-wk="pair" data-cloud="billow" data-bk="label" data-wind="breeze" data-cta="corner" data-wy="note" data-capf="mono" data-jst="beacon" data-jph="left-beside" data-ab="combined" data-svc="ticket" data-about="none">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1636,6 +1636,27 @@ body{transition:background-color .5s ease, color .5s ease}
  .jsw-dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
  .jsw-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .3s,width .3s}
  .jsw-dots i.on{background:var(--ink);width:16px;border-radius:3px}
+}
+
+/* ===== phone: left-aligned, photo left + story right, three spots for the place name ===== */
+@media (max-width:600px){
+ :root[data-jph^=left] .jy-card,:root[data-jph^=left] .jy-card.has-pics{display:grid;background:none!important;border:0!important;padding:0!important;margin-top:18px!important;
+   grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;grid-template-rows:auto!important;column-gap:18px;row-gap:14px;align-items:start;text-align:left}
+ :root[data-jph^=left] .jy-card .jy-pics,:root[data-jph^=left] .jy-card.has-pics .jy-pics{grid-area:pics!important;width:100%!important;margin:4px 0 0!important}
+ :root[data-jph^=left] .jy-place{grid-area:place!important;padding:0!important;margin:0!important;align-self:start!important}
+ :root[data-jph^=left] .jy-txt{grid-area:txt!important;font-size:15px;line-height:1.55;max-width:none}
+ :root[data-jph^=left] .jy-card .jy-nav{grid-area:nav!important;justify-content:flex-start!important;margin:6px 0 0!important;align-self:start}
+ /* 1 · name above the row */
+ :root[data-jph=left-above] .jy-card{grid-template-areas:"place place" "pics txt" "nav nav"}
+ :root[data-jph=left-above] .jy-place{font-size:28px!important}
+ /* 2 · name at the top of the text column */
+ :root[data-jph=left-beside] .jy-card{grid-template-areas:"pics place" "pics txt" "nav nav";grid-template-rows:auto 1fr auto!important;row-gap:8px}
+ :root[data-jph=left-beside] .jy-place{font-size:24px!important;line-height:1.1}
+ :root[data-jph=left-beside] .jy-card .jy-nav{margin-top:14px!important}
+ /* 3 · name written under the polaroid, like a caption */
+ :root[data-jph=left-caption] .jy-card{grid-template-areas:"pics txt" "place txt" "nav nav";grid-template-rows:auto 1fr auto!important;row-gap:10px}
+ :root[data-jph=left-caption] .jy-place{font-family:var(--script)!important;font-size:30px!important;line-height:1;text-align:center;justify-self:center;color:var(--ink)}
+ :root[data-jph=left-caption] .jy-card .jy-nav{margin-top:12px!important}
 }
 </style>
 </head>
