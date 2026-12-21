@@ -320,6 +320,14 @@ body{font-size:17px;line-height:1.6}
 
 .fl-s{padding:0 8px}
 .fl-s span,.range figcaption{white-space:nowrap}
+
+.range{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.range figure{min-width:0}
+.range figcaption{max-width:100%}
+@media (max-width:900px){.range{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.flavs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fl-s{min-width:0}
+@media (max-width:900px){.flavs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -522,9 +530,14 @@ body{font-size:17px;line-height:1.6}
 </script>
 <script src="lenis.min.js"></script>
 <script>(function(){if(typeof Lenis==='undefined'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var l=new Lenis({lerp:.09,smoothWheel:true});window.__lenis=l;function r(t){l.raf(t);requestAnimationFrame(r)}requestAnimationFrame(r);})();</script>
-<script>(function(){var S=[].slice.call(document.querySelectorAll('.fl-s span,.range figcaption'));
-function fit(){S.forEach(function(sp){sp.style.letterSpacing='';sp.style.fontSize='';var box=sp.parentNode.clientWidth-16,cs=getComputedStyle(sp),fs=parseFloat(cs.fontSize),ls=parseFloat(cs.letterSpacing)||0,n=0;
- while(sp.offsetWidth>box&&n++<40){if(ls>fs*.1){ls-=fs*.01;sp.style.letterSpacing=ls+'px';}else{fs-=.25;sp.style.fontSize=fs+'px';}}});}
+<script>(function(){
+/* every label in a row shares one size: shrink to fit the longest name, then apply that to all */
+function group(sel){var S=[].slice.call(document.querySelectorAll(sel));if(!S.length)return;
+ S.forEach(function(sp){sp.style.letterSpacing='';sp.style.fontSize='';});
+ var cs=getComputedStyle(S[0]),fs0=parseFloat(cs.fontSize),ls0=parseFloat(cs.letterSpacing)||0,fs=fs0,ls=ls0;
+ function over(){return S.some(function(sp){var pc=getComputedStyle(sp.parentNode),box=sp.parentNode.clientWidth-parseFloat(pc.paddingLeft)-parseFloat(pc.paddingRight)-12;return sp.offsetWidth>box;});}
+ var n=0;while(over()&&n++<60){if(ls>fs*.1)ls-=fs*.01;else fs-=.25;S.forEach(function(sp){sp.style.letterSpacing=ls+'px';sp.style.fontSize=fs+'px';});}}
+function fit(){group('.fl-s span');group('.range figcaption');}
 fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);})();</script>
 </body>
 </html>

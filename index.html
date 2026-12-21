@@ -1592,6 +1592,20 @@ body{transition:background-color .5s ease, color .5s ease}
 @media (prefers-reduced-motion:reduce){.jy-star::before{transition:none}}
 /* phone: bigger polaroid */
 @media (max-width:600px){.jy-card,.jy-card.has-pics{grid-template-columns:clamp(128px,38vw,156px) minmax(0,1fr)!important;column-gap:18px}}
+
+/* phone: the fact is one card. photo left, place + arrows right, story below */
+@media (max-width:600px){
+ .jy-card,.jy-card.has-pics{margin-top:16px;padding:16px;border-radius:20px;background:var(--surf);border:1px solid var(--line);
+  grid-template-columns:minmax(0,44%) minmax(0,1fr)!important;grid-template-rows:auto auto auto;column-gap:16px;row-gap:14px;align-items:stretch}
+ .jy-card.has-pics .jy-pics{grid-row:1/3;grid-column:1}
+ .jy-place{grid-row:1;grid-column:2;align-self:start!important;font-size:24px!important;padding-top:6px!important}
+ .jy-card .jy-nav{grid-row:2;grid-column:2;align-self:end;margin:0!important;gap:8px;justify-content:flex-start}
+ .jy-card .jy-nav button{width:40px;height:40px}
+ .jy-txt{grid-row:3;grid-column:1/-1}
+ .jy-card:not(.has-pics) .jy-place,.jy-card:not(.has-pics) .jy-nav{grid-column:1/-1}
+}
+
+@media (max-width:600px){.jy-card.swap{opacity:1}.jy-card .jy-pics,.jy-card .jy-place,.jy-card .jy-txt{transition:opacity .3s}.jy-card.swap .jy-pics,.jy-card.swap .jy-place,.jy-card.swap .jy-txt{opacity:0}}
 </style>
 </head>
 <body>
@@ -2730,5 +2744,8 @@ function up(){var m=t.scrollWidth-t.clientWidth;w.classList.toggle('can-l',t.scr
 L.onclick=function(){t.scrollBy({left:-t.clientWidth*.6})};R.onclick=function(){t.scrollBy({left:t.clientWidth*.6})};
 t.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();setTimeout(up,600);
 t.addEventListener('click',function(e){var b=e.target.closest('.ftab');if(b&&b.scrollIntoView)b.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'})});})();</script>
+<script>(function(){var nav=document.querySelector('.jy-nav'),card=document.querySelector('.jy-card');if(!nav||!card)return;var home=nav.parentNode,next=nav.nextSibling,cap=card.querySelector('figcaption'),mq=matchMedia('(max-width:600px)');
+function place(){if(mq.matches){if(nav.parentNode!==cap)cap.appendChild(nav);}else if(nav.parentNode!==home)home.insertBefore(nav,next);}
+place();mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);})();</script>
 </body>
 </html>
