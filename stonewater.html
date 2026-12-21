@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stone & Water — Case Study</title>
-<meta name="description" content="Stone & Water — video editing and brand motion for a luxury Austin landscape company, by Autumn Wolfe.">
+<title>Stone & Water · Case Study</title>
+<meta name="description" content="Stone & Water: video editing and brand motion for a luxury Austin landscape company, by Autumn Wolfe.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap">
 <style>
@@ -29,7 +29,7 @@ a{color:inherit}
 .hero{background:var(--sw-deep);border-radius:22px;padding:clamp(44px,8vw,104px) clamp(24px,5vw,64px);text-align:center;margin-top:8px;position:relative;overflow:hidden}
 .hero .logo{position:relative;font-family:var(--display);font-weight:400;font-size:clamp(46px,9vw,104px);color:var(--sw-cream);line-height:1;margin:0;letter-spacing:.01em}
 .hero .logo i{font-style:italic;color:var(--sw-gold)}
-.hero .tag{position:relative;font-family:var(--mono);letter-spacing:.4em;text-transform:uppercase;font-size:clamp(11px,1.5vw,14px);color:var(--sw-stone);margin:16px 0 0;padding-left:.4em}
+.hero .tag{position:relative;font-family:var(--mono);letter-spacing:.4em;text-transform:uppercase;font-size:clamp(12px,1.5vw,14px);color:var(--sw-stone);margin:16px 0 0;padding-left:.4em}
 
 .lede{margin:clamp(40px,6vw,72px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
 .lede h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.4vw,52px);line-height:1.04;margin:8px 0 0}
@@ -60,7 +60,7 @@ a{color:inherit}
 
 .sitecard{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;background:var(--sw-deep);color:var(--sw-cream);border-radius:16px;padding:clamp(24px,4vw,40px);margin-bottom:clamp(40px,6vw,64px)}
 .sitecard .st h4{font-family:var(--display);font-weight:400;font-size:clamp(22px,3vw,30px);margin:0 0 4px}
-.sitecard .st span{font-family:var(--mono);font-size:12.5px;color:var(--sw-stone)}
+.sitecard .st span{font-family:var(--mono);font-size:13px;color:var(--sw-stone)}
 .sitecard a.btn{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--sw-deep);background:var(--sw-cream);padding:12px 22px;border-radius:999px;white-space:nowrap}
 
 .foot{border-top:1px solid var(--ink);padding-block:clamp(32px,5vw,56px) 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
@@ -74,6 +74,11 @@ a{color:inherit}
   .wrow{grid-template-columns:1fr;gap:6px}
 }
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+
+/* ===== material pass: paper grain + layered depth on flat surfaces ===== */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--d1:inset 0 1px 0 rgba(255,255,255,.55),0 1px 1px rgba(57,48,40,.05),0 2px 6px -2px rgba(57,48,40,.08),0 14px 28px -20px rgba(57,48,40,.28);--d0:inset 0 1px 0 rgba(255,255,255,.5),0 1px 2px rgba(57,48,40,.08)}
+
+.wrow{background-image:var(--grain);background-size:180px;box-shadow:var(--d1)}
 </style>
 </head>
 <body>
@@ -92,8 +97,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <section class="lede">
     <div><span class="idx">[ the brief ]</span><h2>Twenty years of craft, stuck behind a <em>one-page</em> website.</h2></div>
     <div>
-      <p>Stone &amp; Water builds custom pools, stonework and outdoor living across Austin and the Hill Country. But their whole presence online was a <strong>single page</strong> — three sections, a dated typeface, and photos over a decade old. It didn't look anything like the work.</p>
-      <p>I did a <strong>full website redesign and brand overhaul</strong> — elevating the site massively while keeping the core of the brand intact, so it still felt like them — plus branded video cut from their drone footage. We worked through <strong>two full rounds</strong> together before it went live.</p>
+      <p>Stone &amp; Water builds custom pools, stonework and outdoor living across Austin and the Hill Country. But their whole presence online was a <strong>single page</strong> with three sections, a dated typeface and photos over a decade old. It didn't look anything like the work.</p>
+      <p>I did a <strong>full website redesign and brand overhaul</strong>. The site changed completely, but I kept the core of the brand intact so it still felt like them. I also cut branded video from their drone footage. We worked through <strong>two full rounds</strong> together before it went live.</p>
       <p>The goal: make the site and the feed finally look as premium as the backyards they build.</p>
     </div>
   </section>
@@ -101,7 +106,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <div class="filmwrap">
     <video src="media/stonewater.mp4" poster="media/poster_stonewater.jpg" autoplay muted loop playsinline preload="metadata"></video>
   </div>
-  <p class="filmcap">A recent cut — raw drone footage, edited and branded for the new site and social.</p>
+  <p class="filmcap">A recent cut: raw drone footage, edited and branded for the new site and social.</p>
 
   <div class="meta">
     <div><span>Role</span><strong>Website redesign &amp; brand</strong></div>
@@ -111,8 +116,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
   <div class="sec-h"><h3>What I did</h3><span class="idx">[ the work ]</span></div>
   <div class="work-list">
-    <div class="wrow"><span class="n">01</span><div><h4>Full site redesign</h4><p>Took a dated one-page site — three sections, old type, decade-old photos — and rebuilt it into a modern, image-led experience that finally matches the quality of their builds.</p></div></div>
-    <div class="wrow"><span class="n">02</span><div><h4>Brand overhaul</h4><p>Refreshed the type, color and overall identity while keeping the core of the brand intact — so it still read as Stone &amp; Water, just elevated.</p></div></div>
+    <div class="wrow"><span class="n">01</span><div><h4>Full site redesign</h4><p>Took a dated one-page site with old type and decade-old photos and rebuilt it as a modern, image-led site that finally matches the quality of their builds.</p></div></div>
+    <div class="wrow"><span class="n">02</span><div><h4>Brand overhaul</h4><p>Refreshed the type, color and overall identity while keeping the core of the brand intact, so it still read as Stone &amp; Water, only sharper.</p></div></div>
     <div class="wrow"><span class="n">03</span><div><h4>Branded video</h4><p>Turn their raw drone footage into color-graded, beat-synced 30–60 second films for the site and social.</p></div></div>
     <div class="wrow"><span class="n">04</span><div><h4>Two rounds with the client</h4><p>Worked closely with the owner through two full renditions, refining the look until it was right before launch.</p></div></div>
   </div>
