@@ -79,6 +79,11 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 :root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--d1:inset 0 1px 0 rgba(255,255,255,.55),0 1px 1px rgba(57,48,40,.05),0 2px 6px -2px rgba(57,48,40,.08),0 14px 28px -20px rgba(57,48,40,.28);--d0:inset 0 1px 0 rgba(255,255,255,.5),0 1px 2px rgba(57,48,40,.08)}
 
 .wrow{background-image:var(--grain);background-size:180px;box-shadow:var(--d1)}
+
+@media (max-width:600px){.sec-h{flex-wrap:wrap;gap:6px 14px}.sec-h .idx{white-space:nowrap;margin-left:auto}}
+
+.tag span{white-space:nowrap}
+@media (max-width:600px){.tag{letter-spacing:.22em!important;line-height:1.9}.tag .tdot{display:none}.tag span{display:block}}
 </style>
 </head>
 <body>
@@ -91,7 +96,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
   <section class="hero">
     <p class="logo">Stone <i>&amp; Water</i></p>
-    <p class="tag">luxury landscapes · austin, tx</p>
+    <p class="tag"><span>luxury landscapes</span> <span class="tdot">·</span> <span>austin, tx</span></p>
   </section>
 
   <section class="lede">
