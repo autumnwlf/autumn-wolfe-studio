@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-pal="daylight" data-rl="pill-trio" data-hi="find" data-ft="craters" data-mtop="edges" data-wk="pair" data-cloud="billow" data-bk="label" data-wind="breeze" data-cta="corner" data-wy="note" data-ab="combined" data-svc="ticket" data-about="none">
+<html lang="en" data-pal="daylight" data-rl="pill-trio" data-hi="find" data-ft="craters" data-mtop="edges" data-wk="pair" data-cloud="billow" data-bk="label" data-wind="breeze" data-cta="corner" data-wy="note" data-capf="system" data-ab="combined" data-svc="ticket" data-about="none">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1460,6 +1460,27 @@ body{transition:background-color .5s ease, color .5s ease}
 .card .who,.card .ct{font-family:var(--body);letter-spacing:0}
 .card .who{font-weight:600}
 .card .ct{font-weight:400;opacity:.95}
+
+/* phone stories bars: inside the top of the video, aligned to its edges (like real stories) */
+.bars{top:11%!important;left:9%!important;right:9%!important;gap:3px}
+.bars i,:root:not([data-theme=dark]) .bars i{background:rgba(255,255,255,.38)!important;height:2px;box-shadow:0 0 3px rgba(0,0,0,.25)}
+.bars i b,:root:not([data-theme=dark]) .bars i b{background:#fff!important}
+/* phone caption type: smaller, clear weight hierarchy, legible over video */
+.card .ov{text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.card .who{font-size:max(12px,.9em);font-weight:600;letter-spacing:-.005em}
+.card .ct{font-size:max(12px,.86em);font-weight:400;letter-spacing:-.005em;line-height:1.3}
+:root[data-capf=system] .card .who,:root[data-capf=system] .card .ct{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,var(--body)}
+:root[data-capf=sans] .card .who,:root[data-capf=sans] .card .ct{font-family:var(--body)}
+:root[data-capf=serif] .card .who,:root[data-capf=serif] .card .ct{font-family:var(--display);letter-spacing:0}
+:root[data-capf=serif] .card .ct{font-size:max(13px,1em)}
+:root[data-capf=mono] .card .who,:root[data-capf=mono] .card .ct{font-family:var(--mono);letter-spacing:0}
+:root[data-capf=mono] .card .ct{font-size:max(12px,.8em)}
+/* moon journey stars: visible on the light page */
+:root:not([data-theme=dark]) .jy-star::before{background:#F2C463;box-shadow:0 0 0 2px rgba(176,140,80,.55),0 0 12px 4px rgba(232,170,70,.45);animation:jypulse 3.2s ease-in-out infinite}
+:root:not([data-theme=dark]) .jy-star.on::before{background:#E9A93C;box-shadow:0 0 0 3px rgba(150,110,55,.6),0 0 20px 8px rgba(232,170,70,.55)}
+:root:not([data-theme=dark]) .jy-star::after{border-color:rgba(176,140,80,.6)}
+@keyframes jypulse{0%,100%{box-shadow:0 0 0 2px rgba(176,140,80,.55),0 0 10px 3px rgba(232,170,70,.35)}50%{box-shadow:0 0 0 2px rgba(176,140,80,.6),0 0 16px 6px rgba(232,170,70,.55)}}
+@media (prefers-reduced-motion:reduce){.jy-star::before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1486,7 +1507,7 @@ body{transition:background-color .5s ease, color .5s ease}
       <span class="hi">hi, i'm</span>
       <h1>Autumn<br><i>wolfe</i></h1>
       <p class="roleline"><span class="rc" id="rc">content creator</span></p>
-      <p class="lede">I change like the moon, but I always come back to creating: content first, then the <mark>brands, sites and edits</mark> built around it.</p>
+      <p class="lede">Always changing, like the moon, and always finding my way back to creating. Content comes first, then I build the <mark>brands, websites and edits</mark> around it.</p>
       <div class="row">
         <a class="btn solid" href="#concepts">see my work →</a>
         <a class="btn" href="#contact">get in touch</a>
