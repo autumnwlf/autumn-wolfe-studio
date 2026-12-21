@@ -328,6 +328,8 @@ body{font-size:17px;line-height:1.6}
 .flavs{grid-template-columns:repeat(4,minmax(0,1fr))}
 .fl-s{min-width:0}
 @media (max-width:900px){.flavs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media (max-width:600px){.range figcaption,.fl-s span{padding-left:8px!important;padding-right:8px!important}.fl-s{padding:0 4px}}
 </style>
 </head>
 <body>
@@ -536,7 +538,7 @@ function group(sel){var S=[].slice.call(document.querySelectorAll(sel));if(!S.le
  S.forEach(function(sp){sp.style.letterSpacing='';sp.style.fontSize='';});
  var cs=getComputedStyle(S[0]),fs0=parseFloat(cs.fontSize),ls0=parseFloat(cs.letterSpacing)||0,fs=fs0,ls=ls0;
  function over(){return S.some(function(sp){var pc=getComputedStyle(sp.parentNode),box=sp.parentNode.clientWidth-parseFloat(pc.paddingLeft)-parseFloat(pc.paddingRight)-12;return sp.offsetWidth>box;});}
- var n=0;while(over()&&n++<60){if(ls>fs*.1)ls-=fs*.01;else fs-=.25;S.forEach(function(sp){sp.style.letterSpacing=ls+'px';sp.style.fontSize=fs+'px';});}}
+ var n=0;while(over()&&n++<80){if(ls>fs*.05)ls-=fs*.01;else if(fs>10.5)fs-=.25;else break;S.forEach(function(sp){sp.style.letterSpacing=ls+'px';sp.style.fontSize=fs+'px';});}}
 function fit(){group('.fl-s span');group('.range figcaption');}
 fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);})();</script>
 </body>
